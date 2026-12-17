@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --color-cream: #f4efe6;
+
+  --color-red-50: #fdeeee;
+  --color-red-100: #f9d4d2;
+  --color-red-200: #f3aaa6;
+  --color-red-300: #ec7d76;
+  --color-red-400: #e6574e;
+  --color-red-500: #e23b32;
+  --color-red-600: #c92f27;
+  --color-red-700: #a52620;
+  --color-red-800: #7c1e19;
+  --color-red-900: #521410;
+  --color-red-950: #2d0b09;
+
+  --color-slate-50: #f4efe6;
+  --color-slate-100: #e6e0d4;
+  --color-slate-200: #cdc5b6;
+  --color-slate-300: #b2a898;
+  --color-slate-400: #8e8578;
+  --color-slate-500: #6e675d;
+  --color-slate-600: #4e493f;
+  --color-slate-700: #343026;
+  --color-slate-800: #1c2230;
+  --color-slate-900: #10182a;
+  --color-slate-950: #070b14;
+}
+
+:root {
+  color-scheme: dark;
+  background: #070b14;
+  color: #f4efe6;
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#__nuxt {
+  min-height: 100%;
+  background: #070b14;
+}
+
+::selection {
+  background: #e23b32;
+  color: #f4efe6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+@layer theme {
+  :root,
+  .dark {
+    --ui-bg: #070b14;
+    --ui-bg-muted: #10182a;
+    --ui-text: #f4efe6;
+    --ui-text-dimmed: #8e8578;
+    --ui-text-muted: #cdc5b6;
+    --ui-text-highlighted: #f4efe6;
+    --ui-border: rgb(244 239 230 / 16%);
+    --ui-border-muted: rgb(244 239 230 / 12%);
+    --ui-primary: #e23b32;
+  }
+}

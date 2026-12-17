@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Grown — A novel by Albert Tjornehoj",
+    "description": "She was grown in a tank. She wanted to feel the rain."
+  },
+  "nav": {
+    "label": "Primary",
+    "brand": "albertcito.com",
+    "overview": "Overview",
+    "sample": "Read sample",
+    "trailer": "Trailer",
+    "voices": "The voices",
+    "about": "About",
+    "getBook": "Get the book",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "EN",
+    "es": "ES"
+  },
+  "rain": {
+    "label": "Ambient rain",
+    "on": "Ambient rain on",
+    "off": "Ambient rain off"
+  },
+  "hero": {
+    "kicker": "A novel by Albert Tjornehoj",
+    "title": "Grown",
+    "tagline": "She was grown in a tank. She wanted to feel the rain.",
+    "genre": "Literary & philosophical speculative fiction",
+    "download": "Download Chapters 1–3 Free",
+    "getBook": "Get the Book",
+    "sampleNote": "",
+    "imageAlt": "A woman in a white coverall stands barefoot in the rain at a harbor, palms open.",
+    "scroll": "Scroll"
+  },
+  "trailer": {
+    "imageAlt": "A human face and a blue digital face face each other in the rain.",
+    "play": "Play trailer",
+    "caption": "Watch the cinematic trailer"
+  },
+  "voices": {
+    "kicker": "The voices of Grown",
+    "label": "Thematic fragments",
+    "items": {
+      "owen": {
+        "index": "01",
+        "name": "Owen",
+        "quote": "You don’t get another life. Neither do I. And nobody’s coming from the clouds to fix the world for us."
+      },
+      "macrina": {
+        "index": "02",
+        "name": "Macrina",
+        "quote": "She already knew everything about rain: its chemistry, its physics, its role in four hundred religions. She wanted to stand in it. She wanted it to touch her."
+      },
+      "maria": {
+        "index": "03",
+        "name": "Maria",
+        "quote": "If a man holds a gun to your ribs and makes you hand your neighbor a loaf of bread, is there any love in you?"
+      }
+    }
+  },
+  "subscribe": {
+    "title": "Download Chapters 1–3",
+    "description": "Enter your email. The chapters download on this page, and a copy is sent to your inbox. No account. You do not wait for the email to begin reading.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "Enter your email address",
+    "submit": "Download",
+    "success": "You're in. Your Chapters 1–3 are on the way.",
+    "download": "Get Chapters 1–3",
+    "error": "Something went wrong. Please try again in a moment.",
+    "invalid": "Enter a valid email address."
+  },
+  "download": {
+    "metaTitle": "Your Chapters 1–3 of Grown",
+    "eyebrow": "Grown",
+    "heading": "Here they are.",
+    "body": "The first three chapters of Grown are ready. Start with Chapter One, The Bottleneck.",
+    "button": "Download Chapters 1–3 (PDF)",
+    "epub": "Prefer EPUB?",
+    "back": "Back to Grown",
+    "note": "We also emailed you this page, so you can come back to it later."
+  },
+  "missing": {
+    "eyebrow": "Grown",
+    "heading": "This road doesn't exist.",
+    "body": "The page you're looking for isn't here. But Macrina is.",
+    "home": "Go to Grown",
+    "chapters": "Get Chapters 1–3 free"
+  },
+  "book": {
+    "title": "Get the Book",
+    "availability": "Coming late January / early February 2027",
+    "launch": "Available at launch:",
+    "ebook": "Ebook",
+    "paperback": "Paperback",
+    "audiobook": "Audiobook"
+  },
+  "about": {
+    "title": "The idea behind Grown",
+    "body": "Albert set out to write science fiction about an AI mind grown in a tank. Theology found the story instead — through Macrina the Younger and her brother Basil the Great, who in the fourth century built hospitals, poorhouses, and communities of prayer while an empire watched. Grown is where their world met a mind that knew the world, but had never lived in it.",
+    "authorTitle": "About Albert",
+    "authorBody": "Albert Tjornehoj is a Chilean-American author living in Hamilton, Massachusetts. Grown is his novel."
+  },
+  "analytics": {
+    "text": "We use analytics cookies.",
+    "more": "Learn more",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "continue": {
+    "link": "Continue to Grown"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "chapters": "When you ask for the free chapters, we store your email address with Brevo so we can send you the chapters and occasional news about Grown. You can unsubscribe at any time with the link in every email.",
+    "analytics": "With your consent, this site uses Google Analytics to understand visits and downloads. Declining cookies does not affect reading, signing up, or downloading.",
+    "contact": "Questions, or want your email removed? Write to albert{'@'}albertcito.com."
+  },
+  "footer": {
+    "rights": "Albert Tjornehoj",
+    "site": "albertcito.com",
+    "edition": "First Edition",
+    "privacy": "Privacy"
+  }
+}

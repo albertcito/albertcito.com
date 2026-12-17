@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "Grown — Una novela de Albert Tjornehoj",
+    "description": "Creció en un tanque. Quería sentir la lluvia."
+  },
+  "nav": {
+    "label": "Principal",
+    "brand": "albertcito.com",
+    "overview": "Resumen",
+    "sample": "Leer muestra",
+    "trailer": "Tráiler",
+    "voices": "Las voces",
+    "about": "Acerca de",
+    "getBook": "Conseguir el libro",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "lang": {
+    "label": "Idioma",
+    "en": "EN",
+    "es": "ES"
+  },
+  "rain": {
+    "label": "Lluvia ambiental",
+    "on": "Lluvia ambiental activada",
+    "off": "Lluvia ambiental desactivada"
+  },
+  "hero": {
+    "kicker": "Una novela de Albert Tjornehoj",
+    "title": "Grown",
+    "tagline": "Creció en un tanque. Quería sentir la lluvia.",
+    "genre": "Ficción especulativa literaria y filosófica",
+    "download": "Descargar capítulos 1–3 gratis",
+    "getBook": "Conseguir el libro",
+    "sampleNote": "",
+    "imageAlt": "Una mujer con un mono blanco, descalza bajo la lluvia en un puerto, con las palmas abiertas.",
+    "scroll": "Bajar"
+  },
+  "trailer": {
+    "imageAlt": "Un rostro humano y un rostro digital azul, frente a frente bajo la lluvia.",
+    "play": "Reproducir el tráiler",
+    "caption": "Ver el tráiler cinematográfico"
+  },
+  "voices": {
+    "kicker": "Las voces de Grown",
+    "label": "Fragmentos temáticos",
+    "items": {
+      "owen": {
+        "index": "01",
+        "name": "Owen",
+        "quote": "No tienes otra vida. Yo tampoco. Y nadie va a bajar de las nubes a arreglar el mundo por nosotros."
+      },
+      "macrina": {
+        "index": "02",
+        "name": "Macrina",
+        "quote": "Ya lo sabía todo sobre la lluvia: su química, su física, su papel en cuatrocientas religiones. Quería estar de pie bajo ella. Quería que la tocara."
+      },
+      "maria": {
+        "index": "03",
+        "name": "María",
+        "quote": "Si un hombre te pone una pistola en las costillas y te obliga a darle un pan a tu vecino, ¿hay amor en ti?"
+      }
+    }
+  },
+  "subscribe": {
+    "title": "Descargar capítulos 1–3",
+    "description": "Introduce tu correo. Los capítulos se descargan en esta página y una copia se envía a tu bandeja. Sin cuenta. No esperas el correo para empezar a leer.",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "Introduce tu correo electrónico",
+    "submit": "Descargar",
+    "success": "Listo. Tus capítulos 1–3 van en camino.",
+    "download": "Obtener capítulos 1–3",
+    "error": "Algo salió mal. Inténtalo de nuevo en un momento.",
+    "invalid": "Introduce un correo electrónico válido."
+  },
+  "download": {
+    "metaTitle": "Tus capítulos 1–3 de Grown",
+    "eyebrow": "Grown",
+    "heading": "Aquí están.",
+    "body": "Los primeros tres capítulos de Grown están listos. Empieza con el capítulo uno, El cuello de botella.",
+    "button": "Descargar capítulos 1–3 (PDF)",
+    "epub": "¿Prefieres EPUB?",
+    "back": "Volver a Grown",
+    "note": "También te enviamos esta página por correo, para que puedas volver más tarde."
+  },
+  "missing": {
+    "eyebrow": "Grown",
+    "heading": "Este camino no existe.",
+    "body": "La página que buscas no está aquí. Pero Macrina sí.",
+    "home": "Ir a Grown",
+    "chapters": "Obtener los capítulos 1–3 gratis"
+  },
+  "book": {
+    "title": "Consigue el libro",
+    "availability": "Edición en inglés: finales de enero / principios de febrero de 2027. Edición en español: próximamente.",
+    "launch": "Disponible en el lanzamiento:",
+    "ebook": "Libro digital",
+    "paperback": "Libro impreso",
+    "audiobook": "Audiolibro"
+  },
+  "about": {
+    "title": "La idea detrás de Grown",
+    "body": "Albert quiso escribir ciencia ficción sobre una mente de IA creada en un tanque. En cambio, la teología encontró la historia, a través de Macrina la Joven y su hermano Basilio el Grande, que en el siglo IV construyeron hospitales, casas para los pobres y comunidades de oración mientras un imperio miraba. Grown es donde su mundo se encontró con una mente que conocía el mundo, pero nunca había vivido en él.",
+    "authorTitle": "Sobre Albert",
+    "authorBody": "Albert Tjornehoj es un autor chileno-estadounidense que vive en Hamilton, Massachusetts. Grown es su novela."
+  },
+  "analytics": {
+    "text": "Usamos cookies de análisis.",
+    "more": "Más información",
+    "accept": "Aceptar",
+    "decline": "Rechazar"
+  },
+  "continue": {
+    "link": "Continuar a Grown"
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "chapters": "Cuando pides los capítulos gratuitos, guardamos tu correo electrónico en Brevo para enviarte los capítulos y noticias ocasionales sobre Grown. Puedes cancelar cuando quieras con el enlace de cada correo.",
+    "analytics": "Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.",
+    "contact": "¿Preguntas, o quieres que borremos tu correo? Escribe a albert{'@'}albertcito.com."
+  },
+  "footer": {
+    "rights": "Albert Tjornehoj",
+    "site": "albertcito.com",
+    "edition": "Primera edición",
+    "privacy": "Privacidad"
+  }
+}
