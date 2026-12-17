@@ -1,7 +1,22 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const open = ref(false)
+// Starts clear so the server HTML and the first client render match.
+// onMounted turns it solid once the hero has actually moved above the bar.
+const solid = ref(false)
 const menuId = 'site-nav-menu'
+let removeChromeListeners = () => {}
+let heroObserver: IntersectionObserver | undefined
+
+function syncChrome(): void {
+  const bar = document.querySelector<HTMLElement>('[data-site-bar]')
+  const height = bar?.offsetHeight ?? 0
+  if (height > 0) {
+    document.documentElement.style.setProperty('--site-header', `${height}px`)
+  }
+  const hero = document.getElementById('overview')
+  solid.value = headerIsSolid(hero ? hero.getBoundingClientRect().bottom : null, height)
+}
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
@@ -11,16 +26,42 @@ function onKeydown(event: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  syncChrome()
+  window.addEventListener('scroll', syncChrome, { passive: true })
+  window.addEventListener('resize', syncChrome)
+  window.addEventListener('hashchange', syncChrome)
+  const hero = document.getElementById('overview')
+  if (hero) {
+    heroObserver = new IntersectionObserver(() => syncChrome())
+    heroObserver.observe(hero)
+  }
+  requestAnimationFrame(() => {
+    syncChrome()
+    requestAnimationFrame(syncChrome)
+  })
+  removeChromeListeners = () => {
+    window.removeEventListener('scroll', syncChrome)
+    window.removeEventListener('resize', syncChrome)
+    window.removeEventListener('hashchange', syncChrome)
+    heroObserver?.disconnect()
+  }
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  removeChromeListeners()
 })
 </script>
 
 <template>
-  <header class="fixed inset-x-0 top-0 z-40 bg-linear-to-b from-default/80 to-transparent">
+  <header
+    class="fixed inset-x-0 top-0 z-40"
+    :class="solid
+      ? 'border-b border-cream/10 bg-default/95 backdrop-blur-md'
+      : 'bg-linear-to-b from-default/80 to-transparent'"
+  >
     <nav
+      data-site-bar
       :aria-label="t('nav.label')"
       class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4 md:grid md:grid-cols-[auto_1fr_auto] md:px-8"
     >

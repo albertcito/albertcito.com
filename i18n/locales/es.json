@@ -115,8 +115,19 @@
   },
   "privacy": {
     "title": "Privacidad",
-    "chapters": "Cuando pides los capítulos gratuitos, guardamos tu correo electrónico en Brevo para enviarte los capítulos y noticias ocasionales sobre Grown. Puedes cancelar cuando quieras con el enlace de cada correo.",
-    "analytics": "Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.",
+    "updated": "Última actualización: 13 de diciembre de 2026",
+    "back": "Volver a Grown",
+    "collectTitle": "Qué recopilamos",
+    "collect": "Cuando pides los capítulos gratuitos, guardamos tu correo electrónico.",
+    "useTitle": "Cómo lo usamos",
+    "use": "Usamos ese correo para enviarte los capítulos y noticias ocasionales sobre Grown.",
+    "cookiesTitle": "Cookies",
+    "cookies": "Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.",
+    "thirdTitle": "Terceros",
+    "third": "Tu correo electrónico se guarda en Brevo. El análisis lo proporciona Google.",
+    "choicesTitle": "Tus opciones",
+    "choices": "Puedes cancelar cuando quieras con el enlace de cada correo. Puedes rechazar las cookies de análisis. Puedes pedirnos que borremos tu correo.",
+    "contactTitle": "Contacto",
     "contact": "¿Preguntas, o quieres que borremos tu correo? Escribe a albert{'@'}albertcito.com."
   },
   "footer": {

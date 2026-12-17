@@ -32,7 +32,7 @@ function select(id: string): void {
 <template>
   <section
     id="voices"
-    class="scroll-mt-24 px-5 pt-20 pb-8 md:px-16 md:pt-24 md:pb-10"
+    class="px-5 pt-20 pb-8 md:px-16 md:pt-24 md:pb-10"
   >
     <div class="mx-auto max-w-4xl text-center">
       <p class="text-[11px] tracking-[0.28em] text-highlighted/70 uppercase">

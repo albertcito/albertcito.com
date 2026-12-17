@@ -30,7 +30,7 @@ function onClick(event: MouseEvent, retailer: Retailer) {
 <template>
   <section
     :id="launchListId"
-    class="scroll-mt-24 border-t border-cream/15 px-5 py-12 md:px-16"
+    class="border-t border-cream/15 px-5 py-12 md:px-16"
   >
     <div class="mx-auto max-w-3xl text-center">
       <h2 class="font-serif text-3xl text-highlighted md:text-4xl">

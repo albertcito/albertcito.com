@@ -154,18 +154,50 @@ describe('locales', () => {
     expect(esAnalytics.accept).toBe('Aceptar')
     expect(esAnalytics.decline).toBe('Rechazar')
 
-    const enPrivacy = english.privacy as { title: string, chapters: string, analytics: string, contact: string }
+    const enPrivacy = english.privacy as {
+      title: string
+      updated: string
+      back: string
+      collectTitle: string
+      collect: string
+      useTitle: string
+      use: string
+      cookiesTitle: string
+      cookies: string
+      thirdTitle: string
+      third: string
+      choicesTitle: string
+      choices: string
+      contactTitle: string
+      contact: string
+    }
     const esPrivacy = spanish.privacy as typeof enPrivacy
     const enContinue = english.continue as { link: string }
     const esContinue = spanish.continue as { link: string }
     expect(enPrivacy.title).toBe('Privacy')
-    expect(enPrivacy.chapters).toBe('When you ask for the free chapters, we store your email address with Brevo so we can send you the chapters and occasional news about Grown. You can unsubscribe at any time with the link in every email.')
-    expect(enPrivacy.analytics).toBe('With your consent, this site uses Google Analytics to understand visits and downloads. Declining cookies does not affect reading, signing up, or downloading.')
+    expect(enPrivacy.updated).toBe('Last updated: December 13, 2026')
+    expect(enPrivacy.back).toBe('Back to Grown')
+    expect(enPrivacy.collectTitle).toBe('What we collect')
+    expect(enPrivacy.useTitle).toBe('How we use it')
+    expect(enPrivacy.cookiesTitle).toBe('Cookies')
+    expect(enPrivacy.cookies).toBe('With your consent, this site uses Google Analytics to understand visits and downloads. Declining cookies does not affect reading, signing up, or downloading.')
+    expect(enPrivacy.thirdTitle).toBe('Third parties')
+    expect(enPrivacy.choicesTitle).toBe('Your choices')
+    expect(enPrivacy.contactTitle).toBe('Contact')
     expect(enPrivacy.contact.replaceAll('{\'@\'}', '@')).toBe('Questions, or want your email removed? Write to albert@albertcito.com.')
     expect(esPrivacy.title).toBe('Privacidad')
-    expect(esPrivacy.chapters).toBe('Cuando pides los capítulos gratuitos, guardamos tu correo electrónico en Brevo para enviarte los capítulos y noticias ocasionales sobre Grown. Puedes cancelar cuando quieras con el enlace de cada correo.')
-    expect(esPrivacy.analytics).toBe('Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.')
+    expect(esPrivacy.updated).toBe('Última actualización: 13 de diciembre de 2026')
+    expect(esPrivacy.back).toBe('Volver a Grown')
+    expect(esPrivacy.collectTitle).toBe('Qué recopilamos')
+    expect(esPrivacy.useTitle).toBe('Cómo lo usamos')
+    expect(esPrivacy.cookiesTitle).toBe('Cookies')
+    expect(esPrivacy.cookies).toBe('Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.')
+    expect(esPrivacy.thirdTitle).toBe('Terceros')
+    expect(esPrivacy.choicesTitle).toBe('Tus opciones')
+    expect(esPrivacy.contactTitle).toBe('Contacto')
     expect(esPrivacy.contact.replaceAll('{\'@\'}', '@')).toBe('¿Preguntas, o quieres que borremos tu correo? Escribe a albert@albertcito.com.')
+    expect(JSON.stringify(english.privacy)).not.toContain('hello@')
+    expect(JSON.stringify(spanish.privacy)).not.toContain('hello@')
     expect(enFooter.privacy).toBe('Privacy')
     expect(esFooter.privacy).toBe('Privacidad')
     expect(enContinue.link).toBe('Continue to Grown')

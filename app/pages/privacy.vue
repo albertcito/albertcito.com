@@ -2,18 +2,36 @@
 const { t, locale } = useI18n()
 const email = 'albert@albertcito.com'
 const bookHref = computed(() => locale.value === 'es' ? '/es/grown/' : '/grown/')
-const paragraphs = computed(() => [t('privacy.chapters'), t('privacy.analytics'), t('privacy.contact')].map((paragraph) => {
+
+type Paragraph = {
+  title: string
+  text: string
+  email: string
+  after: string
+}
+
+function withEmail(title: string, paragraph: string): Paragraph {
   const index = paragraph.indexOf(email)
   if (index === -1) {
-    return { text: paragraph, email: '', after: '' }
+    return { title, text: paragraph, email: '', after: '' }
   }
 
   return {
+    title,
     text: paragraph.slice(0, index),
     email,
     after: paragraph.slice(index + email.length)
   }
-}))
+}
+
+const sections = computed(() => [
+  withEmail(t('privacy.collectTitle'), t('privacy.collect')),
+  withEmail(t('privacy.useTitle'), t('privacy.use')),
+  withEmail(t('privacy.cookiesTitle'), t('privacy.cookies')),
+  withEmail(t('privacy.thirdTitle'), t('privacy.third')),
+  withEmail(t('privacy.choicesTitle'), t('privacy.choices')),
+  withEmail(t('privacy.contactTitle'), t('privacy.contact'))
+])
 
 useSeoMeta({
   title: () => t('privacy.title')
@@ -33,18 +51,32 @@ useSeoMeta({
         <h1 class="mt-4 font-serif text-4xl text-highlighted md:text-5xl">
           {{ t('privacy.title') }}
         </h1>
-        <div class="mt-8 space-y-5 text-sm leading-relaxed text-highlighted/90 md:text-base">
-          <p
-            v-for="paragraph in paragraphs"
-            :key="paragraph.text + paragraph.email"
+        <p class="mt-3 text-xs tracking-wide text-highlighted/65">
+          {{ t('privacy.updated') }}
+        </p>
+        <div class="mt-8 space-y-8 text-sm leading-relaxed text-highlighted/90 md:text-base">
+          <section
+            v-for="section in sections"
+            :key="section.title"
           >
-            {{ paragraph.text }}<a
-              v-if="paragraph.email"
-              :href="`mailto:${paragraph.email}`"
-              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
-            >{{ paragraph.email }}</a>{{ paragraph.after }}
-          </p>
+            <h2 class="font-serif text-2xl text-highlighted">
+              {{ section.title }}
+            </h2>
+            <p class="mt-2">
+              {{ section.text }}<a
+                v-if="section.email"
+                :href="`mailto:${section.email}`"
+                class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+              >{{ section.email }}</a>{{ section.after }}
+            </p>
+          </section>
         </div>
+        <a
+          :href="bookHref"
+          class="mt-10 inline-block text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+        >
+          {{ t('privacy.back') }}
+        </a>
       </article>
     </main>
     <SiteFooter />

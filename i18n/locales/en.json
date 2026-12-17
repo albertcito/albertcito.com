@@ -115,8 +115,19 @@
   },
   "privacy": {
     "title": "Privacy",
-    "chapters": "When you ask for the free chapters, we store your email address with Brevo so we can send you the chapters and occasional news about Grown. You can unsubscribe at any time with the link in every email.",
-    "analytics": "With your consent, this site uses Google Analytics to understand visits and downloads. Declining cookies does not affect reading, signing up, or downloading.",
+    "updated": "Last updated: December 13, 2026",
+    "back": "Back to Grown",
+    "collectTitle": "What we collect",
+    "collect": "When you ask for the free chapters, we store your email address.",
+    "useTitle": "How we use it",
+    "use": "We use that address to send you the chapters and occasional news about Grown.",
+    "cookiesTitle": "Cookies",
+    "cookies": "With your consent, this site uses Google Analytics to understand visits and downloads. Declining cookies does not affect reading, signing up, or downloading.",
+    "thirdTitle": "Third parties",
+    "third": "Your email address is stored with Brevo. Analytics is provided by Google.",
+    "choicesTitle": "Your choices",
+    "choices": "You can unsubscribe at any time with the link in every email. You can decline analytics cookies. You can ask us to remove your email.",
+    "contactTitle": "Contact",
     "contact": "Questions, or want your email removed? Write to albert{'@'}albertcito.com."
   },
   "footer": {

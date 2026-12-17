@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const year = new Date().getFullYear()
 const spanish = computed(() => locale.value === 'es')
 const bookHref = computed(() => spanish.value ? '/es/grown/' : '/grown/')
 const privacyHref = computed(() => spanish.value ? '/es/privacy/' : '/privacy/')
@@ -8,7 +9,7 @@ const privacyHref = computed(() => spanish.value ? '/es/privacy/' : '/privacy/')
 <template>
   <footer class="border-t border-cream/15 px-5 py-8 text-center text-[12px] tracking-wide text-highlighted/65">
     <p>
-      © <SiteYear /> {{ t('footer.rights') }} ·
+      © {{ year }} {{ t('footer.rights') }} ·
       <a
         :href="bookHref"
         class="underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream"

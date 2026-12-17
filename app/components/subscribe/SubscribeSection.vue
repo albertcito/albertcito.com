@@ -69,7 +69,7 @@ async function onSubmit(event: Event) {
 <template>
   <section
     id="sample"
-    class="scroll-mt-24 border-t border-cream/15 px-5 py-16 md:px-16"
+    class="border-t border-cream/15 px-5 py-16 md:px-16"
   >
     <div class="mx-auto flex max-w-6xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div class="max-w-md">

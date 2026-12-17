@@ -20,7 +20,7 @@ const author = computed(() => bookTitleParts(t('about.authorBody')))
 <template>
   <section
     id="about"
-    class="scroll-mt-24 border-t border-cream/15 px-5 py-12 md:px-16"
+    class="border-t border-cream/15 px-5 py-12 md:px-16"
   >
     <div class="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-2 md:gap-16">
       <div>

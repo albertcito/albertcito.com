@@ -36,6 +36,15 @@
   background: #070b14;
   color: #f4efe6;
   scroll-behavior: smooth;
+  --site-header: 4.5rem;
+}
+
+#overview,
+#sample,
+#voices,
+#about,
+#get-the-book {
+  scroll-margin-top: calc(var(--site-header) + 16px);
 }
 
 html,

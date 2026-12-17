@@ -12,13 +12,13 @@ type AnalyticsCopy = {
 const en = (JSON.parse(enRaw) as { analytics: AnalyticsCopy }).analytics
 const es = (JSON.parse(esRaw) as { analytics: AnalyticsCopy }).analytics
 const analytics = useAnalytics()
+const route = useRoute()
 const visible = ref(false)
-const language = ref<'en' | 'es'>('en')
+const language = computed(() => isSpanishPath(route.path) ? 'es' : 'en')
 const copy = computed(() => language.value === 'es' ? es : en)
 const privacyHref = computed(() => language.value === 'es' ? '/es/privacy/' : '/privacy/')
 
 onMounted(() => {
-  language.value = isSpanishPath(window.location.pathname) ? 'es' : 'en'
   visible.value = readAnalyticsConsent(localStorage) === null
   document.documentElement.classList.toggle('analytics-open', visible.value)
 })
