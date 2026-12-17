@@ -49,7 +49,7 @@ describe('sample signup', () => {
     expect(sampleDownloadLink('en'))
       .toBe('/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_en')
     expect(sampleDownloadLink('es'))
-      .toBe('/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_es')
+      .toBe('/es/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_es')
 
     const event = sampleSignupEvent('en')
     expect(event).toEqual({
@@ -92,18 +92,31 @@ describe('sample signup', () => {
       filename: 'Grown-Chapters-1-3.pdf',
       available: true
     }
+    const spanishPdf = {
+      href: '/downloads/grown-chapters-1-3-es.pdf',
+      filename: 'Grown-Capitulos-1-3.pdf',
+      available: true
+    }
     const englishEpub = {
       href: '/downloads/grown-chapters-1-3-en.epub',
       filename: 'Grown-Chapters-1-3.epub',
       available: true
     }
+    const spanishEpub = {
+      href: '/downloads/grown-chapters-1-3-es.epub',
+      filename: 'Grown-Capitulos-1-3.epub',
+      available: true
+    }
     expect(samplePdfs.en).toEqual(englishPdf)
-    expect(samplePdfs.es).toEqual(englishPdf)
+    expect(samplePdfs.es).toEqual(spanishPdf)
     expect(sampleEpubs.en).toEqual(englishEpub)
-    expect(sampleEpubs.es).toEqual(englishEpub)
+    expect(sampleEpubs.es).toEqual(spanishEpub)
     expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-en.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
+    expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
     expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-en.epub')).subarray(0, 2).toString()).toBe('PK')
-    expect(existsSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.pdf'))).toBe(false)
+    expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.epub')).subarray(0, 2).toString()).toBe('PK')
+    expect(existsSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.pdf'))).toBe(true)
+    expect(existsSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.epub'))).toBe(true)
     const downloadEvent = sampleDownloadEvent('es')
     expect(downloadEvent).toEqual({
       name: 'sample_download_click',

@@ -25,26 +25,37 @@ const englishPdf: SampleFile = {
   available: true
 }
 
+const spanishPdf: SampleFile = {
+  href: '/downloads/grown-chapters-1-3-es.pdf',
+  filename: 'Grown-Capitulos-1-3.pdf',
+  available: true
+}
+
 const englishEpub: SampleFile = {
   href: '/downloads/grown-chapters-1-3-en.epub',
   filename: 'Grown-Chapters-1-3.epub',
   available: true
 }
 
-// Spanish readers get the English files until the Spanish PDF and EPUB are added.
+const spanishEpub: SampleFile = {
+  href: '/downloads/grown-chapters-1-3-es.epub',
+  filename: 'Grown-Capitulos-1-3.epub',
+  available: true
+}
+
 export const samplePdfs: Record<SampleLocale, SampleFile> = {
   en: englishPdf,
-  es: englishPdf
+  es: spanishPdf
 }
 
 export const sampleEpubs: Record<SampleLocale, SampleFile> = {
   en: englishEpub,
-  es: englishEpub
+  es: spanishEpub
 }
 
 const sampleDownloadLinks: Record<SampleLocale, string | null> = {
   en: '/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_en',
-  es: '/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_es'
+  es: '/es/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_es'
 }
 
 /**

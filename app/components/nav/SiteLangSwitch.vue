@@ -21,9 +21,7 @@ const items = computed(() => {
 </script>
 
 <template>
-  <!-- Hidden until the Spanish edition launches. Remove v-if="false" to show EN / ES. -->
   <div
-    v-if="false"
     role="group"
     :aria-label="t('lang.label')"
     class="flex items-center gap-1 text-[11px] tracking-[0.16em]"
