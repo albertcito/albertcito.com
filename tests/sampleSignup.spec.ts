@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
+import { computeSampleDownloadsVersion } from '../app/utils/sampleDownloadsVersion'
 import {
   brevoFormAction,
   brevoSignupFields,
@@ -87,23 +88,24 @@ describe('sample signup', () => {
     })
     expect(JSON.stringify(gtag.mock.calls)).not.toContain('@')
 
+    const assetVersion = computeSampleDownloadsVersion()
     const englishPdf = {
-      href: '/downloads/grown-chapters-1-3-en.pdf',
+      href: `/downloads/grown-chapters-1-3-en.pdf?v=${assetVersion}`,
       filename: 'Grown-Chapters-1-3.pdf',
       available: true
     }
     const spanishPdf = {
-      href: '/downloads/grown-chapters-1-3-es.pdf',
+      href: `/downloads/grown-chapters-1-3-es.pdf?v=${assetVersion}`,
       filename: 'Grown-Capitulos-1-3.pdf',
       available: true
     }
     const englishEpub = {
-      href: '/downloads/grown-chapters-1-3-en.epub',
+      href: `/downloads/grown-chapters-1-3-en.epub?v=${assetVersion}`,
       filename: 'Grown-Chapters-1-3.epub',
       available: true
     }
     const spanishEpub = {
-      href: '/downloads/grown-chapters-1-3-es.epub',
+      href: `/downloads/grown-chapters-1-3-es.epub?v=${assetVersion}`,
       filename: 'Grown-Capitulos-1-3.epub',
       available: true
     }

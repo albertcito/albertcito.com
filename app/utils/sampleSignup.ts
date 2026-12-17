@@ -19,26 +19,33 @@ export type SampleFile = {
   available: boolean
 }
 
+/** Injected at build / test time from the sample file content hash. */
+declare const __SAMPLE_DOWNLOADS_VERSION__: string
+
+function sampleFileHref(path: string): string {
+  return `${path}?v=${__SAMPLE_DOWNLOADS_VERSION__}`
+}
+
 const englishPdf: SampleFile = {
-  href: '/downloads/grown-chapters-1-3-en.pdf',
+  href: sampleFileHref('/downloads/grown-chapters-1-3-en.pdf'),
   filename: 'Grown-Chapters-1-3.pdf',
   available: true
 }
 
 const spanishPdf: SampleFile = {
-  href: '/downloads/grown-chapters-1-3-es.pdf',
+  href: sampleFileHref('/downloads/grown-chapters-1-3-es.pdf'),
   filename: 'Grown-Capitulos-1-3.pdf',
   available: true
 }
 
 const englishEpub: SampleFile = {
-  href: '/downloads/grown-chapters-1-3-en.epub',
+  href: sampleFileHref('/downloads/grown-chapters-1-3-en.epub'),
   filename: 'Grown-Chapters-1-3.epub',
   available: true
 }
 
 const spanishEpub: SampleFile = {
-  href: '/downloads/grown-chapters-1-3-es.epub',
+  href: sampleFileHref('/downloads/grown-chapters-1-3-es.epub'),
   filename: 'Grown-Capitulos-1-3.epub',
   available: true
 }

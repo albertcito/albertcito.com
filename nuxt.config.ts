@@ -1,4 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { computeSampleDownloadsVersion } from './app/utils/sampleDownloadsVersion'
+
+const sampleDownloadsVersion = computeSampleDownloadsVersion()
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -7,6 +11,12 @@ export default defineNuxtConfig({
     '@nuxt/fonts',
     'nuxt-gtag'
   ],
+
+  vite: {
+    define: {
+      __SAMPLE_DOWNLOADS_VERSION__: JSON.stringify(sampleDownloadsVersion)
+    }
+  },
 
   components: [
     {
