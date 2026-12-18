@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { computeSampleDownloadsVersion } from './app/utils/sampleDownloadsVersion'
+import { computeSampleDownloadsVersion } from './build-utils/sampleDownloadsVersion'
 
 const sampleDownloadsVersion = computeSampleDownloadsVersion()
 

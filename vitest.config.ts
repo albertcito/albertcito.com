@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config'
-import { computeSampleDownloadsVersion } from './app/utils/sampleDownloadsVersion'
+import { computeSampleDownloadsVersion } from './build-utils/sampleDownloadsVersion'
 
 export default defineConfig({
   define: {

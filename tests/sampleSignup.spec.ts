@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { computeSampleDownloadsVersion } from '../app/utils/sampleDownloadsVersion'
+import { computeSampleDownloadsVersion } from '../build-utils/sampleDownloadsVersion'
 import {
   brevoFormAction,
   brevoSignupFields,

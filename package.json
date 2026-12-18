@@ -25,6 +25,7 @@
   "devDependencies": {
     "@nuxt/devtools": "^4.3.0",
     "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "sharp": "^0.34.5",
