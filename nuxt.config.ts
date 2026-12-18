@@ -12,12 +12,6 @@ export default defineNuxtConfig({
     'nuxt-gtag'
   ],
 
-  vite: {
-    define: {
-      __SAMPLE_DOWNLOADS_VERSION__: JSON.stringify(sampleDownloadsVersion)
-    }
-  },
-
   components: [
     {
       path: '~/components',
@@ -63,6 +57,12 @@ export default defineNuxtConfig({
   },
 
   compatibilityDate: '2026-06-30',
+
+  vite: {
+    define: {
+      __SAMPLE_DOWNLOADS_VERSION__: JSON.stringify(sampleDownloadsVersion)
+    }
+  },
 
   eslint: {
     config: {
