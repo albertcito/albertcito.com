@@ -23,6 +23,5 @@ useHead(() => ({
 <template>
   <UApp>
     <NuxtPage />
-    <AnalyticsNotice />
   </UApp>
 </template>

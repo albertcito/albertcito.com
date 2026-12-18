@@ -7,13 +7,9 @@ import {
   brevoSignupFields,
   isValidEmail,
   postBrevoSignup,
-  sampleDownloadEvent,
   sampleDownloadLink,
   sampleEpubs,
   samplePdfs,
-  sampleSignupEvent,
-  trackSampleDownload,
-  trackSampleSignup,
   withBrevoAjax
 } from '../app/utils/sampleSignup'
 
@@ -38,7 +34,7 @@ describe('sample signup', () => {
     expect(withBrevoAjax(action)).toBe(`${action}?isAjax=1`)
   })
 
-  it('sends the Brevo fields without putting the email in analytics', async () => {
+  it('sends the Brevo fields and builds the sample download links', async () => {
     expect(isValidEmail('reader@example.com')).toBe(true)
     expect(isValidEmail(' reader@example.com ')).toBe(true)
     expect(isValidEmail('not-an-email')).toBe(false)
@@ -51,17 +47,6 @@ describe('sample signup', () => {
       .toBe('/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_en')
     expect(sampleDownloadLink('es'))
       .toBe('/es/grown/download?utm_source=website&utm_medium=signup&utm_campaign=grown_sample_es')
-
-    const event = sampleSignupEvent('en')
-    expect(event).toEqual({
-      name: 'sample_signup_success',
-      params: {
-        language: 'en',
-        source_location: 'download_form'
-      }
-    })
-    expect(JSON.stringify(event)).not.toContain('reader@example.com')
-    expect(Object.keys(event.params)).toEqual(['language', 'source_location'])
 
     const fetchImpl = vi.fn(async () => Response.json({ success: true }))
     await expect(postBrevoSignup({
@@ -79,14 +64,6 @@ describe('sample signup', () => {
       },
       body: 'EMAIL=reader%40example.com&OPT_IN=1&locale=en&email_address_check='
     })
-
-    const gtag = vi.fn()
-    trackSampleSignup('en', gtag)
-    expect(gtag).toHaveBeenCalledWith('event', 'sample_signup_success', {
-      language: 'en',
-      source_location: 'download_form'
-    })
-    expect(JSON.stringify(gtag.mock.calls)).not.toContain('@')
 
     const assetVersion = computeSampleDownloadsVersion()
     const englishPdf = {
@@ -119,38 +96,6 @@ describe('sample signup', () => {
     expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.epub')).subarray(0, 2).toString()).toBe('PK')
     expect(existsSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.pdf'))).toBe(true)
     expect(existsSync(resolve(process.cwd(), 'public/downloads/grown-chapters-1-3-es.epub'))).toBe(true)
-    const downloadEvent = sampleDownloadEvent('es')
-    expect(downloadEvent).toEqual({
-      name: 'sample_download_click',
-      params: {
-        language: 'es',
-        file_type: 'pdf',
-        source_location: 'download_page'
-      }
-    })
-    expect(Object.keys(downloadEvent.params)).toEqual(['language', 'file_type', 'source_location'])
-    const downloadGtag = vi.fn()
-    trackSampleDownload('en', 'pdf', downloadGtag)
-    expect(downloadGtag).toHaveBeenCalledWith('event', 'sample_download_click', {
-      language: 'en',
-      file_type: 'pdf',
-      source_location: 'download_page'
-    })
-    expect(sampleDownloadEvent('en', 'epub')).toEqual({
-      name: 'sample_download_click',
-      params: {
-        language: 'en',
-        file_type: 'epub',
-        source_location: 'download_page'
-      }
-    })
-    trackSampleDownload('es', 'epub', downloadGtag)
-    expect(downloadGtag).toHaveBeenLastCalledWith('event', 'sample_download_click', {
-      language: 'es',
-      file_type: 'epub',
-      source_location: 'download_page'
-    })
-    expect(JSON.stringify(downloadGtag.mock.calls)).not.toContain('@')
   })
 
   it('keeps a failed signup from counting as accepted', async () => {

@@ -19,7 +19,6 @@
     "@nuxt/ui": "^4.13.2",
     "@nuxtjs/i18n": "^10.8.0",
     "nuxt": "^4.7.1",
-    "nuxt-gtag": "^5.1.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

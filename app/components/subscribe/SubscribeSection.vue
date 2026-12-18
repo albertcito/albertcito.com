@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const config = useRuntimeConfig()
-const analytics = useAnalytics()
 const email = ref('')
 const emailInput = ref<HTMLInputElement | null>(null)
 const pending = ref(false)
@@ -58,8 +57,6 @@ async function onSubmit(event: Event) {
     }
 
     accepted.value = true
-    const signup = sampleSignupEvent(language)
-    analytics.event(signup.name, signup.params)
   } finally {
     pending.value = false
   }

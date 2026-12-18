@@ -143,16 +143,8 @@ describe('locales', () => {
     expect(esMissing.home).toBe('Ir a Grown')
     expect(esMissing.chapters).toBe('Obtener los capítulos 1–3 gratis')
 
-    const enAnalytics = english.analytics as { text: string, more: string, accept: string, decline: string }
-    const esAnalytics = spanish.analytics as typeof enAnalytics
-    expect(enAnalytics.text).toBe('We use analytics cookies.')
-    expect(enAnalytics.more).toBe('Learn more')
-    expect(enAnalytics.accept).toBe('Accept')
-    expect(enAnalytics.decline).toBe('Decline')
-    expect(esAnalytics.text).toBe('Usamos cookies de análisis.')
-    expect(esAnalytics.more).toBe('Más información')
-    expect(esAnalytics.accept).toBe('Aceptar')
-    expect(esAnalytics.decline).toBe('Rechazar')
+    expect(english.analytics).toBeUndefined()
+    expect(spanish.analytics).toBeUndefined()
 
     const enPrivacy = english.privacy as {
       title: string
@@ -175,23 +167,23 @@ describe('locales', () => {
     const enContinue = english.continue as { link: string }
     const esContinue = spanish.continue as { link: string }
     expect(enPrivacy.title).toBe('Privacy')
-    expect(enPrivacy.updated).toBe('Last updated: December 13, 2026')
+    expect(enPrivacy.updated).toBe('Last updated: December 18, 2026')
     expect(enPrivacy.back).toBe('Back to Grown')
     expect(enPrivacy.collectTitle).toBe('What we collect')
     expect(enPrivacy.useTitle).toBe('How we use it')
     expect(enPrivacy.cookiesTitle).toBe('Cookies')
-    expect(enPrivacy.cookies).toBe('With your consent, this site uses Google Analytics to understand visits and downloads. Declining cookies does not affect reading, signing up, or downloading.')
+    expect(enPrivacy.cookies).toBe('This site counts visits with Cloudflare Web Analytics, which sets no cookies. Reading, signing up, and downloading do not need cookies.')
     expect(enPrivacy.thirdTitle).toBe('Third parties')
     expect(enPrivacy.choicesTitle).toBe('Your choices')
     expect(enPrivacy.contactTitle).toBe('Contact')
     expect(enPrivacy.contact.replaceAll('{\'@\'}', '@')).toBe('Questions, or want your email removed? Write to albert@albertcito.com.')
     expect(esPrivacy.title).toBe('Privacidad')
-    expect(esPrivacy.updated).toBe('Última actualización: 13 de diciembre de 2026')
+    expect(esPrivacy.updated).toBe('Última actualización: 18 de diciembre de 2026')
     expect(esPrivacy.back).toBe('Volver a Grown')
     expect(esPrivacy.collectTitle).toBe('Qué recopilamos')
     expect(esPrivacy.useTitle).toBe('Cómo lo usamos')
     expect(esPrivacy.cookiesTitle).toBe('Cookies')
-    expect(esPrivacy.cookies).toBe('Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.')
+    expect(esPrivacy.cookies).toBe('Este sitio cuenta las visitas con Cloudflare Web Analytics, que no usa cookies. Leer, registrarte y descargar no necesitan cookies.')
     expect(esPrivacy.thirdTitle).toBe('Terceros')
     expect(esPrivacy.choicesTitle).toBe('Tus opciones')
     expect(esPrivacy.contactTitle).toBe('Contacto')

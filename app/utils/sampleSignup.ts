@@ -5,14 +5,6 @@ export type BrevoFormUrls = {
   es: string
 }
 
-export type SampleSignupEvent = {
-  name: 'sample_signup_success'
-  params: {
-    language: SampleLocale
-    source_location: 'download_form'
-  }
-}
-
 export type SampleFile = {
   href: string
   filename: string
@@ -109,70 +101,6 @@ export function brevoSignupFields(email: string, locale: SampleLocale, honeypot 
   })
 }
 
-export function sampleSignupEvent(language: SampleLocale): SampleSignupEvent {
-  return {
-    name: 'sample_signup_success',
-    params: {
-      language,
-      source_location: 'download_form'
-    }
-  }
-}
-
-export type SampleFileType = 'pdf' | 'epub'
-
-export type SampleDownloadEvent = {
-  name: 'sample_download_click'
-  params: {
-    language: SampleLocale
-    file_type: SampleFileType
-    source_location: 'download_page'
-  }
-}
-
-type AnalyticsParams = Record<string, string>
-
-type AnalyticsGtag = (command: 'event', eventName: string, params: AnalyticsParams) => void
-
-export function sampleDownloadEvent(language: SampleLocale, fileType: SampleFileType = 'pdf'): SampleDownloadEvent {
-  return {
-    name: 'sample_download_click',
-    params: {
-      language,
-      file_type: fileType,
-      source_location: 'download_page'
-    }
-  }
-}
-
-/**
- * The download-page file button click.
- * The email address is not a parameter. The page sends it only after analytics consent.
- */
-export function trackSampleDownload(language: SampleLocale, fileType: SampleFileType = 'pdf', gtag?: AnalyticsGtag): void {
-  const send = gtag ?? (typeof window === 'undefined' ? undefined : window.gtag)
-  if (typeof send !== 'function') {
-    return
-  }
-
-  const event = sampleDownloadEvent(language, fileType)
-  send('event', event.name, event.params)
-}
-
-/**
- * Fires only after Brevo accepts the signup.
- * The email address is not a parameter.
- */
-export function trackSampleSignup(language: SampleLocale, gtag?: AnalyticsGtag): void {
-  const send = gtag ?? (typeof window === 'undefined' ? undefined : window.gtag)
-  if (typeof send !== 'function') {
-    return
-  }
-
-  const event = sampleSignupEvent(language)
-  send('event', event.name, event.params)
-}
-
 export async function postBrevoSignup(options: {
   action: string
   email: string
@@ -213,10 +141,4 @@ export async function postBrevoSignup(options: {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object'
-}
-
-declare global {
-  interface Window {
-    gtag?: AnalyticsGtag
-  }
 }

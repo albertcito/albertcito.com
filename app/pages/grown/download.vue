@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 
-const analytics = useAnalytics()
 const language = computed<SampleLocale>(() => locale.value === 'es' ? 'es' : 'en')
 const pdf = computed(() => samplePdfs[language.value])
 const epub = computed(() => sampleEpubs[language.value])
@@ -11,11 +10,6 @@ useSeoMeta({
   title: () => t('download.metaTitle'),
   robots: 'noindex, nofollow'
 })
-
-function onDownloadClick(fileType: SampleFileType) {
-  const download = sampleDownloadEvent(language.value, fileType)
-  analytics.event(download.name, download.params)
-}
 </script>
 
 <template>
@@ -36,7 +30,6 @@ function onDownloadClick(fileType: SampleFileType) {
           :label="t('download.button')"
           :href="pdf.available ? pdf.href : undefined"
           :download="pdf.available ? pdf.filename : undefined"
-          @click="onDownloadClick('pdf')"
         />
         <SiteRedButton
           fill
@@ -44,7 +37,6 @@ function onDownloadClick(fileType: SampleFileType) {
           :label="t('download.epub')"
           :href="epub.available ? epub.href : undefined"
           :download="epub.available ? epub.filename : undefined"
-          @click="onDownloadClick('epub')"
         />
       </div>
       <a

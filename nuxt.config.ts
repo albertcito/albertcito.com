@@ -8,9 +8,22 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxtjs/i18n',
-    '@nuxt/fonts',
-    'nuxt-gtag'
+    '@nuxt/fonts'
   ],
+
+  $production: {
+    app: {
+      head: {
+        script: [
+          {
+            'type': 'module',
+            'src': 'https://static.cloudflareinsights.com/beacon.min.js',
+            'data-cf-beacon': JSON.stringify({ token: '11d9618a38794b27a43176253912c4cf' })
+          }
+        ]
+      }
+    }
+  },
 
   components: [
     {
@@ -44,8 +57,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       brevoFormUrlEn: '',
-      brevoFormUrlEs: '',
-      gtagDebug: false
+      brevoFormUrlEs: ''
     }
   },
 
@@ -87,25 +99,6 @@ export default defineNuxtConfig({
         weights: [300, 400, 500, 600]
       }
     ]
-  },
-
-  // The script stays unloaded until initialize(). Production calls that after
-  // consent. Local dev does not, unless NUXT_PUBLIC_GTAG_DEBUG=true.
-  gtag: {
-    id: 'G-Y9314TSQLP',
-    initMode: 'manual',
-    initCommands: [
-      ['consent', 'default', {
-        analytics_storage: 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        wait_for_update: 500
-      }]
-    ],
-    config: {
-      send_page_view: false
-    }
   },
 
   i18n: {

@@ -104,29 +104,23 @@
     "authorTitle": "Sobre Albert",
     "authorBody": "Albert Tjornehoj es un autor chileno-estadounidense que vive en Hamilton, Massachusetts. Grown es su novela."
   },
-  "analytics": {
-    "text": "Usamos cookies de análisis.",
-    "more": "Más información",
-    "accept": "Aceptar",
-    "decline": "Rechazar"
-  },
   "continue": {
     "link": "Continuar a Grown"
   },
   "privacy": {
     "title": "Privacidad",
-    "updated": "Última actualización: 13 de diciembre de 2026",
+    "updated": "Última actualización: 18 de diciembre de 2026",
     "back": "Volver a Grown",
     "collectTitle": "Qué recopilamos",
     "collect": "Cuando pides los capítulos gratuitos, guardamos tu correo electrónico.",
     "useTitle": "Cómo lo usamos",
     "use": "Usamos ese correo para enviarte los capítulos y noticias ocasionales sobre Grown.",
     "cookiesTitle": "Cookies",
-    "cookies": "Con tu consentimiento, este sitio usa Google Analytics para entender las visitas y descargas. Rechazar las cookies no afecta la lectura, el registro ni la descarga.",
+    "cookies": "Este sitio cuenta las visitas con Cloudflare Web Analytics, que no usa cookies. Leer, registrarte y descargar no necesitan cookies.",
     "thirdTitle": "Terceros",
-    "third": "Tu correo electrónico se guarda en Brevo. El análisis lo proporciona Google.",
+    "third": "Tu correo electrónico se guarda en Brevo. El conteo de visitas lo proporciona Cloudflare Web Analytics.",
     "choicesTitle": "Tus opciones",
-    "choices": "Puedes cancelar cuando quieras con el enlace de cada correo. Puedes rechazar las cookies de análisis. Puedes pedirnos que borremos tu correo.",
+    "choices": "Puedes cancelar cuando quieras con el enlace de cada correo. Puedes pedirnos que borremos tu correo.",
     "contactTitle": "Contacto",
     "contact": "¿Preguntas, o quieres que borremos tu correo? Escribe a albert{'@'}albertcito.com."
   },

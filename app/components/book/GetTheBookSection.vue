@@ -2,9 +2,7 @@
 import { retailerFormats, retailerIsLive, retailers } from '~/utils/retailers'
 import type { Retailer, RetailerFormat } from '~/utils/retailers'
 
-const { t, locale } = useI18n()
-const analytics = useAnalytics()
-const language = computed<SampleLocale>(() => locale.value === 'es' ? 'es' : 'en')
+const { t } = useI18n()
 
 const visibleFormats = computed(() => retailerFormats.filter(format => retailersFor(format).length > 0))
 
@@ -15,15 +13,7 @@ function retailersFor(format: RetailerFormat): readonly Retailer[] {
 function onClick(event: MouseEvent, retailer: Retailer) {
   if (!retailerIsLive(retailer)) {
     event.preventDefault()
-    return
   }
-
-  const click = getBookClickEvent(language.value, retailer)
-  if (!click) {
-    return
-  }
-
-  analytics.event(click.name, click.params)
 }
 </script>
 

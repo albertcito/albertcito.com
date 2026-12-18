@@ -105,7 +105,6 @@ useHead({
       class="underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream"
     >{{ es.footer.privacy }}</a>
   </footer>
-  <AnalyticsNotice />
 </template>
 
 <style>
