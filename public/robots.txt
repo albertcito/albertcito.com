@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /downloads/
+
+Sitemap: https://albertcito.com/sitemap.xml
