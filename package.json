@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "qr": "node scripts/generate-qr.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.165",
@@ -27,6 +28,8 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "jsqr": "^1.4.0",
+    "qrcode": "^1.5.4",
     "sharp": "^0.34.5",
     "typescript": "^6.0.3",
     "vitest": "^3.2.4",

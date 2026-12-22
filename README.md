@@ -9,10 +9,26 @@ npm install
 npm run dev
 npm test
 npm run generate
+npm run qr
 npx serve .output/public
 ```
 
 `npm run generate` builds a GitHub Pages site into `.output/public`.
+
+## Book QR codes
+
+`npm run qr` runs `scripts/generate-qr.mjs`. It writes the two print QR codes and checks them:
+
+| File | Encodes |
+|---|---|
+| `public/qr/from-book-en.png` | `https://albertcito.com/from-book` |
+| `public/qr/from-book-es.png` | `https://albertcito.com/es/from-book` |
+
+Each PNG is 1024 x 1024 px, plain black on white, error correction Q, with a quiet zone of at least 4 modules. Every module is a whole number of pixels, so the edges stay sharp in print. After writing a file, the script decodes it again and exits with an error if the result is not the exact URL, or if the size, colors, or quiet zone are off. A passing run prints `OK` for both files.
+
+To change a URL, edit the `codes` list at the top of `scripts/generate-qr.mjs`, run `npm run qr`, and commit the new PNGs. The codes themselves never change unless the URL does, so a printed book keeps working as long as the `/from-book` and `/es/from-book` pages stay up.
+
+Those pages (`app/pages/from-book.vue`) redirect to `/grown/` and `/es/grown/` with `location.replace`, after the Cloudflare beacon has had time to count the visit. Scans from the book show up in Cloudflare Web Analytics as `/from-book/` and `/es/from-book/`, apart from normal visits. They are `noindex, nofollow` and are not in `public/sitemap.xml`.
 
 ## Deploy
 
