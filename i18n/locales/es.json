@@ -41,6 +41,9 @@
     "play": "Reproducir el tráiler",
     "caption": "Ver el tráiler cinematográfico"
   },
+  "premise": {
+    "text": "Macrina es una mente biológica creada para pensar más rápido que cualquier máquina. María la acogió y le enseñó lo que ningún laboratorio podía: cómo vivir, y para qué. Pero los que la cultivaron quieren recuperar su propiedad. Y Macrina debe decidir cuánto vale su libertad, y qué clase de persona, si es una persona, elegirá ser."
+  },
   "voices": {
     "kicker": "Las voces de Grown",
     "label": "Fragmentos temáticos",

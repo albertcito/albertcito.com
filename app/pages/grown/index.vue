@@ -9,6 +9,7 @@ useSectionHash()
     <main>
       <HeroSection />
       <TrailerSection />
+      <PremiseSection />
       <VoicesSection />
       <SubscribeSection />
       <GetTheBookSection />

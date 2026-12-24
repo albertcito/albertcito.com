@@ -41,6 +41,9 @@
     "play": "Play trailer",
     "caption": "Watch the cinematic trailer"
   },
+  "premise": {
+    "text": "Macrina is a biological mind built to think faster than any machine. Maria took her in and taught her what no laboratory could: how to live—and why. But the people who grew her want their property returned. And Macrina must decide what her freedom is worth—and what kind of person, if she is a person, she will choose to be."
+  },
   "voices": {
     "kicker": "The voices of Grown",
     "label": "Thematic fragments",

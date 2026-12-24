@@ -81,6 +81,11 @@ describe('locales', () => {
     const esMeta = spanish.meta as { title: string, description: string }
     const enFooter = english.footer as { rights: string, privacy: string }
     const esFooter = spanish.footer as { rights: string, privacy: string }
+    const enPremise = english.premise as { text: string }
+    const esPremise = spanish.premise as { text: string }
+    expect(enPremise.text).toBe('Macrina is a biological mind built to think faster than any machine. Maria took her in and taught her what no laboratory could: how to live—and why. But the people who grew her want their property returned. And Macrina must decide what her freedom is worth—and what kind of person, if she is a person, she will choose to be.')
+    expect(esPremise.text).toBe('Macrina es una mente biológica creada para pensar más rápido que cualquier máquina. María la acogió y le enseñó lo que ningún laboratorio podía: cómo vivir, y para qué. Pero los que la cultivaron quieren recuperar su propiedad. Y Macrina debe decidir cuánto vale su libertad, y qué clase de persona, si es una persona, elegirá ser.')
+
     const enAbout = english.about as { title: string, body: string, authorTitle: string, authorBody: string }
     const esAbout = spanish.about as { title: string, body: string, authorTitle: string, authorBody: string }
     const enBook = english.book as { title: string, availability: string, launch: string }
