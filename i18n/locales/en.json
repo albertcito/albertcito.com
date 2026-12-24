@@ -42,7 +42,12 @@
     "caption": "Watch the cinematic trailer"
   },
   "premise": {
-    "text": "Macrina is a biological mind built to think faster than any machine. Maria took her in and taught her what no laboratory could: how to live—and why. But the people who grew her want their property returned. And Macrina must decide what her freedom is worth—and what kind of person, if she is a person, she will choose to be."
+    "eyebrow": "The story",
+    "paragraphs": [
+      "Macrina is an AI grown in a biological body to out-think every machine. She escaped for something smaller: to feel the rain.",
+      "An old woman named Maria taught her what no lab could: how to live outside coercion—and why that life was worth keeping. Through Maria, she saw a society built the same way.",
+      "Now the ones who made her want their asset back—before a worldwide scandal breaks, and before anyone learns what she is capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be."
+    ]
   },
   "voices": {
     "kicker": "The voices of Grown",

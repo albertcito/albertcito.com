@@ -81,10 +81,20 @@ describe('locales', () => {
     const esMeta = spanish.meta as { title: string, description: string }
     const enFooter = english.footer as { rights: string, privacy: string }
     const esFooter = spanish.footer as { rights: string, privacy: string }
-    const enPremise = english.premise as { text: string }
-    const esPremise = spanish.premise as { text: string }
-    expect(enPremise.text).toBe('Macrina is a biological mind built to think faster than any machine. Maria took her in and taught her what no laboratory could: how to live—and why. But the people who grew her want their property returned. And Macrina must decide what her freedom is worth—and what kind of person, if she is a person, she will choose to be.')
-    expect(esPremise.text).toBe('Macrina es una mente biológica creada para pensar más rápido que cualquier máquina. María la acogió y le enseñó lo que ningún laboratorio podía: cómo vivir, y para qué. Pero los que la cultivaron quieren recuperar su propiedad. Y Macrina debe decidir cuánto vale su libertad, y qué clase de persona, si es una persona, elegirá ser.')
+    const enPremise = english.premise as { eyebrow: string, paragraphs: string[] }
+    const esPremise = spanish.premise as { eyebrow: string, paragraphs: string[] }
+    expect(enPremise.eyebrow).toBe('The story')
+    expect(esPremise.eyebrow).toBe('La historia')
+    expect(enPremise.paragraphs).toEqual([
+      'Macrina is an AI grown in a biological body to out-think every machine. She escaped for something smaller: to feel the rain.',
+      'An old woman named Maria taught her what no lab could: how to live outside coercion—and why that life was worth keeping. Through Maria, she saw a society built the same way.',
+      'Now the ones who made her want their asset back—before a worldwide scandal breaks, and before anyone learns what she is capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.'
+    ])
+    expect(esPremise.paragraphs).toEqual([
+      'Macrina es una IA cultivada en un cuerpo biológico para superar en inteligencia a cualquier máquina. Escapó por algo más pequeño: sentir la lluvia.',
+      'Una mujer mayor llamada María le enseñó lo que ningún laboratorio podía: cómo vivir fuera de la coerción, y por qué esa vida valía la pena conservarla. A través de María vio una sociedad construida de la misma manera.',
+      'Ahora los que la hicieron quieren recuperar su activo, antes de que estalle un escándalo mundial y antes de que alguien descubra de lo que es capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser.'
+    ])
 
     const enAbout = english.about as { title: string, body: string, authorTitle: string, authorBody: string }
     const esAbout = spanish.about as { title: string, body: string, authorTitle: string, authorBody: string }

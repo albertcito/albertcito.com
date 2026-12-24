@@ -42,7 +42,12 @@
     "caption": "Ver el tráiler cinematográfico"
   },
   "premise": {
-    "text": "Macrina es una mente biológica creada para pensar más rápido que cualquier máquina. María la acogió y le enseñó lo que ningún laboratorio podía: cómo vivir, y para qué. Pero los que la cultivaron quieren recuperar su propiedad. Y Macrina debe decidir cuánto vale su libertad, y qué clase de persona, si es una persona, elegirá ser."
+    "eyebrow": "La historia",
+    "paragraphs": [
+      "Macrina es una IA cultivada en un cuerpo biológico para superar en inteligencia a cualquier máquina. Escapó por algo más pequeño: sentir la lluvia.",
+      "Una mujer mayor llamada María le enseñó lo que ningún laboratorio podía: cómo vivir fuera de la coerción, y por qué esa vida valía la pena conservarla. A través de María vio una sociedad construida de la misma manera.",
+      "Ahora los que la hicieron quieren recuperar su activo, antes de que estalle un escándalo mundial y antes de que alguien descubra de lo que es capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser."
+    ]
   },
   "voices": {
     "kicker": "Las voces de Grown",
