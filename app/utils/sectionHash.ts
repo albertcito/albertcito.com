@@ -4,7 +4,7 @@ import { launchListId } from './continueDestination'
 export const heroSectionId = 'overview'
 
 /** Document order. These are the only ids the address bar may use. */
-export const sectionHashIds = [heroSectionId, 'trailer', 'voices', 'sample', launchListId, 'about'] as const
+export const sectionHashIds = [heroSectionId, 'trailer', 'story', 'voices', 'sample', launchListId, 'about'] as const
 
 export type SectionBox = {
   id: string

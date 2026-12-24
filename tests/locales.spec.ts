@@ -81,6 +81,10 @@ describe('locales', () => {
     const esMeta = spanish.meta as { title: string, description: string }
     const enFooter = english.footer as { rights: string, privacy: string }
     const esFooter = spanish.footer as { rights: string, privacy: string }
+    const enNav = english.nav as { story: string, overview: string }
+    const esNav = spanish.nav as { story: string, overview: string }
+    expect(enNav.story).toBe('Story')
+    expect(esNav.story).toBe('Historia')
     const enPremise = english.premise as { eyebrow: string, paragraphs: string[] }
     const esPremise = spanish.premise as { eyebrow: string, paragraphs: string[] }
     expect(enPremise.eyebrow).toBe('The story')

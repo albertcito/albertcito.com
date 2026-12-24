@@ -14,7 +14,8 @@ import type { SectionBox } from '../app/utils/sectionHash'
 const sections: SectionBox[] = [
   { id: 'overview', top: 0, bottom: 800 },
   { id: 'trailer', top: 800, bottom: 1200 },
-  { id: 'voices', top: 1200, bottom: 2000 },
+  { id: 'story', top: 1200, bottom: 1700 },
+  { id: 'voices', top: 1700, bottom: 2000 },
   { id: 'sample', top: 2000, bottom: 2600 },
   { id: 'get-the-book', top: 2600, bottom: 3200 },
   { id: 'about', top: 3200, bottom: 3800 }
@@ -28,8 +29,10 @@ describe('section hash', () => {
   })
 
   it('uses the section that fills the viewport', () => {
-    const voices = sections.map(section => ({ ...section, top: section.top - 1400, bottom: section.bottom - 1400 }))
-    expect(sectionInView(voices, 800, 1400, 4000)).toBe('voices')
+    const voices = sections.map(section => ({ ...section, top: section.top - 1700, bottom: section.bottom - 1700 }))
+    expect(sectionInView(voices, 800, 1700, 4000)).toBe('voices')
+    const story = sections.map(section => ({ ...section, top: section.top - 1200, bottom: section.bottom - 1200 }))
+    expect(sectionInView(story, 800, 1200, 4000)).toBe('story')
   })
 
   it('keeps a short section parked under the header', () => {
@@ -51,6 +54,8 @@ describe('section hash', () => {
 
   it('reads only real section hashes', () => {
     expect(sectionIdFromHash('#about')).toBe('about')
+    expect(sectionIdFromHash('#story')).toBe('story')
+    expect(hashForSection('story')).toBe('#story')
     expect(sectionIdFromHash('#overview')).toBeNull()
     expect(sectionIdFromHash('')).toBeNull()
     expect(sectionIdFromHash('#nope')).toBeNull()

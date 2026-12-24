@@ -4,10 +4,13 @@ const paragraphs = computed(() => (tm('premise.paragraphs') as string[]).map(par
 </script>
 
 <template>
-  <section class="border-b border-cream/15 px-5 py-16 md:px-16 md:py-20">
+  <section
+    id="story"
+    class="border-b border-cream/15 px-5 py-16 md:px-16 md:py-20"
+  >
     <div class="mx-auto max-w-6xl min-[900px]:grid min-[900px]:grid-cols-[1fr_2fr] min-[900px]:items-center min-[900px]:gap-16">
       <div>
-        <p class="text-[11px] tracking-[0.28em] text-highlighted/70 uppercase text-center">
+        <p class="text-center text-[11px] tracking-[0.28em] text-highlighted/70 uppercase">
           {{ t('premise.eyebrow') }}
         </p>
       </div>

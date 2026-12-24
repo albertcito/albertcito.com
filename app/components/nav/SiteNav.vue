@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
     <nav
       data-site-bar
       :aria-label="t('nav.label')"
-      class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4 md:grid md:grid-cols-[auto_1fr_auto] md:px-8"
+      class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-4 min-[900px]:grid min-[900px]:grid-cols-[auto_1fr_auto] md:px-8"
     >
       <a
         href="#overview"
@@ -73,11 +73,11 @@ onBeforeUnmount(() => {
       </a>
 
       <SiteNavLinks
-        class="hidden justify-center md:flex"
+        class="hidden justify-center min-[900px]:flex"
         @navigate="open = false"
       />
 
-      <div class="ms-auto flex items-center gap-3 md:ms-0 md:justify-end">
+      <div class="ms-auto flex items-center gap-3 min-[900px]:ms-0 min-[900px]:justify-end">
         <SiteLangSwitch />
         <InertButton
           :label="t('nav.getBook')"
@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
         />
         <button
           type="button"
-          class="inline-flex size-9 flex-col items-center justify-center gap-1.5 border border-cream/30 md:hidden focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream"
+          class="inline-flex size-9 flex-col items-center justify-center gap-1.5 border border-cream/30 min-[900px]:hidden focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream"
           :aria-expanded="open"
           :aria-controls="menuId"
           :aria-label="open ? t('nav.closeMenu') : t('nav.openMenu')"
@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
     <div
       v-if="open"
       :id="menuId"
-      class="border-t border-cream/15 bg-default px-4 py-4 md:hidden"
+      class="border-t border-cream/15 bg-default px-4 py-4 min-[900px]:hidden"
     >
       <SiteNavLinks
         class="flex flex-col"
