@@ -125,6 +125,6 @@ export default defineNuxtConfig({
 
   prerender: {
     crawlLinks: true,
-    routes: ['/', '/grow', '/es', '/es/grow', '/grown', '/es/grown', '/grown/continue', '/es/grown/continue', '/grown/download', '/es/grown/download', '/from-book', '/es/from-book', '/privacy', '/es/privacy']
+    routes: ['/', '/grow', '/es', '/es/grow', '/grown', '/es/grown', '/grown/continue', '/es/grown/continue', '/grown/download', '/es/grown/download', '/from-book', '/es/from-book', '/privacy', '/es/privacy', '/grown/library', '/grown/from-library']
   }
 })

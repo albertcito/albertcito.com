@@ -16,7 +16,9 @@ const QUIET_MODULES = 4
 
 const codes = [
   { file: 'public/qr/from-book-en.png', url: 'https://albertcito.com/from-book' },
-  { file: 'public/qr/from-book-es.png', url: 'https://albertcito.com/es/from-book' }
+  { file: 'public/qr/from-book-es.png', url: 'https://albertcito.com/es/from-book' },
+  { file: 'public/qr/grown-library.png', url: 'https://albertcito.com/grown/library' },
+  { file: 'public/qr/grown-from-library.png', url: 'https://albertcito.com/grown/from-library' }
 ]
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
