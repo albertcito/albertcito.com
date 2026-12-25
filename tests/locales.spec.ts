@@ -87,19 +87,15 @@ describe('locales', () => {
     expect(esNav.story).toBe('Historia')
     const enPremise = english.premise as { eyebrow: string, positioning: string, paragraphs: string[] }
     const esPremise = spanish.premise as { eyebrow: string, positioning: string, paragraphs: string[] }
-    expect(enPremise.positioning).toBe('A Boston waterfront techno-thriller, and a theological and political meditation on personhood, memory, and coercion.')
-    expect(esPremise.positioning).toBe('Un thriller tecnológico en el puerto de Boston, y una meditación teológica y política sobre qué significa ser persona, la memoria y la coerción.')
+    expect(enPremise.positioning).toBe('A Boston waterfront techno-thriller exploring politics and theology through personhood, memory, coercion, and freedom.')
+    expect(esPremise.positioning).toBe('Un tecno-thriller en Boston que explora la política y la teología, y profundiza en qué es una persona, la memoria, la coerción y la libertad.')
     expect(enPremise.eyebrow).toBe('The story')
     expect(esPremise.eyebrow).toBe('La historia')
     expect(enPremise.paragraphs).toEqual([
-      'Macrina is an AI grown in a biological body to out-think every machine. She escaped for something more human: to feel the rain.',
-      'An old woman named Maria taught her what no lab could: how to live without coercion—and why that life was worth living. Through Maria, she saw a society built the same way.',
-      'Now the ones who grew her want their property back before a worldwide scandal breaks and anyone learns what she might be capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.'
+      'Macrina is an artificial mind grown in a biological body to out-think every machine. She escaped for something more human: to feel the rain. An old woman named Maria taught her what no lab could: how to live without coercion—and why that life was worth living. Through Maria, she saw a society built the same way. Now the ones who grew her want their property back before a worldwide scandal breaks and anyone learns what she might be capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.'
     ])
     expect(esPremise.paragraphs).toEqual([
-      'Macrina es una IA cultivada en un cuerpo biológico para superar a cualquier máquina en inteligencia. Escapó por algo más humano: sentir la lluvia.',
-      'Una anciana llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla. A través de María vio una sociedad construida de la misma manera.',
-      'Ahora quienes la cultivaron quieren recuperar su propiedad antes de que estalle un escándalo mundial y alguien descubra de lo que puede ser capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser.'
+      'Macrina es una mente artificial cultivada en un cuerpo biológico para superar a cualquier máquina en inteligencia. Escapó por algo más humano: sentir la lluvia. Una anciana llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla. A través de María vio una sociedad construida de la misma manera. Ahora quienes la cultivaron quieren recuperar su propiedad antes de que estalle un escándalo mundial y alguien descubra de lo que puede ser capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser.'
     ])
 
     const enAbout = english.about as { title: string, body: string, authorTitle: string, authorBody: string }
