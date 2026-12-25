@@ -26,7 +26,7 @@ describe('library page', () => {
     expect(libraryBibliography.map(row => row.label)).toContain('Library of Congress Control Number')
     expect(libraryDownloads.map(item => item.href)).toEqual([
       '/downloads/grown-discussion-questions.pdf',
-      '/downloads/grown-flyer-library.pdf',
+      '/downloads/grown-library-info-sheet.pdf',
       '/grown/'
     ])
   })

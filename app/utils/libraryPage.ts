@@ -46,7 +46,7 @@ export const libraryBibliography = [
 
 export const libraryDownloads = [
   { label: 'Discussion questions (PDF)', href: '/downloads/grown-discussion-questions.pdf' },
-  { label: 'Library flyer (PDF)', href: '/downloads/grown-flyer-library.pdf' },
+  { label: 'Library flyer (PDF)', href: '/downloads/grown-library-info-sheet.pdf' },
   { label: 'Free Chapters 1–3', href: '/grown/' }
 ] as const
 
