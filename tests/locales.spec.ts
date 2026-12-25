@@ -85,8 +85,10 @@ describe('locales', () => {
     const esNav = spanish.nav as { story: string, overview: string }
     expect(enNav.story).toBe('Story')
     expect(esNav.story).toBe('Historia')
-    const enPremise = english.premise as { eyebrow: string, paragraphs: string[] }
-    const esPremise = spanish.premise as { eyebrow: string, paragraphs: string[] }
+    const enPremise = english.premise as { eyebrow: string, positioning: string, paragraphs: string[] }
+    const esPremise = spanish.premise as { eyebrow: string, positioning: string, paragraphs: string[] }
+    expect(enPremise.positioning).toBe('A Boston waterfront techno-thriller, and a theological and political meditation on personhood, memory, and coercion.')
+    expect(esPremise.positioning).toBe('Un thriller tecnológico en el puerto de Boston, y una meditación teológica y política sobre qué significa ser persona, la memoria y la coerción.')
     expect(enPremise.eyebrow).toBe('The story')
     expect(esPremise.eyebrow).toBe('La historia')
     expect(enPremise.paragraphs).toEqual([
