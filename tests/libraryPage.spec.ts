@@ -3,10 +3,12 @@ import {
   libraryAbout,
   libraryBibliography,
   libraryDownloads,
+  libraryFormAction,
+  libraryFormEntries,
   libraryReasons,
+  libraryRequestFields,
   libraryRequestIsComplete,
-  libraryRequestMailto,
-  libraryRequestSubject
+  postLibraryRequest
 } from '../app/utils/libraryPage'
 
 const complete = {
@@ -38,13 +40,54 @@ describe('library page', () => {
     expect(libraryRequestIsComplete({ ...complete, name: '  ' })).toBe(false)
   })
 
-  it('builds a mailto with the library subject and no analytics payload', () => {
-    const href = libraryRequestMailto({ ...complete, message: 'Please send two copies.' })
-    expect(href.startsWith('mailto:albert@albertcito.com?')).toBe(true)
-    const query = new URLSearchParams(href.slice(href.indexOf('?') + 1))
-    expect(query.get('subject')).toBe(libraryRequestSubject)
-    expect(query.get('body')).toContain('Library: Hamilton Public Library')
-    expect(query.get('body')).toContain('Please send two copies.')
-    expect(href).not.toContain('utm_')
+  it('posts the request fields to the Google Form and sends no analytics payload', async () => {
+    const request = { ...complete, message: 'Please send two copies.' }
+    const fields = libraryRequestFields(request)
+    expect(libraryFormAction).toBe('https://docs.google.com/forms/d/e/1FAIpQLScL2Vt1USYRuXbbGmo8fuBP9q3WhEqCeD9LOKOyCpCMWWUJ9w/formResponse')
+    expect(fields.get(libraryFormEntries.name)).toBe('Ada')
+    expect(fields.get(libraryFormEntries.library)).toBe('Hamilton Public Library')
+    expect(fields.get(libraryFormEntries.town)).toBe('Hamilton, MA')
+    expect(fields.get(libraryFormEntries.email)).toBe('ada@example.com')
+    expect(fields.get(libraryFormEntries.purpose)).toBe('Book club')
+    expect(fields.get(libraryFormEntries.message)).toBe('Please send two copies.')
+    expect(fields.toString()).not.toContain('utm_')
+
+    const posts: { url: string, body: string }[] = []
+    const ok = await postLibraryRequest({
+      request,
+      fetchImpl: async (url, init) => {
+        posts.push({
+          url: String(url),
+          body: String(init?.body ?? '')
+        })
+        return new Response(null, { status: 200 })
+      }
+    })
+    expect(ok).toBe(true)
+    expect(posts).toEqual([{
+      url: libraryFormAction,
+      body: fields.toString()
+    }])
+  })
+
+  it('does not post an incomplete request, and reports a network failure', async () => {
+    let called = false
+    const skipped = await postLibraryRequest({
+      request: { ...complete, email: 'not-an-email' },
+      fetchImpl: async () => {
+        called = true
+        return new Response(null, { status: 200 })
+      }
+    })
+    expect(skipped).toBe(false)
+    expect(called).toBe(false)
+
+    const failed = await postLibraryRequest({
+      request: complete,
+      fetchImpl: async () => {
+        throw new Error('offline')
+      }
+    })
+    expect(failed).toBe(false)
   })
 })

@@ -184,7 +184,8 @@ describe('locales', () => {
     const enContinue = english.continue as { link: string }
     const esContinue = spanish.continue as { link: string }
     expect(enPrivacy.title).toBe('Privacy')
-    expect(enPrivacy.updated).toBe('Last updated: December 18, 2026')
+    expect(enPrivacy.updated).toBe('Last updated: December 25, 2026')
+    expect(enPrivacy.third).toContain('Google Forms')
     expect(enPrivacy.back).toBe('Back to Grown')
     expect(enPrivacy.collectTitle).toBe('What we collect')
     expect(enPrivacy.useTitle).toBe('How we use it')
@@ -195,7 +196,8 @@ describe('locales', () => {
     expect(enPrivacy.contactTitle).toBe('Contact')
     expect(enPrivacy.contact.replaceAll('{\'@\'}', '@')).toBe('Questions, or want your email removed? Write to albert@albertcito.com.')
     expect(esPrivacy.title).toBe('Privacidad')
-    expect(esPrivacy.updated).toBe('Última actualización: 18 de diciembre de 2026')
+    expect(esPrivacy.updated).toBe('Última actualización: 25 de diciembre de 2026')
+    expect(esPrivacy.third).toContain('Google Forms')
     expect(esPrivacy.back).toBe('Volver a Grown')
     expect(esPrivacy.collectTitle).toBe('Qué recopilamos')
     expect(esPrivacy.useTitle).toBe('Cómo lo usamos')

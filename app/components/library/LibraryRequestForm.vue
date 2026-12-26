@@ -6,13 +6,15 @@ const email = ref('')
 const purpose = ref('')
 const message = ref('')
 const invalid = ref(false)
+const failed = ref(false)
+const pending = ref(false)
 const sent = ref(false)
 
 const fieldClass = 'mt-1 w-full border border-cream/25 bg-transparent px-4 py-2.5 text-sm text-highlighted placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream'
 
-function onSubmit(event: Event) {
+async function onSubmit(event: Event) {
   event.preventDefault()
-  if (sent.value) {
+  if (pending.value || sent.value) {
     return
   }
 
@@ -27,11 +29,20 @@ function onSubmit(event: Event) {
 
   if (!libraryRequestIsComplete(request)) {
     invalid.value = true
+    failed.value = false
     return
   }
 
   invalid.value = false
-  window.location.href = libraryRequestMailto(request)
+  failed.value = false
+  pending.value = true
+  const ok = await postLibraryRequest({ request })
+  pending.value = false
+  if (!ok) {
+    failed.value = true
+    return
+  }
+
   sent.value = true
 }
 </script>
@@ -59,6 +70,14 @@ function onSubmit(event: Event) {
       >
         Please fill in your name, library, town and state, a valid email, and what the copy is for.
       </p>
+      <p
+        v-if="failed"
+        id="library-request-send-error"
+        role="alert"
+        class="text-sm text-primary"
+      >
+        The request could not be sent. Please try again, or write to {{ libraryEmail }}.
+      </p>
       <label class="text-sm text-highlighted">
         Your name
         <input
@@ -67,6 +86,7 @@ function onSubmit(event: Event) {
           name="name"
           required
           autocomplete="name"
+          :disabled="pending"
           :class="fieldClass"
         >
       </label>
@@ -78,6 +98,7 @@ function onSubmit(event: Event) {
           name="library"
           required
           autocomplete="organization"
+          :disabled="pending"
           :class="fieldClass"
         >
       </label>
@@ -88,6 +109,7 @@ function onSubmit(event: Event) {
           type="text"
           name="town"
           required
+          :disabled="pending"
           :class="fieldClass"
         >
       </label>
@@ -99,6 +121,7 @@ function onSubmit(event: Event) {
           name="email"
           required
           autocomplete="email"
+          :disabled="pending"
           :class="fieldClass"
         >
       </label>
@@ -108,6 +131,7 @@ function onSubmit(event: Event) {
           v-model="purpose"
           name="purpose"
           required
+          :disabled="pending"
           :class="fieldClass"
         >
           <option
@@ -131,12 +155,14 @@ function onSubmit(event: Event) {
           v-model="message"
           name="message"
           rows="4"
+          :disabled="pending"
           :class="fieldClass"
         />
       </label>
       <button
         type="submit"
-        class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] text-cream uppercase hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream sm:w-auto"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] text-cream uppercase hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        :disabled="pending"
       >
         Send request
         <span aria-hidden="true">→</span>

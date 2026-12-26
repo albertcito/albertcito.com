@@ -1,7 +1,16 @@
 import { isValidEmail } from './sampleSignup'
 
 export const libraryEmail = 'albert@albertcito.com'
-export const libraryRequestSubject = 'Library copy request — Grown'
+export const libraryFormAction = 'https://docs.google.com/forms/d/e/1FAIpQLScL2Vt1USYRuXbbGmo8fuBP9q3WhEqCeD9LOKOyCpCMWWUJ9w/formResponse'
+
+export const libraryFormEntries = {
+  name: 'entry.1957972857',
+  library: 'entry.202498195',
+  town: 'entry.1056058722',
+  email: 'entry.2030377232',
+  purpose: 'entry.1356019344',
+  message: 'entry.268712051'
+} as const
 
 export const libraryPurposes = [
   'Collection',
@@ -58,23 +67,38 @@ export function libraryRequestIsComplete(request: LibraryRequest): boolean {
     && (libraryPurposes as readonly string[]).includes(request.purpose)
 }
 
-/** Opens the visitor's mail app. The static site has no server to send the request itself. */
-export function libraryRequestMailto(request: LibraryRequest): string {
-  const lines = [
-    `Name: ${request.name.trim()}`,
-    `Library: ${request.library.trim()}`,
-    `Town and state: ${request.town.trim()}`,
-    `Email: ${request.email.trim()}`,
-    `What is it for?: ${request.purpose}`
-  ]
-  const message = request.message.trim()
-  if (message !== '') {
-    lines.push('', message)
+export function libraryRequestFields(request: LibraryRequest): URLSearchParams {
+  return new URLSearchParams({
+    [libraryFormEntries.name]: request.name.trim(),
+    [libraryFormEntries.library]: request.library.trim(),
+    [libraryFormEntries.town]: request.town.trim(),
+    [libraryFormEntries.email]: request.email.trim(),
+    [libraryFormEntries.purpose]: request.purpose,
+    [libraryFormEntries.message]: request.message.trim(),
+    fvv: '1',
+    pageHistory: '0'
+  })
+}
+
+/** Posts the request to the Google Form. The browser cannot read Google's reply. */
+export async function postLibraryRequest(options: {
+  request: LibraryRequest
+  fetchImpl?: typeof fetch
+}): Promise<boolean> {
+  if (!libraryRequestIsComplete(options.request)) {
+    return false
   }
 
-  const query = new URLSearchParams({
-    subject: libraryRequestSubject,
-    body: lines.join('\n')
-  })
-  return `mailto:${libraryEmail}?${query.toString()}`
+  const fetchImpl = options.fetchImpl ?? fetch
+  try {
+    await fetchImpl(libraryFormAction, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: libraryRequestFields(options.request)
+    })
+  } catch {
+    return false
+  }
+
+  return true
 }
