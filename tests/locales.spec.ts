@@ -124,6 +124,12 @@ describe('locales', () => {
     expect(esBook.title).toBe('Consigue el libro')
     expect(esBook.availability).toBe('Edición en inglés: finales de enero / principios de febrero de 2027. Edición en español: próximamente.')
     expect(esBook.launch).toBe('Disponible en el lanzamiento:')
+    const enDirect = english.book as { buyDirect: string, buyDirectNote: string }
+    const esDirect = spanish.book as { buyDirect: string, buyDirectNote: string }
+    expect(enDirect.buyDirect).toBe('Buy direct from Albert — $14.99')
+    expect(enDirect.buyDirectNote).toBe('Direct orders · US shipping only')
+    expect(esDirect.buyDirect).toBe('Compra directo con Albert — $14.99')
+    expect(esDirect.buyDirectNote).toBe('Pedidos directos · Envíos solo dentro de EE. UU.')
 
     const enSubscribe = english.subscribe as { success: string, download: string, error: string }
     expect(enSubscribe.success).toBe('You\'re in. Your Chapters 1–3 are on the way.')
