@@ -104,7 +104,9 @@
     "launch": "Available at launch:",
     "ebook": "Ebook",
     "paperback": "Paperback",
-    "audiobook": "Audiobook"
+    "audiobook": "Audiobook",
+    "buyDirect": "Buy direct from Albert — $14.99",
+    "buyDirectNote": "Direct orders · US shipping only"
   },
   "about": {
     "title": "The idea behind Grown",

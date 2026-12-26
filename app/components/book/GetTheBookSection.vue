@@ -2,7 +2,8 @@
 import { retailerFormats, retailerIsLive, retailers } from '~/utils/retailers'
 import type { Retailer, RetailerFormat } from '~/utils/retailers'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const directHref = computed(() => directSalesHref(locale.value))
 
 const visibleFormats = computed(() => retailerFormats.filter(format => retailersFor(format).length > 0))
 
@@ -40,6 +41,22 @@ function onClick(event: MouseEvent, retailer: Retailer) {
         <h3 class="text-[11px] tracking-[0.22em] text-highlighted/55 uppercase">
           {{ t(`book.${format}`) }}
         </h3>
+        <div
+          v-if="format === 'paperback' && directHref"
+          class="mt-3 flex flex-col items-center pb-3"
+        >
+          <a
+            :href="directHref"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex max-w-full items-center justify-center rounded-sm bg-primary px-4 py-2.5 text-center text-[11px] font-medium tracking-[0.16em] text-cream uppercase hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream"
+          >
+            {{ t('book.buyDirect') }}
+          </a>
+          <p class="mt-1 text-center text-xs leading-relaxed text-muted">
+            {{ t('book.buyDirectNote') }}
+          </p>
+        </div>
         <ul class="mt-3 flex flex-wrap items-center justify-center gap-3">
           <li
             v-for="retailer in retailersFor(format)"
