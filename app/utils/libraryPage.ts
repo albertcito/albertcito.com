@@ -40,7 +40,7 @@ export const libraryBibliography = [
   { label: 'English paperback', value: 'ISBN 979-8-9834454-0-6 · 236 pages · 5 × 8 in · $14.99' },
   { label: 'Spanish paperback', value: 'ISBN 979-8-9834454-1-3 · 262 pages · 5 × 8 in · $14.99' },
   { label: 'Library of Congress Control Number', value: '[NUMBER]' },
-  { label: 'Categories', value: 'Christian Science Fiction · [CATEGORY 2] · [CATEGORY 3]' },
+  { label: 'Categories', value: 'Science Fiction' },
   { label: 'Also available', value: 'ebook in English and Spanish.' }
 ] as const
 

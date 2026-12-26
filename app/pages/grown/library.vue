@@ -60,7 +60,7 @@ function copyValue(value: string) {
             A Boston waterfront techno-thriller exploring politics and theology through personhood, memory, coercion, and freedom.
           </p>
           <p class="mt-4 text-sm leading-relaxed text-highlighted/80 md:text-base">
-            by Albert Tjornehoj, a Chilean-American author living in Hamilton, Massachusetts.
+            by Albert Tjornehoj, a Chilean-American author living in Massachusetts.
           </p>
         </div>
       </section>
