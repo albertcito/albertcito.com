@@ -1,13 +1,13 @@
 /**
- * Direct paperback sales. Edit this file to turn the button on.
- * Leave the flag false until the Payhip pages exist.
+ * Direct paperback sales. Preview is on so the button is visible.
+ * Restore the flag to false and empty the URLs before merge.
  */
-export const directSalesEnabled = false
+export const directSalesEnabled = true
 
-/** Payhip product URLs. Leave empty until the pages exist. */
-export const payhipUrlEn = ''
+/** Preview placeholders until the Payhip pages exist. */
+export const payhipUrlEn = '#'
 
-export const payhipUrlEs = ''
+export const payhipUrlEs = '#'
 
 /** The Payhip URL for this language, or empty when direct sales are off or the URL is not set. */
 export function directSalesHref(locale: string): string {
