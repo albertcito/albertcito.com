@@ -158,6 +158,8 @@ function copyValue(value: string) {
             >
               <a
                 :href="item.href"
+                :target="'newTab' in item && item.newTab ? '_blank' : undefined"
+                :rel="'newTab' in item && item.newTab ? 'noopener' : undefined"
                 class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
               >
                 {{ item.label }}

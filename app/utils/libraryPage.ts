@@ -54,7 +54,12 @@ export const libraryBibliography = [
 ] as const
 
 export const libraryDownloads = [
-  { label: 'Discussion questions (PDF)', href: '/downloads/grown-discussion-questions.pdf' },
+  { label: 'Discussion Questions — PDF, ready to print', href: '/downloads/grown-discussion-questions.pdf' },
+  {
+    label: 'Discussion Questions — Google Doc, make a copy and edit for your club',
+    href: 'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy',
+    newTab: true
+  },
   { label: 'Library flyer (PDF)', href: '/downloads/grown-library-info-sheet.pdf' },
   { label: 'Free Chapters 1–3', href: '/grown/' }
 ] as const
