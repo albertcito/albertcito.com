@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   libraryAbout,
@@ -31,6 +33,7 @@ describe('library page', () => {
       '/downloads/grown-library-info-sheet.pdf',
       '/grown/'
     ])
+    expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-discussion-questions.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
   })
 
   it('requires the request fields and a real purpose', () => {
