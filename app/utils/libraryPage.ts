@@ -59,12 +59,48 @@ export const libraryDownloads = [
   { label: 'Free Chapters 1–3', href: '/grown/' }
 ] as const
 
+export const libraryRequestFieldsInOrder = [
+  'name',
+  'library',
+  'town',
+  'email',
+  'purpose'
+] as const
+
+export type LibraryRequestField = typeof libraryRequestFieldsInOrder[number]
+
+export type LibraryRequestErrors = Partial<Record<LibraryRequestField, string>>
+
+export function libraryRequestErrors(request: LibraryRequest): LibraryRequestErrors {
+  const errors: LibraryRequestErrors = {}
+
+  if (request.name.trim() === '') {
+    errors.name = 'Enter your name.'
+  }
+  if (request.library.trim() === '') {
+    errors.library = 'Enter the library.'
+  }
+  if (request.town.trim() === '') {
+    errors.town = 'Enter the town and state.'
+  }
+  if (request.email.trim() === '') {
+    errors.email = 'Enter your email.'
+  } else if (!isValidEmail(request.email)) {
+    errors.email = 'Enter a valid email address.'
+  }
+  if (!(libraryPurposes as readonly string[]).includes(request.purpose)) {
+    errors.purpose = 'Choose what the copy is for.'
+  }
+
+  return errors
+}
+
+export function libraryRequestFirstInvalidField(errors: LibraryRequestErrors): LibraryRequestField | null {
+  return libraryRequestFieldsInOrder.find(field => errors[field]) ?? null
+}
+
 export function libraryRequestIsComplete(request: LibraryRequest): boolean {
-  return request.name.trim() !== ''
-    && request.library.trim() !== ''
-    && request.town.trim() !== ''
-    && isValidEmail(request.email)
-    && (libraryPurposes as readonly string[]).includes(request.purpose)
+  return libraryRequestFirstInvalidField(libraryRequestErrors(request)) === null
 }
 
 export function libraryRequestFields(request: LibraryRequest): URLSearchParams {

@@ -5,12 +5,30 @@ const town = ref('')
 const email = ref('')
 const purpose = ref('')
 const message = ref('')
-const invalid = ref(false)
+const errors = ref<LibraryRequestErrors>({})
 const failed = ref(false)
 const pending = ref(false)
 const sent = ref(false)
 
-const fieldClass = 'mt-1 w-full border border-cream/25 bg-transparent px-4 py-2.5 text-sm text-highlighted placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream'
+const fieldClass = 'mt-1 w-full border bg-transparent px-4 py-2.5 text-sm text-highlighted placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream'
+
+function fieldBorder(field: LibraryRequestField): string {
+  return errors.value[field] ? 'border-primary' : 'border-cream/25'
+}
+
+function clearFieldError(field: LibraryRequestField) {
+  if (!errors.value[field]) {
+    return
+  }
+
+  const next: LibraryRequestErrors = {}
+  for (const key of libraryRequestFieldsInOrder) {
+    if (key !== field && errors.value[key]) {
+      next[key] = errors.value[key]
+    }
+  }
+  errors.value = next
+}
 
 async function onSubmit(event: Event) {
   event.preventDefault()
@@ -27,13 +45,17 @@ async function onSubmit(event: Event) {
     message: message.value
   }
 
-  if (!libraryRequestIsComplete(request)) {
-    invalid.value = true
+  const nextErrors = libraryRequestErrors(request)
+  const firstInvalid = libraryRequestFirstInvalidField(nextErrors)
+  if (firstInvalid) {
+    errors.value = nextErrors
     failed.value = false
+    await nextTick()
+    document.getElementById(`library-request-${firstInvalid}`)?.focus()
     return
   }
 
-  invalid.value = false
+  errors.value = {}
   failed.value = false
   pending.value = true
   const ok = await postLibraryRequest({ request })
@@ -63,14 +85,6 @@ async function onSubmit(event: Event) {
       @submit="onSubmit"
     >
       <p
-        v-if="invalid"
-        id="library-request-error"
-        role="alert"
-        class="text-sm text-primary"
-      >
-        Please fill in your name, library, town and state, a valid email, and what the copy is for.
-      </p>
-      <p
         v-if="failed"
         id="library-request-send-error"
         role="alert"
@@ -78,61 +92,134 @@ async function onSubmit(event: Event) {
       >
         The request could not be sent. Please try again, or write to {{ libraryEmail }}.
       </p>
-      <label class="text-sm text-highlighted">
-        Your name
+      <div>
+        <label
+          class="text-sm text-highlighted"
+          for="library-request-name"
+        >
+          Your name
+        </label>
         <input
+          id="library-request-name"
           v-model="name"
           type="text"
           name="name"
           required
           autocomplete="name"
           :disabled="pending"
-          :class="fieldClass"
+          :aria-invalid="errors.name ? true : undefined"
+          :aria-describedby="errors.name ? 'library-request-name-error' : undefined"
+          :class="[fieldClass, fieldBorder('name')]"
+          @input="clearFieldError('name')"
         >
-      </label>
-      <label class="text-sm text-highlighted">
-        Library
+        <p
+          v-if="errors.name"
+          id="library-request-name-error"
+          class="mt-1 text-sm text-primary"
+        >
+          {{ errors.name }}
+        </p>
+      </div>
+      <div>
+        <label
+          class="text-sm text-highlighted"
+          for="library-request-library"
+        >
+          Library
+        </label>
         <input
+          id="library-request-library"
           v-model="library"
           type="text"
           name="library"
           required
           autocomplete="organization"
           :disabled="pending"
-          :class="fieldClass"
+          :aria-invalid="errors.library ? true : undefined"
+          :aria-describedby="errors.library ? 'library-request-library-error' : undefined"
+          :class="[fieldClass, fieldBorder('library')]"
+          @input="clearFieldError('library')"
         >
-      </label>
-      <label class="text-sm text-highlighted">
-        Town and state
+        <p
+          v-if="errors.library"
+          id="library-request-library-error"
+          class="mt-1 text-sm text-primary"
+        >
+          {{ errors.library }}
+        </p>
+      </div>
+      <div>
+        <label
+          class="text-sm text-highlighted"
+          for="library-request-town"
+        >
+          Town and state
+        </label>
         <input
+          id="library-request-town"
           v-model="town"
           type="text"
           name="town"
           required
           :disabled="pending"
-          :class="fieldClass"
+          :aria-invalid="errors.town ? true : undefined"
+          :aria-describedby="errors.town ? 'library-request-town-error' : undefined"
+          :class="[fieldClass, fieldBorder('town')]"
+          @input="clearFieldError('town')"
         >
-      </label>
-      <label class="text-sm text-highlighted">
-        Email
+        <p
+          v-if="errors.town"
+          id="library-request-town-error"
+          class="mt-1 text-sm text-primary"
+        >
+          {{ errors.town }}
+        </p>
+      </div>
+      <div>
+        <label
+          class="text-sm text-highlighted"
+          for="library-request-email"
+        >
+          Email
+        </label>
         <input
+          id="library-request-email"
           v-model="email"
           type="email"
           name="email"
           required
           autocomplete="email"
           :disabled="pending"
-          :class="fieldClass"
+          :aria-invalid="errors.email ? true : undefined"
+          :aria-describedby="errors.email ? 'library-request-email-error' : undefined"
+          :class="[fieldClass, fieldBorder('email')]"
+          @input="clearFieldError('email')"
         >
-      </label>
-      <label class="text-sm text-highlighted">
-        What is it for?
+        <p
+          v-if="errors.email"
+          id="library-request-email-error"
+          class="mt-1 text-sm text-primary"
+        >
+          {{ errors.email }}
+        </p>
+      </div>
+      <div>
+        <label
+          class="text-sm text-highlighted"
+          for="library-request-purpose"
+        >
+          What is it for?
+        </label>
         <select
+          id="library-request-purpose"
           v-model="purpose"
           name="purpose"
           required
           :disabled="pending"
-          :class="fieldClass"
+          :aria-invalid="errors.purpose ? true : undefined"
+          :aria-describedby="errors.purpose ? 'library-request-purpose-error' : undefined"
+          :class="[fieldClass, fieldBorder('purpose')]"
+          @change="clearFieldError('purpose')"
         >
           <option
             value=""
@@ -148,17 +235,30 @@ async function onSubmit(event: Event) {
             {{ option }}
           </option>
         </select>
-      </label>
-      <label class="text-sm text-highlighted">
-        Message (optional)
+        <p
+          v-if="errors.purpose"
+          id="library-request-purpose-error"
+          class="mt-1 text-sm text-primary"
+        >
+          {{ errors.purpose }}
+        </p>
+      </div>
+      <div>
+        <label
+          class="text-sm text-highlighted"
+          for="library-request-message"
+        >
+          Message (optional)
+        </label>
         <textarea
+          id="library-request-message"
           v-model="message"
           name="message"
           rows="4"
           :disabled="pending"
-          :class="fieldClass"
+          :class="[fieldClass, 'border-cream/25']"
         />
-      </label>
+      </div>
       <button
         type="submit"
         class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[11px] font-medium tracking-[0.16em] text-cream uppercase hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-cream disabled:cursor-wait disabled:opacity-70 sm:w-auto"

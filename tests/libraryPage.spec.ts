@@ -8,7 +8,9 @@ import {
   libraryFormAction,
   libraryFormEntries,
   libraryReasons,
+  libraryRequestErrors,
   libraryRequestFields,
+  libraryRequestFirstInvalidField,
   libraryRequestIsComplete,
   postLibraryRequest
 } from '../app/utils/libraryPage'
@@ -41,6 +43,37 @@ describe('library page', () => {
     expect(libraryRequestIsComplete({ ...complete, email: 'not-an-email' })).toBe(false)
     expect(libraryRequestIsComplete({ ...complete, purpose: 'Something else' })).toBe(false)
     expect(libraryRequestIsComplete({ ...complete, name: '  ' })).toBe(false)
+  })
+
+  it('names each invalid field and points to the first one', () => {
+    expect(libraryRequestErrors(complete)).toEqual({})
+    expect(libraryRequestErrors({
+      ...complete,
+      name: '  ',
+      library: '',
+      town: '',
+      email: '',
+      purpose: ''
+    })).toEqual({
+      name: 'Enter your name.',
+      library: 'Enter the library.',
+      town: 'Enter the town and state.',
+      email: 'Enter your email.',
+      purpose: 'Choose what the copy is for.'
+    })
+    expect(libraryRequestErrors({ ...complete, email: 'not-an-email' })).toEqual({
+      email: 'Enter a valid email address.'
+    })
+    expect(libraryRequestFirstInvalidField(libraryRequestErrors({
+      ...complete,
+      name: '',
+      email: 'not-an-email'
+    }))).toBe('name')
+    expect(libraryRequestFirstInvalidField(libraryRequestErrors({
+      ...complete,
+      email: 'not-an-email',
+      purpose: ''
+    }))).toBe('email')
   })
 
   it('posts the request fields to the Google Form and sends no analytics payload', async () => {
