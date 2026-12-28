@@ -104,7 +104,9 @@
     "launch": "Disponible en el lanzamiento:",
     "ebook": "Libro digital",
     "paperback": "Libro impreso",
-    "audiobook": "Audiolibro"
+    "audiobook": "Audiolibro",
+    "buyDirect": "Compra directo con Albert — $14.99",
+    "buyDirectNote": "Pedidos directos · Envíos solo dentro de EE. UU."
   },
   "about": {
     "title": "La idea detrás de Grown",
