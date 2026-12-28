@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
-const year = new Date().getFullYear()
+const year = 2027
 const spanish = computed(() => locale.value === 'es')
 const bookHref = computed(() => spanish.value ? '/es/grown/' : '/grown/')
 const privacyHref = computed(() => spanish.value ? '/es/privacy/' : '/privacy/')
