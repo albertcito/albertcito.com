@@ -1,0 +1,103 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import {
+  discussionCopyFor,
+  discussionDestinationFor,
+  discussionEmail,
+  discussionPages
+} from '../app/data/discussionPage'
+import { discussionEmailParts, discussionTextParts } from '../app/utils/discussionText'
+import { fromBookRedirectScript } from '../app/utils/fromBook'
+
+const printedQuestions = [
+  'Does Macrina have a soul?',
+  'What would have happened if she had never found Maria?',
+  'How does Maria’s care differ',
+  'Should Macrina have killed her way out?',
+  'What does it mean to be free?'
+]
+
+function visibleCopy(locale: 'en' | 'es'): string {
+  const copy = discussionPages[locale]
+  return [
+    copy.seoTitle,
+    copy.seoDescription,
+    copy.eyebrow,
+    copy.title,
+    copy.subtitle,
+    copy.kitHeading,
+    ...copy.kitParagraphs,
+    ...copy.kitItems.flatMap(item => [item.label, item.text]),
+    copy.questionsHeading,
+    copy.questionsIntro,
+    ...copy.downloads.map(item => item.label),
+    copy.summaryHeading,
+    ...copy.summaryParagraphs,
+    copy.leaderHeading,
+    ...copy.leaderItems,
+    ...copy.askParagraphs
+  ].join('\n')
+}
+
+describe('discussion page', () => {
+  it('keeps the English and Spanish copy, download links, and open personhood question', () => {
+    expect(discussionCopyFor('en').title).toBe('Discussing Grown')
+    expect(discussionCopyFor('es').title).toBe('Conversar sobre Grown')
+    expect(discussionPages.en.seoTitle).toBe('Discussing Grown — Discussion Questions for Book Clubs | Albert Tjornehoj')
+    expect(discussionPages.es.seoTitle).toBe('Conversar sobre Grown — Preguntas para clubes de lectura | Albert Tjornehoj')
+    expect(discussionPages.en.downloads.map(item => item.href)).toEqual([
+      '/downloads/grown-discussion-questions.pdf',
+      'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
+    ])
+    expect(discussionPages.es.downloads.map(item => item.href)).toEqual([
+      '/downloads/grown-preguntas-para-conversar.pdf'
+    ])
+    expect(discussionPages.en.summaryParagraphs.join(' ')).toContain('That question stays open, for the machine and for the human alike.')
+    expect(discussionPages.es.summaryParagraphs.join(' ')).toContain('Esa pregunta queda abierta, para la máquina y para el humano por igual.')
+    expect(discussionPages.en.askParagraphs[0]).toContain(discussionEmail)
+    expect(discussionPages.en.askParagraphs[1]).toContain('[Review links once live: Amazon / Goodreads]')
+    expect(discussionPages.es.askParagraphs[1]).toContain('[Enlaces cuando estén activos: Amazon / Goodreads]')
+    expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-discussion-questions.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
+  })
+
+  it('prints no discussion questions and does not name the State or Estado', () => {
+    for (const locale of ['en', 'es'] as const) {
+      const copy = visibleCopy(locale)
+      for (const question of printedQuestions) {
+        expect(copy).not.toContain(question)
+      }
+      expect(copy).not.toMatch(/\bState\b/)
+      expect(copy).not.toMatch(/\bEstado\b/)
+      expect(copy.toLowerCase()).not.toContain('ai-review')
+      expect(copy).not.toMatch(/\b8\.\d\b/)
+    }
+  })
+
+  it('sends the printed QR routes to the matching discussion page', () => {
+    expect(discussionDestinationFor('en')).toBe('/grown/discussion/')
+    expect(discussionDestinationFor('es')).toBe('/es/grown/discussion/')
+    expect(fromBookRedirectScript('/grown/discussion/')).toContain('location.replace("/grown/discussion/")')
+    expect(fromBookRedirectScript('/es/grown/discussion/')).toContain('location.replace("/es/grown/discussion/")')
+  })
+
+  it('lists both discussion URLs in the sitemap and keeps the redirect URLs out', () => {
+    const sitemap = readFileSync(resolve(process.cwd(), 'public/sitemap.xml'), 'utf8')
+    expect(sitemap).toContain('https://albertcito.com/grown/discussion/')
+    expect(sitemap).toContain('https://albertcito.com/es/grown/discussion/')
+    expect(sitemap).not.toContain('from-discussion')
+  })
+
+  it('renders draft italics and the mailto address without changing the words', () => {
+    expect(discussionTextParts('If your club reads *Grown*, write.')).toEqual([
+      { italic: false, text: 'If your club reads ' },
+      { italic: true, text: 'Grown' },
+      { italic: false, text: ', write.' }
+    ])
+    expect(discussionEmailParts(discussionPages.en.askParagraphs[0], discussionEmail)).toEqual({
+      before: 'If your club reads *Grown*, I would love to hear how it went — and I am glad to join the meeting for questions, in person on the North Shore or by video. Write to ',
+      email: discussionEmail,
+      after: '.'
+    })
+  })
+})
