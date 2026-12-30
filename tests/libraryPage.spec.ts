@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import {
   libraryAbout,
   libraryBibliography,
+  libraryDiscussionNote,
   libraryDownloads,
   libraryFormAction,
   libraryFormEntries,
@@ -40,6 +41,10 @@ describe('library page', () => {
       { label: 'Free Chapters 1–3', href: '/grown/' }
     ])
     expect(libraryDownloads[1]).toMatchObject({ newTab: true })
+    expect(`${libraryDiscussionNote.before}${libraryDiscussionNote.link}${libraryDiscussionNote.after}`).toBe(
+      'Running a book club? The discussion page has a one-page kit for the leader and notes on using the questions.'
+    )
+    expect(libraryDiscussionNote.href).toBe('/grown/discussion/')
     expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-discussion-questions.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
   })
 

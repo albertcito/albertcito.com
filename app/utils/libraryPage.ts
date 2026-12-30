@@ -64,6 +64,13 @@ export const libraryDownloads = [
   { label: 'Free Chapters 1–3', href: '/grown/' }
 ] as const
 
+export const libraryDiscussionNote = {
+  before: 'Running a book club? The ',
+  link: 'discussion page',
+  href: '/grown/discussion/',
+  after: ' has a one-page kit for the leader and notes on using the questions.'
+} as const
+
 export const libraryRequestFieldsInOrder = [
   'name',
   'library',

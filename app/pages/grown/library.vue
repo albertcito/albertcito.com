@@ -152,19 +152,30 @@ function copyValue(value: string) {
             Downloads
           </h2>
           <ul class="mt-6 space-y-3">
-            <li
-              v-for="item in libraryDownloads"
+            <template
+              v-for="(item, index) in libraryDownloads"
               :key="item.href"
             >
-              <a
-                :href="item.href"
-                :target="'newTab' in item && item.newTab ? '_blank' : undefined"
-                :rel="'newTab' in item && item.newTab ? 'noopener' : undefined"
-                class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
+              <li>
+                <a
+                  :href="item.href"
+                  :target="'newTab' in item && item.newTab ? '_blank' : undefined"
+                  :rel="'newTab' in item && item.newTab ? 'noopener' : undefined"
+                  class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+              <li
+                v-if="index === 1"
+                class="text-sm leading-relaxed text-highlighted/90 md:text-base"
               >
-                {{ item.label }}
-              </a>
-            </li>
+                {{ libraryDiscussionNote.before }}<a
+                  :href="libraryDiscussionNote.href"
+                  class="text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+                >{{ libraryDiscussionNote.link }}</a>{{ libraryDiscussionNote.after }}
+              </li>
+            </template>
           </ul>
         </div>
       </section>
