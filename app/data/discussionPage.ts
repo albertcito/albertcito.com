@@ -58,7 +58,7 @@ export const discussionPages = {
       },
       {
         label: 'Length',
-        text: 'about 41,000 words — roughly three to four hours of reading, one or two evenings. English paperback 238 pages, Spanish [262 — confirm final count], 5 × 8 in, $14.99. Also as an ebook in both languages.'
+        text: 'about 41,000 words — roughly three to four hours of reading, one or two evenings. English paperback 238 pages, Spanish 262 pages, 5 × 8 in, $14.99. Also as an ebook in both languages.'
       },
       {
         label: 'Good for',
@@ -96,7 +96,7 @@ export const discussionPages = {
     ],
     askParagraphs: [
       'If your club reads *Grown*, I would love to hear how it went — and I am glad to join the meeting for questions, in person on the North Shore or by video. Write to albert@albertcito.com.',
-      'And if the story stayed with you, an honest review wherever you bought the book helps the next club find it. [Review links once live: Amazon / Goodreads]'
+      'And if the story stayed with you, an honest review wherever you bought the book helps the next club find it.'
     ]
   },
   es: {
@@ -124,7 +124,7 @@ export const discussionPages = {
       },
       {
         label: 'Extensión',
-        text: 'unas 44.000 palabras — tres o cuatro horas de lectura, una o dos tardes. Edición en español [262 páginas — confirmar], inglés 238, 5 × 8 pulgadas, $14.99. También en ebook en ambos idiomas.'
+        text: 'unas 44.000 palabras — tres o cuatro horas de lectura, una o dos tardes. Edición en español 262 páginas, inglés 238, 5 × 8 pulgadas, $14.99. También en ebook en ambos idiomas.'
       },
       {
         label: 'Ideal para',
@@ -157,7 +157,7 @@ export const discussionPages = {
     ],
     askParagraphs: [
       'Si tu grupo lee *Grown*, me encantaría saber cómo les fue — y con gusto me uno a la reunión para responder preguntas, en persona en el North Shore o por video. Escribe a albert@albertcito.com.',
-      'Y si la historia se quedó contigo, una reseña honesta donde compraste el libro ayuda a que el próximo grupo lo encuentre. [Enlaces cuando estén activos: Amazon / Goodreads]'
+      'Y si la historia se quedó contigo, una reseña honesta donde compraste el libro ayuda a que el próximo grupo lo encuentre.'
     ]
   }
 } as const satisfies Record<'en' | 'es', DiscussionPageCopy>
