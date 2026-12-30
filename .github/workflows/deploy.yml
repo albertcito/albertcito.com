@@ -26,6 +26,16 @@ jobs:
       - run: npm ci
       - run: cp .env.example .env
       - run: npm run generate
+      - name: Keep the private reviews page out of production
+        run: |
+          if [ -e .output/public/grown/ai-reviews ] || [ -e .output/public/grown/ai-reviews/index.html ]; then
+            echo "Private reviews page was included in the production generate."
+            exit 1
+          fi
+          if grep -R --binary-files=without-match -F -e 'Grown — AI editorial reviews' -e 'Private · not linked from the site' .output/public >/dev/null; then
+            echo "Private reviews text was included in the production generate."
+            exit 1
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

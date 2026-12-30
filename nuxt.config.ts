@@ -3,6 +3,16 @@ import { computeSampleDownloadsVersion } from './build-utils/sampleDownloadsVers
 
 const sampleDownloadsVersion = computeSampleDownloadsVersion()
 
+/** Opt in only for a local generate. Production deploy never sets this. */
+const publishPrivateReviews = process.env.INCLUDE_AI_REVIEWS === 'true'
+
+const privateReviewIgnore = [
+  '**/pages/grown/ai-reviews.vue',
+  '**/components/reviews/**',
+  '**/data/aiReviews/**',
+  '**/utils/aiReviewStats.ts'
+]
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -22,7 +32,8 @@ export default defineNuxtConfig({
           }
         ]
       }
-    }
+    },
+    ignore: publishPrivateReviews ? [] : privateReviewIgnore
   },
 
   components: [
@@ -66,6 +77,10 @@ export default defineNuxtConfig({
     '/grow': { redirect: { to: '/grown/', statusCode: 301 } },
     '/es': { redirect: { to: '/es/grown/', statusCode: 301 } },
     '/es/grow': { redirect: { to: '/es/grown/', statusCode: 301 } }
+  },
+
+  devServer: {
+    port: 7363
   },
 
   compatibilityDate: '2026-06-30',
@@ -125,6 +140,23 @@ export default defineNuxtConfig({
 
   prerender: {
     crawlLinks: true,
-    routes: ['/', '/grow', '/es', '/es/grow', '/grown', '/es/grown', '/grown/continue', '/es/grown/continue', '/grown/download', '/es/grown/download', '/from-book', '/es/from-book', '/privacy', '/es/privacy']
+    ignore: publishPrivateReviews ? [] : ['/grown/ai-reviews'],
+    routes: [
+      '/',
+      '/grow',
+      '/es',
+      '/es/grow',
+      '/grown',
+      '/es/grown',
+      '/grown/continue',
+      '/es/grown/continue',
+      '/grown/download',
+      '/es/grown/download',
+      '/from-book',
+      '/es/from-book',
+      '/privacy',
+      '/es/privacy',
+      ...(publishPrivateReviews ? ['/grown/ai-reviews'] : [])
+    ]
   }
 })
