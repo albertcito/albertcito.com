@@ -51,8 +51,10 @@ describe('discussion page', () => {
       'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
     ])
     expect(discussionPages.es.downloads.map(item => item.href)).toEqual([
-      '/downloads/grown-preguntas-para-conversar.pdf'
+      '/downloads/grown-discussion-questions-es.pdf',
+      'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
     ])
+    expect(discussionPages.es.downloads[1]).toMatchObject({ external: true })
     expect(discussionPages.en.summaryParagraphs.join(' ')).toContain('That question stays open, for the machine and for the human alike.')
     expect(discussionPages.es.summaryParagraphs.join(' ')).toContain('Esa pregunta queda abierta, para la máquina y para el humano por igual.')
     expect(discussionPages.en.askParagraphs[0]).toContain(discussionEmail)
@@ -63,6 +65,7 @@ describe('discussion page', () => {
     expect(visibleCopy('en')).not.toMatch(/\[[^\]]+\]/)
     expect(visibleCopy('es')).not.toMatch(/\[[^\]]+\]/)
     expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-discussion-questions.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
+    expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-discussion-questions-es.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
   })
 
   it('prints no discussion questions and does not name the State or Estado', () => {

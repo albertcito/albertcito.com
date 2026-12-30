@@ -90,9 +90,9 @@ export const discussionPages = {
     leaderHeading: 'For the leader',
     leaderItems: [
       'Open with question 1 or 4 — they get everyone talking in the first five minutes. Save question 11 for last; it is where the night should land.',
-      'You do not need all sixteen. Six or seven, argued well, beat sixteen skimmed. Skip, reorder, add your own.',
+      'You do not need all eleven. Six or seven, argued well, beat eleven skimmed. Skip, reorder, add your own.',
       'If the group splits on Macrina\'s personhood, let it split. The book leaves both verdicts open on purpose; the argument is the point.',
-      'Mixed groups: questions 3, 7, and 8 carry the politics; 1, 10, and 15 carry the faith. Pick the set your group can argue without breaking.'
+      'Mixed groups: questions 3, 7, and 8 carry the politics; 1 and 10 carry the faith. Pick the set your group can argue without breaking.'
     ],
     askParagraphs: [
       'If your club reads *Grown*, I would love to hear how it went — and I am glad to join the meeting for questions, in person on the North Shore or by video. Write to albert@albertcito.com.',
@@ -136,7 +136,12 @@ export const discussionPages = {
     downloads: [
       {
         label: 'Preguntas para conversar — PDF, listo para imprimir',
-        href: '/downloads/grown-preguntas-para-conversar.pdf'
+        href: '/downloads/grown-discussion-questions-es.pdf'
+      },
+      {
+        label: 'Preguntas para conversar — Google Doc, haz una copia y edítala para tu grupo',
+        href: 'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy',
+        external: true
       }
     ],
     summaryHeading: 'Qué hace diferente a Grown',
@@ -151,9 +156,9 @@ export const discussionPages = {
     leaderHeading: 'Para quien guía el grupo',
     leaderItems: [
       'Abre con la pregunta 1 o la 4: todos hablan en los primeros cinco minutos. Guarda la 11 para el final; ahí debe aterrizar la noche.',
-      'No necesitas las dieciséis. Seis o siete, bien discutidas, valen más que dieciséis por encima. Salta, reordena, agrega las tuyas.',
+      'No necesitas las once. Seis o siete, bien discutidas, valen más que once por encima. Salta, reordena, agrega las tuyas.',
       'Si el grupo se divide sobre si Macrina era una persona, déjalo dividirse. El libro deja ambos veredictos abiertos a propósito; la discusión es el punto.',
-      'Grupos mixtos: las preguntas 3, 7 y 8 llevan la política; la 1, la 10 y la 15 llevan la fe. Elige el conjunto que tu grupo puede discutir sin romperse.'
+      'Grupos mixtos: las preguntas 3, 7 y 8 llevan la política; la 1 y la 10 llevan la fe. Elige el conjunto que tu grupo puede discutir sin romperse.'
     ],
     askParagraphs: [
       'Si tu grupo lee *Grown*, me encantaría saber cómo les fue — y con gusto me uno a la reunión para responder preguntas, en persona en el North Shore o por video. Escribe a albert@albertcito.com.',
