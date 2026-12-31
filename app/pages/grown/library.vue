@@ -12,6 +12,7 @@ useSeoMeta({
   ogDescription: 'A Boston waterfront techno-thriller exploring politics and theology through personhood, memory, coercion, and freedom.'
 })
 
+const storyParagraphs = useStoryParagraphs()
 const copied = ref('')
 
 function copyValue(value: string) {
@@ -72,29 +73,13 @@ function copyValue(value: string) {
           </h2>
           <div class="mt-6 space-y-6">
             <p
-              v-for="paragraph in libraryAbout"
+              v-for="paragraph in storyParagraphs"
               :key="paragraph"
               class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl"
             >
               {{ paragraph }}
             </p>
           </div>
-        </div>
-      </section>
-
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
-        <div class="mx-auto max-w-3xl border-l border-primary py-1 pl-5">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            Why this book, why here
-          </h2>
-          <ul class="mt-5 list-disc space-y-3 pl-5 text-sm leading-relaxed text-highlighted/90 md:text-base">
-            <li
-              v-for="reason in libraryReasons"
-              :key="reason"
-            >
-              {{ reason }}
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -151,31 +136,26 @@ function copyValue(value: string) {
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
             Downloads
           </h2>
+          <p class="mt-6 text-sm leading-relaxed text-highlighted/90 md:text-base">
+            {{ libraryDiscussionNote.before }}<a
+              :href="libraryDiscussionNote.href"
+              class="text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+            >{{ libraryDiscussionNote.link }}</a>{{ libraryDiscussionNote.after }}
+          </p>
           <ul class="mt-6 space-y-3">
-            <template
-              v-for="(item, index) in libraryDownloads"
+            <li
+              v-for="item in libraryDownloads"
               :key="item.href"
             >
-              <li>
-                <a
-                  :href="item.href"
-                  :target="'newTab' in item && item.newTab ? '_blank' : undefined"
-                  :rel="'newTab' in item && item.newTab ? 'noopener' : undefined"
-                  class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
-                >
-                  {{ item.label }}
-                </a>
-              </li>
-              <li
-                v-if="index === 1"
-                class="text-sm leading-relaxed text-highlighted/90 md:text-base"
+              <a
+                :href="item.href"
+                :target="'newTab' in item && item.newTab ? '_blank' : undefined"
+                :rel="'newTab' in item && item.newTab ? 'noopener' : undefined"
+                class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
               >
-                {{ libraryDiscussionNote.before }}<a
-                  :href="libraryDiscussionNote.href"
-                  class="text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
-                >{{ libraryDiscussionNote.link }}</a>{{ libraryDiscussionNote.after }}
-              </li>
-            </template>
+                {{ item.label }}
+              </a>
+            </li>
           </ul>
         </div>
       </section>

@@ -1,14 +1,10 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
-  libraryAbout,
   libraryBibliography,
   libraryDiscussionNote,
   libraryDownloads,
   libraryFormAction,
   libraryFormEntries,
-  libraryReasons,
   libraryRequestErrors,
   libraryRequestFields,
   libraryRequestFirstInvalidField,
@@ -27,25 +23,16 @@ const complete = {
 
 describe('library page', () => {
   it('keeps the requested copy', () => {
-    expect(libraryAbout).toHaveLength(3)
-    expect(libraryAbout[1]).toContain('A retired nurse named Maria')
-    expect(libraryReasons).toHaveLength(4)
     expect(libraryBibliography.map(row => row.label)).toContain('Library of Congress Control Number')
     expect(libraryDownloads.map(item => ({ label: item.label, href: item.href }))).toEqual([
-      { label: 'Discussion Questions — PDF, ready to print', href: '/downloads/grown-discussion-questions.pdf' },
-      {
-        label: 'Discussion Questions — Google Doc, make a copy and edit for your club',
-        href: 'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
-      },
       { label: 'Library flyer (PDF)', href: '/downloads/grown-library-info-sheet.pdf' },
       { label: 'Free Chapters 1–3', href: '/grown/' }
     ])
-    expect(libraryDownloads[1]).toMatchObject({ newTab: true })
+    expect(libraryDownloads[0]).toMatchObject({ newTab: true })
     expect(`${libraryDiscussionNote.before}${libraryDiscussionNote.link}${libraryDiscussionNote.after}`).toBe(
-      'Running a book club? The discussion page has a one-page kit for the leader and notes on using the questions.'
+      'Running a discussion group? The discussion page has a one-page kit for the leader and notes on using the questions.'
     )
     expect(libraryDiscussionNote.href).toBe('/grown/discussion/')
-    expect(readFileSync(resolve(process.cwd(), 'public/downloads/grown-discussion-questions.pdf')).subarray(0, 5).toString()).toBe('%PDF-')
   })
 
   it('requires the request fields and a real purpose', () => {
