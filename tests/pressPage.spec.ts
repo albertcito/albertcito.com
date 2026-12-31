@@ -56,13 +56,14 @@ describe('press page', () => {
     expect(readFileSync(resolve(process.cwd(), 'public/images/grown-cover-en.jpg')).subarray(0, 3)).toEqual(Buffer.from([0xff, 0xd8, 0xff]))
     expect(pressPage.facts.find(fact => fact.label === 'English paperback')?.value).toContain(`${book.english.pages} pages`)
     expect(pressPage.authorBio).toContain('He is available for interviews in either language.')
+    expect(pressPage.questionsHeading).toBe('Questions You Can Use')
     expect(pressPage.questions).toEqual([
       'Most AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
-      'How did a fourth-century hospital end up inside a novel about artificial intelligence?',
-      'Why publish in English and Spanish at the same time, and why self-publish instead of looking for a publisher?'
+      'How did a fourth-century hospital end up inside a novel about artificial intelligence?'
     ])
+    expect(pressVisibleCopy()).not.toMatch(/Questions You Can Steal|self-publish instead of looking for a publisher/i)
     expect(pressCoverage).toEqual([])
     expect(pressEmail).toBe('albert@albertcito.com')
     expect(pressVisibleCopy()).not.toMatch(/\bState\b/)
@@ -89,7 +90,9 @@ describe('press page', () => {
     expect(copy.facts.find(fact => fact.label === 'Sitio web')?.value).toBe(book.websiteEs)
     expect(copy.coverSrc).toBe('/images/grown-cover-es.jpg')
     expect(copy.ogSrc).toBe('/images/grown-cover-es.jpg')
-    expect(copy.questions).toHaveLength(5)
+    expect(copy.questionsHeading).toBe('Preguntas que puedes usar')
+    expect(copy.questions).toHaveLength(4)
+    expect(pressVisibleCopy('es')).not.toMatch(/Preguntas que puedes robar|autopublicarte en vez de buscar una editorial/i)
     expect(pressVisibleCopy('es')).not.toMatch(/\bEstado\b/)
     expect(copy.seoTitle).not.toMatch(/\bEstado\b/)
     expect(copy.seoDescription).not.toMatch(/\bEstado\b/)

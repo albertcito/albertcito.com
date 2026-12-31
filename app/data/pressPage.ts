@@ -106,13 +106,12 @@ export const pressPages = {
         text: 'Keeping your rights, your ISBNs, and your decisions, from copyright registration to the cover.'
       }
     ],
-    questionsHeading: 'Questions You Can Steal',
+    questionsHeading: 'Questions You Can Use',
     questions: [
       'Most AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
-      'How did a fourth-century hospital end up inside a novel about artificial intelligence?',
-      'Why publish in English and Spanish at the same time, and why self-publish instead of looking for a publisher?'
+      'How did a fourth-century hospital end up inside a novel about artificial intelligence?'
     ],
     coverageHeading: 'Interviews and Articles',
     contactHeading: 'Contact',
@@ -176,13 +175,12 @@ export const pressPages = {
         text: 'Conservar tus derechos, tus ISBN y tus decisiones, desde el registro de copyright hasta la portada.'
       }
     ],
-    questionsHeading: 'Preguntas que puedes robar',
+    questionsHeading: 'Preguntas que puedes usar',
     questions: [
       'La mayoría de las historias de IA preguntan si la máquina se rebelará o si puede volverse humana. La tuya pregunta otra cosa. ¿Qué?',
       'Macrina puede superar en inteligencia a cualquier máquina, y lo que quiere es sentir la lluvia. ¿Por qué algo tan pequeño?',
       'María le enseña que el cuidado no se puede obligar. ¿Se puede construir una sociedad sobre eso, o solo funciona en una cocina?',
-      '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?',
-      '¿Por qué publicar en inglés y español al mismo tiempo, y por qué autopublicarte en vez de buscar una editorial?'
+      '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?'
     ],
     coverageHeading: 'Entrevistas y artículos',
     contactHeading: 'Contacto',
