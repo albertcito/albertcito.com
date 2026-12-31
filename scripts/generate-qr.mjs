@@ -17,6 +17,8 @@ const QUIET_MODULES = 4
 const codes = [
   { file: 'public/qr/from-book-en.png', url: 'https://albertcito.com/from-book' },
   { file: 'public/qr/from-book-es.png', url: 'https://albertcito.com/es/from-book' },
+  { file: 'public/qr/grown-library.png', url: 'https://albertcito.com/grown/library' },
+  { file: 'public/qr/grown-from-library.png', url: 'https://albertcito.com/grown/from-library' },
   { file: 'public/qr/grown-from-discussion.png', url: 'https://albertcito.com/grown/from-discussion' },
   { file: 'public/qr/grown-from-discussion-es.png', url: 'https://albertcito.com/es/grown/from-discussion' }
 ]

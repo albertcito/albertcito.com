@@ -1,3 +1,5 @@
+import { book } from './book'
+
 export type DiscussionDownload = {
   label: string
   href: string
@@ -52,7 +54,7 @@ export const discussionPages = {
       },
       {
         label: 'Length',
-        text: 'about 41,000 words — roughly three to four hours of reading, one or two evenings. English paperback 238 pages, Spanish 262 pages, 5 × 8 in, $14.99. Also as an ebook in both languages.'
+        text: `about 41,000 words — roughly three to four hours of reading, one or two evenings. English paperback ${book.english.pages} pages, Spanish ${book.spanish.pages} pages, ${book.english.trim}, ${book.english.price}. Also as an ebook in both languages.`
       },
       {
         label: 'Good for',
@@ -114,7 +116,7 @@ export const discussionPages = {
       },
       {
         label: 'Extensión',
-        text: 'unas 44.000 palabras — tres o cuatro horas de lectura, una o dos tardes. Edición en español 262 páginas, inglés 238, 5 × 8 pulgadas, $14.99. También en ebook en ambos idiomas.'
+        text: `unas 44.000 palabras — tres o cuatro horas de lectura, una o dos tardes. Edición en español ${book.spanish.pages} páginas, inglés ${book.english.pages}, 5 × 8 pulgadas, ${book.spanish.price}. También en ebook en ambos idiomas.`
       },
       {
         label: 'Ideal para',

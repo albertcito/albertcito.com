@@ -156,6 +156,8 @@ export default defineNuxtConfig({
       '/es/from-book',
       '/privacy',
       '/es/privacy',
+      '/grown/library',
+      '/grown/from-library',
       '/grown/discussion',
       '/es/grown/discussion',
       '/grown/press',

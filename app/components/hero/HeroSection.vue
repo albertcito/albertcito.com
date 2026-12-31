@@ -1,5 +1,8 @@
 <script setup lang="ts">
-const { t } = useI18n()
+import { book } from '~/data/book'
+
+const { t, locale } = useI18n()
+const genre = computed(() => (locale.value === 'es' ? t('hero.genre') : book.genre))
 </script>
 
 <template>
@@ -31,7 +34,7 @@ const { t } = useI18n()
           {{ t('hero.tagline') }}
         </p>
         <p class="mt-4 max-w-md text-[11px] tracking-[0.22em] text-highlighted/75 uppercase">
-          {{ t('hero.genre') }}
+          {{ genre }}
         </p>
         <HeroActions class="mt-8" />
       </div>
