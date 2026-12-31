@@ -10,6 +10,11 @@ import {
 import { discussionEmailParts, discussionTextParts } from '../app/utils/discussionText'
 import { fromBookRedirectScript } from '../app/utils/fromBook'
 
+function storyParagraphs(locale: 'en' | 'es'): string[] {
+  const file = resolve(process.cwd(), 'i18n/locales', `${locale}.json`)
+  return (JSON.parse(readFileSync(file, 'utf8')) as { premise: { paragraphs: string[] } }).premise.paragraphs
+}
+
 const printedQuestions = [
   'Does Macrina have a soul?',
   'What would have happened if she had never found Maria?',
@@ -27,7 +32,7 @@ function visibleCopy(locale: 'en' | 'es'): string {
     copy.title,
     copy.subtitle,
     copy.kitHeading,
-    ...copy.kitParagraphs,
+    ...storyParagraphs(locale),
     ...copy.kitItems.flatMap(item => [item.label, item.text]),
     copy.questionsHeading,
     copy.questionsIntro,
