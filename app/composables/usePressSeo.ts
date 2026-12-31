@@ -1,31 +1,36 @@
-import { pressCoverAlt, pressCoverSrc, pressPath, pressSeo } from '~/data/pressPage'
+import { pressCopyFor } from '~/data/pressPage'
 
 const SITE = 'https://albertcito.com'
 
 export function usePressSeo() {
-  const url = `${SITE}${pressPath}`
-  const image = `${SITE}${pressCoverSrc}`
+  const { locale } = useI18n()
+  const copy = computed(() => pressCopyFor(locale.value))
+  const url = computed(() => `${SITE}${copy.value.path}`)
+  const image = computed(() => `${SITE}${copy.value.ogSrc}`)
 
   useSeoMeta({
-    title: pressSeo.title,
-    description: pressSeo.description,
-    ogTitle: pressSeo.title,
-    ogDescription: pressSeo.description,
+    title: () => copy.value.seoTitle,
+    description: () => copy.value.seoDescription,
+    ogTitle: () => copy.value.seoTitle,
+    ogDescription: () => copy.value.seoDescription,
     ogType: 'website',
-    ogUrl: url,
-    ogImage: image,
-    ogImageWidth: 1024,
-    ogImageHeight: 537,
-    ogImageAlt: pressCoverAlt,
+    ogUrl: () => url.value,
+    ogImage: () => image.value,
+    ogImageWidth: () => copy.value.ogWidth,
+    ogImageHeight: () => copy.value.ogHeight,
+    ogImageAlt: () => copy.value.ogAlt,
     twitterCard: 'summary_large_image',
-    twitterTitle: pressSeo.title,
-    twitterDescription: pressSeo.description,
-    twitterImage: image
+    twitterTitle: () => copy.value.seoTitle,
+    twitterDescription: () => copy.value.seoDescription,
+    twitterImage: () => image.value
   })
 
   useHead(() => ({
     link: [
-      { rel: 'canonical', href: url }
+      { rel: 'canonical', href: url.value },
+      { rel: 'alternate', hreflang: 'en', href: `${SITE}/grown/press/` },
+      { rel: 'alternate', hreflang: 'es', href: `${SITE}/es/grown/press/` },
+      { rel: 'alternate', hreflang: 'x-default', href: `${SITE}/grown/press/` }
     ]
   }))
 }

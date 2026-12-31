@@ -159,6 +159,7 @@ export default defineNuxtConfig({
       '/grown/discussion',
       '/es/grown/discussion',
       '/grown/press',
+      '/es/grown/press',
       '/grown/from-discussion',
       '/es/grown/from-discussion',
       ...(publishPrivateReviews ? ['/grown/ai-reviews'] : [])
