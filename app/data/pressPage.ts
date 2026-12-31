@@ -78,7 +78,7 @@ export const pressPages = {
       { label: 'Languages', value: book.languages },
       { label: 'English paperback', value: `${book.english.pages} pages, ${book.english.trim}, ${book.english.price} — ISBN ${book.english.isbn} · LCCN ${book.english.lccn}` },
       { label: 'Spanish paperback', value: `${book.spanish.pages} pages, ${book.spanish.trim}, ${book.spanish.price} — ISBN ${book.spanish.isbn} · LCCN ${book.spanish.lccn}` },
-      { label: 'Also available as an ebook', value: '' },
+      { label: 'Also available as an ebook', value: 'English and Spanish' },
       { label: 'Website', value: book.website, href: '/grown/' }
     ],
     authorHeading: 'The Author',
@@ -108,7 +108,7 @@ export const pressPages = {
     ],
     questionsHeading: 'Questions You Can Use',
     questions: [
-      'Most AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
+      'Many AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
       'How did a fourth-century hospital end up inside a novel about artificial intelligence?'
@@ -147,7 +147,7 @@ export const pressPages = {
       { label: 'Idiomas', value: book.languagesEs },
       { label: 'Edición en inglés', value: `${book.english.pages} páginas, ${book.english.trimEs}, ${book.english.price} — ISBN ${book.english.isbn} · LCCN ${book.english.lccn}` },
       { label: 'Edición en español', value: `${book.spanish.pages} páginas, ${book.spanish.trimEs}, ${book.spanish.price} — ISBN ${book.spanish.isbn} · LCCN ${book.spanish.lccn}` },
-      { label: 'También disponible en ebook', value: '' },
+      { label: 'También disponible como ebook', value: 'Inglés y español' },
       { label: 'Sitio web', value: book.websiteEs, href: '/es/grown/' }
     ],
     authorHeading: 'El autor',
