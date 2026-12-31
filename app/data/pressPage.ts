@@ -76,8 +76,8 @@ export const pressPages = {
       { label: 'Publication', value: book.publicationDate },
       { label: 'Genre', value: book.genre },
       { label: 'Languages', value: book.languages },
-      { label: 'English paperback', value: `${book.english.pages} pages, ${book.english.trim}, ${book.english.price} — ISBN ${book.english.isbn}` },
-      { label: 'Spanish paperback', value: `${book.spanish.pages} pages, ${book.spanish.trim}, ${book.spanish.price} — ISBN ${book.spanish.isbn}` },
+      { label: 'English paperback', value: `${book.english.pages} pages, ${book.english.trim}, ${book.english.price} — ISBN ${book.english.isbn} · LCCN ${book.english.lccn}` },
+      { label: 'Spanish paperback', value: `${book.spanish.pages} pages, ${book.spanish.trim}, ${book.spanish.price} — ISBN ${book.spanish.isbn} · LCCN ${book.spanish.lccn}` },
       { label: 'Also available as an ebook', value: '' },
       { label: 'Website', value: book.website, href: '/grown/' }
     ],

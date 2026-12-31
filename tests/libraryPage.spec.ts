@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   libraryBibliography,
+  libraryDifference,
   libraryDiscussionNote,
   libraryDownloads,
   libraryFormAction,
@@ -36,6 +39,7 @@ describe('library page', () => {
     expect(libraryBibliography.find(row => row.label === 'English paperback')?.value).toContain('238 pages')
     expect(libraryBibliography.find(row => row.label === 'English paperback LCCN')?.value).toBe('2026974664')
     expect(libraryBibliography.find(row => row.label === 'Spanish paperback LCCN')?.value).toBe('2026974676')
+    expect(libraryBibliography.find(row => row.label === 'Also available')?.value).toBe('Ebook in English and Spanish')
     expect(libraryDownloads.map(item => ({ label: item.label, href: item.href }))).toEqual([
       { label: 'Library flyer (PDF)', href: '/downloads/grown-library-info-sheet.pdf' },
       { label: 'Free Chapters 1–3', href: '/grown/' }
@@ -45,6 +49,24 @@ describe('library page', () => {
       'Running a discussion group? The discussion page has a one-page kit for the leader and notes on using the questions.'
     )
     expect(libraryDiscussionNote.href).toBe('/grown/discussion/')
+    expect(`${libraryDifference.before}${libraryDifference.title}${libraryDifference.after}`).toBe(
+      'Most AI fiction asks whether the machine will rebel or become human. Grown asks something else: whether care can be forced, and what kind of person Macrina will choose to be if she is one. Its deepest questions led it to the fourth century — to Macrina the Younger and Basil the Great.'
+    )
+    expect(libraryDifference.link).toBe('More for book clubs →')
+    expect(libraryDifference.href).toBe('/grown/discussion/')
+  })
+
+  it('places the difference paragraph between About the book and Bibliographic information', () => {
+    const page = readFileSync(resolve(process.cwd(), 'app/pages/grown/library.vue'), 'utf8')
+    const about = page.indexOf('About the book')
+    const difference = page.indexOf('libraryDifference.before')
+    const bibliographic = page.indexOf('Bibliographic information')
+
+    expect(about).toBeGreaterThan(-1)
+    expect(difference).toBeGreaterThan(about)
+    expect(bibliographic).toBeGreaterThan(difference)
+    expect(page).toContain('<em>{{ libraryDifference.title }}</em>')
+    expect(page).not.toMatch(/What makes (Grown|it) different/)
   })
 
   it('requires the request fields and a real purpose', () => {

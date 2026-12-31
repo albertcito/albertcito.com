@@ -79,6 +79,15 @@ function copyValue(value: string) {
             >
               {{ paragraph }}
             </p>
+            <p class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+              {{ libraryDifference.before }}<em>{{ libraryDifference.title }}</em>{{ libraryDifference.after }}
+            </p>
+            <p>
+              <a
+                :href="libraryDifference.href"
+                class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
+              >{{ libraryDifference.link }}</a>
+            </p>
           </div>
         </div>
       </section>

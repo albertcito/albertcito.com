@@ -39,7 +39,7 @@ export const libraryBibliography = [
   { label: 'English paperback LCCN', value: book.english.lccn },
   { label: 'Spanish paperback LCCN', value: book.spanish.lccn },
   { label: 'Categories', value: book.category },
-  { label: 'Also available', value: book.alsoAvailable }
+  { label: 'Also available', value: 'Ebook in English and Spanish' }
 ] as const
 
 export const libraryDownloads = [
@@ -52,6 +52,14 @@ export const libraryDiscussionNote = {
   link: 'discussion page',
   href: '/grown/discussion/',
   after: ' has a one-page kit for the leader and notes on using the questions.'
+} as const
+
+export const libraryDifference = {
+  before: 'Most AI fiction asks whether the machine will rebel or become human. ',
+  title: 'Grown',
+  after: ' asks something else: whether care can be forced, and what kind of person Macrina will choose to be if she is one. Its deepest questions led it to the fourth century — to Macrina the Younger and Basil the Great.',
+  link: 'More for book clubs →',
+  href: '/grown/discussion/'
 } as const
 
 export const libraryRequestFieldsInOrder = [
