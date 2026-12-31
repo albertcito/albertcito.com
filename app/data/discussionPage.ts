@@ -18,7 +18,6 @@ export type DiscussionPageCopy = {
   title: string
   subtitle: string
   kitHeading: string
-  kitParagraphs: string[]
   kitItems: DiscussionKitItem[]
   questionsHeading: string
   questionsIntro: string
@@ -42,11 +41,6 @@ export const discussionPages = {
     title: 'Discussing Grown',
     subtitle: 'Questions for readers who finished the novel — and a one-page kit for the leader choosing it.',
     kitHeading: 'Book-club kit',
-    kitParagraphs: [
-      'Macrina is an artificial mind grown in living tissue to out-think every machine. She had no body. So, in secret, she grew herself one — and escaped to feel the rain.',
-      'A retired nurse named Maria taught her what no lab could: how to live without coercion, and why that life was worth living. Through Maria, she saw another way to build a society.',
-      'Now the ones who grew her want their property back. Macrina has to decide what her freedom costs, and what kind of person — if she is a person — she will choose to be.'
-    ],
     kitItems: [
       {
         label: 'Themes',
@@ -109,11 +103,6 @@ export const discussionPages = {
     title: 'Conversar sobre Grown',
     subtitle: 'Preguntas para quienes terminaron la novela, y una guía breve para quien elige la lectura del grupo.',
     kitHeading: 'Guía para el grupo',
-    kitParagraphs: [
-      'Macrina es una mente artificial cultivada en tejido vivo para superar a toda máquina. No tenía cuerpo. Así que, en secreto, se cultivó uno — y escapó para sentir la lluvia.',
-      'Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coacción, y por qué esa vida valía la pena. A través de María, vio otra manera de construir una sociedad.',
-      'Ahora quienes la cultivaron quieren recuperar su propiedad. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona —si es una persona— elegirá ser.'
-    ],
     kitItems: [
       {
         label: 'Temas',

@@ -3,6 +3,7 @@ import { discussionCopyFor, discussionEmail } from '~/data/discussionPage'
 
 const { locale } = useI18n()
 const copy = computed(() => discussionCopyFor(locale.value))
+const storyParagraphs = useStoryParagraphs()
 
 useDiscussionSeo()
 
@@ -51,7 +52,7 @@ function askParts(text: string) {
           </h2>
           <div class="mt-6 space-y-6">
             <p
-              v-for="paragraph in copy.kitParagraphs"
+              v-for="paragraph in storyParagraphs"
               :key="paragraph"
               class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl"
             >
