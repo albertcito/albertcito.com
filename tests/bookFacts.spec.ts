@@ -45,6 +45,7 @@ describe('book facts', () => {
       isbn: '979-8-9834454-0-6',
       pages: 238,
       trim: '5 × 8 in',
+      trimEs: '5 × 8 pulgadas',
       price: '$14.99',
       lccn: '2026974664'
     })
@@ -52,6 +53,7 @@ describe('book facts', () => {
       isbn: '979-8-9834454-1-3',
       pages: 262,
       trim: '5 × 8 in',
+      trimEs: '5 × 8 pulgadas',
       price: '$14.99',
       lccn: '2026974676'
     })

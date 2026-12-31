@@ -1,21 +1,15 @@
 <script setup lang="ts">
 import {
+  pressCopyFor,
   pressCoverage,
-  pressCoverAlt,
-  pressCoverSrc,
   pressEmail,
-  pressHome,
   pressKitFileName,
-  pressKitHref,
-  pressPage
+  pressKitHref
 } from '~/data/pressPage'
 import { pressTextParts } from '~/utils/pressText'
 
-definePageMeta({
-  i18n: {
-    locales: ['en']
-  }
-})
+const { locale } = useI18n()
+const copy = computed(() => pressCopyFor(locale.value))
 
 usePressSeo()
 
@@ -27,23 +21,26 @@ function parts(text: string) {
 <template>
   <div class="bg-default text-default">
     <header class="border-b border-cream/10 px-5 py-4 md:px-16">
-      <a
-        :href="pressHome"
-        class="text-[11px] tracking-[0.18em] text-highlighted uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
-      >
-        albertcito.com
-      </a>
+      <div class="mx-auto flex max-w-3xl items-center justify-between gap-4">
+        <a
+          :href="copy.home"
+          class="text-[11px] tracking-[0.18em] text-highlighted uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+        >
+          albertcito.com
+        </a>
+        <SiteLangSwitch />
+      </div>
     </header>
 
     <main>
       <section class="px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
           <h1 class="font-serif text-5xl leading-none text-highlighted md:text-7xl">
-            {{ pressPage.title }}
+            {{ copy.title }}
           </h1>
           <p class="mt-4 max-w-2xl font-serif text-xl text-highlighted/90 italic md:text-2xl">
             <template
-              v-for="(part, index) in parts(pressPage.intro)"
+              v-for="(part, index) in parts(copy.intro)"
               :key="`intro-${index}`"
             >
               <em v-if="part.italic">{{ part.text }}</em>
@@ -56,31 +53,31 @@ function parts(text: string) {
             <SiteRedButton
               :href="pressKitHref"
               :download="pressKitFileName"
-              :label="pressPage.downloadLabel"
+              :label="copy.downloadLabel"
             />
             <p class="mt-4 max-w-2xl text-sm leading-relaxed text-highlighted/80 md:text-base">
-              {{ pressPage.downloadNote }}
+              {{ copy.downloadNote }}
             </p>
           </div>
         </div>
       </section>
 
       <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
-        <div class="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-12">
+        <div class="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12">
           <img
-            :src="pressCoverSrc"
-            :alt="pressCoverAlt"
-            width="1024"
-            height="537"
-            class="w-full max-w-xs border border-cream/15 md:max-w-none"
+            :src="copy.coverSrc"
+            :alt="copy.coverAlt"
+            :width="copy.coverWidth"
+            :height="copy.coverHeight"
+            class="h-auto w-full max-w-[14rem] border border-cream/15 md:sticky md:top-8 md:max-w-none"
           >
           <div>
             <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-              {{ pressPage.bookHeading }}
+              {{ copy.bookHeading }}
             </h2>
             <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 italic md:text-xl">
               <template
-                v-for="(part, index) in parts(pressPage.bookTagline)"
+                v-for="(part, index) in parts(copy.bookTagline)"
                 :key="`tagline-${index}`"
               >
                 <em v-if="part.italic">{{ part.text }}</em>
@@ -90,11 +87,11 @@ function parts(text: string) {
               </template>
             </p>
             <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
-              {{ pressPage.bookDescription }}
+              {{ copy.bookDescription }}
             </p>
             <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 italic md:text-xl">
               <template
-                v-for="(part, index) in parts(pressPage.bookOrigin)"
+                v-for="(part, index) in parts(copy.bookOrigin)"
                 :key="`origin-${index}`"
               >
                 <em v-if="part.italic">{{ part.text }}</em>
@@ -106,7 +103,7 @@ function parts(text: string) {
             <table class="mt-8 w-full text-left text-sm leading-relaxed md:text-base">
               <tbody>
                 <tr
-                  v-for="fact in pressPage.facts"
+                  v-for="fact in copy.facts"
                   :key="fact.label"
                   class="border-t border-cream/15 align-top"
                 >
@@ -122,8 +119,8 @@ function parts(text: string) {
                     class="py-3 text-highlighted"
                   >
                     <a
-                      v-if="fact.label === 'Website'"
-                      :href="pressHome"
+                      v-if="fact.href"
+                      :href="fact.href"
                       class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
                     >{{ fact.value }}</a>
                     <template v-else>
@@ -157,11 +154,11 @@ function parts(text: string) {
       <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            {{ pressPage.authorHeading }}
+            {{ copy.authorHeading }}
           </h2>
           <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
             <template
-              v-for="(part, index) in parts(pressPage.authorBio)"
+              v-for="(part, index) in parts(copy.authorBio)"
               :key="`author-${index}`"
             >
               <em v-if="part.italic">{{ part.text }}</em>
@@ -176,11 +173,11 @@ function parts(text: string) {
       <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            {{ pressPage.topicsHeading }}
+            {{ copy.topicsHeading }}
           </h2>
           <ul class="mt-6 space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base">
             <li
-              v-for="topic in pressPage.topics"
+              v-for="topic in copy.topics"
               :key="topic.title"
             >
               <strong class="font-medium text-highlighted">{{ topic.title }}</strong>
@@ -194,11 +191,11 @@ function parts(text: string) {
       <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            {{ pressPage.questionsHeading }}
+            {{ copy.questionsHeading }}
           </h2>
           <ol class="mt-6 list-decimal space-y-4 pl-5 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
             <li
-              v-for="question in pressPage.questions"
+              v-for="question in copy.questions"
               :key="question"
             >
               {{ question }}
@@ -213,7 +210,7 @@ function parts(text: string) {
       >
         <div class="mx-auto max-w-3xl">
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            {{ pressPage.coverageHeading }}
+            {{ copy.coverageHeading }}
           </h2>
           <ul class="mt-6 space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base">
             <li
@@ -238,10 +235,10 @@ function parts(text: string) {
       <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            {{ pressPage.contactHeading }}
+            {{ copy.contactHeading }}
           </h2>
           <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
-            {{ pressPage.contactBefore }}<a
+            {{ copy.contactBefore }}<a
               :href="`mailto:${pressEmail}`"
               class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
             >{{ pressEmail }}</a>
