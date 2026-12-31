@@ -56,7 +56,9 @@ describe('press page', () => {
     expect(readFileSync(resolve(process.cwd(), 'public/images/grown-cover-en.jpg')).subarray(0, 3)).toEqual(Buffer.from([0xff, 0xd8, 0xff]))
     expect(pressPage.facts.find(fact => fact.label === 'English paperback')?.value).toContain(`${book.english.pages} pages`)
     expect(pressPage.authorBio).toContain('He is available for interviews in either language.')
+    expect(pressPage.topicsHeading).toBe('Interview Topics')
     expect(pressPage.questionsHeading).toBe('Questions You Can Use')
+    expect(pressVisibleCopy()).not.toMatch(/Topics I Can Talk About|Conversation Starters/)
     expect(pressPage.questions).toEqual([
       'Most AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
@@ -90,7 +92,9 @@ describe('press page', () => {
     expect(copy.facts.find(fact => fact.label === 'Sitio web')?.value).toBe(book.websiteEs)
     expect(copy.coverSrc).toBe('/images/grown-cover-es.jpg')
     expect(copy.ogSrc).toBe('/images/grown-cover-es.jpg')
+    expect(copy.topicsHeading).toBe('Temas para la entrevista')
     expect(copy.questionsHeading).toBe('Preguntas que puedes usar')
+    expect(pressVisibleCopy('es')).not.toMatch(/Temas de los que puedo hablar|Para empezar la conversación/)
     expect(copy.questions).toHaveLength(4)
     expect(pressVisibleCopy('es')).not.toMatch(/Preguntas que puedes robar|autopublicarte en vez de buscar una editorial/i)
     expect(pressVisibleCopy('es')).not.toMatch(/\bEstado\b/)

@@ -83,7 +83,7 @@ export const pressPages = {
     ],
     authorHeading: 'The Author',
     authorBio: 'Albert Tjornehoj is a Chilean-American author living in Hamilton, Massachusetts, where he works in IT. *Grown* is his first novel, published in English and Spanish. He is available for interviews in either language.',
-    topicsHeading: 'Topics I Can Talk About',
+    topicsHeading: 'Interview Topics',
     topics: [
       {
         title: 'Is she a person?',
@@ -152,7 +152,7 @@ export const pressPages = {
     ],
     authorHeading: 'El autor',
     authorBio: 'Albert Tjornehoj es un autor chileno-estadounidense que vive en Hamilton, Massachusetts, donde trabaja en tecnología. *Grown* es su primera novela, publicada en inglés y español. Está disponible para entrevistas en ambos idiomas.',
-    topicsHeading: 'Temas de los que puedo hablar',
+    topicsHeading: 'Temas para la entrevista',
     topics: [
       {
         title: '¿Es una persona?',
