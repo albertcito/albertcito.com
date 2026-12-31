@@ -23,7 +23,19 @@ const complete = {
 
 describe('library page', () => {
   it('keeps the requested copy', () => {
-    expect(libraryBibliography.map(row => row.label)).toContain('Library of Congress Control Number')
+    expect(libraryBibliography.map(row => row.label)).toEqual([
+      'Publisher',
+      'Publication date',
+      'English paperback',
+      'Spanish paperback',
+      'English paperback LCCN',
+      'Spanish paperback LCCN',
+      'Categories',
+      'Also available'
+    ])
+    expect(libraryBibliography.find(row => row.label === 'English paperback')?.value).toContain('238 pages')
+    expect(libraryBibliography.find(row => row.label === 'English paperback LCCN')?.value).toBe('2026974664')
+    expect(libraryBibliography.find(row => row.label === 'Spanish paperback LCCN')?.value).toBe('2026974676')
     expect(libraryDownloads.map(item => ({ label: item.label, href: item.href }))).toEqual([
       { label: 'Library flyer (PDF)', href: '/downloads/grown-library-info-sheet.pdf' },
       { label: 'Free Chapters 1–3', href: '/grown/' }

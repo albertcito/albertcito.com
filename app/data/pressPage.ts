@@ -1,3 +1,5 @@
+import { book, bookPublisherLine } from './book'
+
 export type PressFact = {
   label: string
   value: string
@@ -38,16 +40,16 @@ export const pressPage = {
   bookDescription: 'Macrina is an artificial mind grown in living tissue to out-think every machine. She had no body. So, in secret, she grew herself one. She wanted something more human: to feel the rain. A retired nurse named Maria taught her what no lab could: how to live without coercion — and why that life was worth living. Through Maria, she saw another way to build a society. Now the ones who grew her want their property back, before a worldwide scandal breaks and anyone learns what she might be capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.',
   bookOrigin: '*Grown began as science fiction. Its deepest questions led it to the fourth century — to Macrina the Younger and Basil the Great.*',
   facts: [
-    { label: 'Title', value: '*Grown*' },
-    { label: 'Author', value: 'Albert Tjornehoj' },
-    { label: 'Publisher', value: 'Albertcito Press, Hamilton, Massachusetts' },
-    { label: 'Publication', value: 'February 2027' },
-    { label: 'Genre', value: 'Literary & philosophical speculative fiction' },
-    { label: 'Languages', value: 'English and Spanish, published together' },
-    { label: 'English paperback', value: '238 pages, 5 × 8 in, $14.99 — ISBN 979-8-9834454-0-6' },
-    { label: 'Spanish paperback', value: '262 pages, 5 × 8 in, $14.99 — ISBN 979-8-9834454-1-3' },
-    { label: 'Also available as an ebook', value: '' },
-    { label: 'Website', value: 'albertcito.com/grown' }
+    { label: 'Title', value: `*${book.title}*` },
+    { label: 'Author', value: book.author },
+    { label: 'Publisher', value: bookPublisherLine },
+    { label: 'Publication', value: book.publicationDate },
+    { label: 'Genre', value: book.genre },
+    { label: 'Languages', value: book.languages },
+    { label: 'English paperback', value: `${book.english.pages} pages, ${book.english.trim}, ${book.english.price} — ISBN ${book.english.isbn}` },
+    { label: 'Spanish paperback', value: `${book.spanish.pages} pages, ${book.spanish.trim}, ${book.spanish.price} — ISBN ${book.spanish.isbn}` },
+    { label: book.alsoAvailable, value: '' },
+    { label: 'Website', value: book.website }
   ] as const satisfies readonly PressFact[],
   authorHeading: 'The Author',
   authorBio: 'Albert Tjornehoj is a Chilean-American author living in Hamilton, Massachusetts, where he works in IT. *Grown* is his first novel, published in English and Spanish. He is available for interviews in either language.',

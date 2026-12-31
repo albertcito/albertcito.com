@@ -1,3 +1,4 @@
+import { book, bookPublisherLine } from '../data/book'
 import { isValidEmail } from './sampleSignup'
 
 export const libraryEmail = 'albert@albertcito.com'
@@ -31,13 +32,14 @@ export type LibraryRequest = {
 }
 
 export const libraryBibliography = [
-  { label: 'Publisher', value: 'Albertcito Press, Massachusetts' },
-  { label: 'Publication date', value: '[MONTH] 2027' },
-  { label: 'English paperback', value: 'ISBN 979-8-9834454-0-6 · 236 pages · 5 × 8 in · $14.99' },
-  { label: 'Spanish paperback', value: 'ISBN 979-8-9834454-1-3 · 262 pages · 5 × 8 in · $14.99' },
-  { label: 'Library of Congress Control Number', value: '[NUMBER]' },
-  { label: 'Categories', value: 'Science Fiction' },
-  { label: 'Also available', value: 'ebook in English and Spanish.' }
+  { label: 'Publisher', value: bookPublisherLine },
+  { label: 'Publication date', value: book.publicationDate },
+  { label: 'English paperback', value: `ISBN ${book.english.isbn} · ${book.english.pages} pages · ${book.english.trim} · ${book.english.price}` },
+  { label: 'Spanish paperback', value: `ISBN ${book.spanish.isbn} · ${book.spanish.pages} pages · ${book.spanish.trim} · ${book.spanish.price}` },
+  { label: 'English paperback LCCN', value: book.english.lccn },
+  { label: 'Spanish paperback LCCN', value: book.spanish.lccn },
+  { label: 'Categories', value: book.category },
+  { label: 'Also available', value: book.alsoAvailable }
 ] as const
 
 export const libraryDownloads = [

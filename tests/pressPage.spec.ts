@@ -10,6 +10,7 @@ import {
   pressSeo,
   pressVisibleCopy
 } from '../app/data/pressPage'
+import { book } from '../app/data/book'
 import { discussionPages } from '../app/data/discussionPage'
 import { pressTextParts } from '../app/utils/pressText'
 
@@ -22,7 +23,7 @@ describe('press page', () => {
     expect(pressPage.intro).toBe('Everything a journalist, podcaster, or reviewer needs about *Grown* — in one place, ready to copy.')
     expect(pressPage.downloadLabel).toBe('Download the press kit (ZIP)')
     expect(pressKitHref).toBe('/downloads/grown-press-kit.zip')
-    expect(pressPage.facts.find(fact => fact.label === 'English paperback')?.value).toContain('238 pages')
+    expect(pressPage.facts.find(fact => fact.label === 'English paperback')?.value).toContain(`${book.english.pages} pages`)
     expect(pressPage.authorBio).toContain('He is available for interviews in either language.')
     expect(pressPage.questions).toEqual([
       'Most AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',

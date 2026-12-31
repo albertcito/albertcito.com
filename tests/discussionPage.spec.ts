@@ -9,6 +9,7 @@ import {
 } from '../app/data/discussionPage'
 import { discussionEmailParts, discussionTextParts } from '../app/utils/discussionText'
 import { fromBookRedirectScript } from '../app/utils/fromBook'
+import { book } from '../app/data/book'
 
 function storyParagraphs(locale: 'en' | 'es'): string[] {
   const file = resolve(process.cwd(), 'i18n/locales', `${locale}.json`)
@@ -66,8 +67,8 @@ describe('discussion page', () => {
     expect(discussionPages.en.summaryParagraphs).toContain('Freedom, in *Grown*, is not simply doing whatever one wants.')
     expect(discussionPages.es.summaryParagraphs).toContain('La libertad, en *Grown*, no es simplemente hacer lo que uno quiere.')
     expect(discussionPages.en.askParagraphs[0]).toContain(discussionEmail)
-    expect(discussionPages.en.kitItems.find(item => item.label === 'Length')?.text).toContain('Spanish 262 pages')
-    expect(discussionPages.es.kitItems.find(item => item.label === 'Extensión')?.text).toContain('Edición en español 262 páginas')
+    expect(discussionPages.en.kitItems.find(item => item.label === 'Length')?.text).toContain(`Spanish ${book.spanish.pages} pages`)
+    expect(discussionPages.es.kitItems.find(item => item.label === 'Extensión')?.text).toContain(`Edición en español ${book.spanish.pages} páginas`)
     expect(discussionPages.en.askParagraphs[1]).toBe('And if the story stayed with you, an honest review wherever you bought the book helps the next club find it.')
     expect(discussionPages.es.askParagraphs[1]).toBe('Y si la historia se quedó contigo, una reseña honesta donde compraste el libro ayuda a que el próximo grupo lo encuentre.')
     expect(visibleCopy('en')).not.toMatch(/\[[^\]]+\]/)
