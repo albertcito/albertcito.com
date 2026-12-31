@@ -55,8 +55,10 @@ describe('discussion page', () => {
       'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
     ])
     expect(discussionPages.es.downloads[1]).toMatchObject({ external: true })
-    expect(discussionPages.en.summaryParagraphs.join(' ')).toContain('That question stays open, for the machine and for the human alike.')
-    expect(discussionPages.es.summaryParagraphs.join(' ')).toContain('Esa pregunta queda abierta, para la máquina y para el humano por igual.')
+    expect(discussionPages.en.summaryParagraphs.join(' ')).toContain('What a person is, the novel does answer. Whether Macrina is one, it leaves to the reader.')
+    expect(discussionPages.es.summaryParagraphs.join(' ')).toContain('Qué es una persona, la novela sí lo responde. Si Macrina lo es, lo deja al lector.')
+    expect(discussionPages.en.summaryParagraphs).toContain('Freedom, in *Grown*, is not simply doing whatever one wants.')
+    expect(discussionPages.es.summaryParagraphs).toContain('La libertad, en *Grown*, no es simplemente hacer lo que uno quiere.')
     expect(discussionPages.en.askParagraphs[0]).toContain(discussionEmail)
     expect(discussionPages.en.kitItems.find(item => item.label === 'Length')?.text).toContain('Spanish 262 pages')
     expect(discussionPages.es.kitItems.find(item => item.label === 'Extensión')?.text).toContain('Edición en español 262 páginas')
