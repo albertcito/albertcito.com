@@ -94,8 +94,8 @@ function askParts(text: string) {
             >
               <a
                 :href="item.href"
-                :target="item.external ? '_blank' : undefined"
-                :rel="item.external ? 'noopener' : undefined"
+                target="_blank"
+                rel="noopener"
                 class="text-sm text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream md:text-base"
               >
                 {{ item.label }}
