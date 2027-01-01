@@ -94,21 +94,14 @@ describe('press page', () => {
       'You call it a literary techno-thriller. Which half is which?',
       'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
     ])
-    expect(pressPage.spoilerHeading).toBe('For hosts who finished the book')
-    expect(pressPage.spoilerSubtitle).toBe('Spoilers ahead — this section assumes you already read Grown.')
-    expect(pressPage.spoilerTopics).toEqual([
-      {
-        title: 'Bringing back the man she killed',
-        text: 'Resurrection, copies, and whether the one who wakes up is the one who died.'
-      }
-    ])
-    expect(pressPage.spoilerQuestions).toEqual([
-      'The prayer at the end is conditional: "if you gave me a soul." Why the "if"?',
-      'Owen wakes up and says he isn\'t Owen. What did you want the reader to feel about him?'
-    ])
-    expect(pressSeo.title).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead/i)
-    expect(pressSeo.description).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead/i)
-    expect(pressOgAlt).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead/i)
+    expect(pressPage.finishedBookHeading).toBe('Discussion Questions')
+    expect(pressPage.finishedBookBefore).toBe('Finished the book? The discussion page has questions for readers who have: ')
+    expect(pressPage.finishedBookHref).toBe('/grown/discussion/')
+    expect(pressPage.finishedBookLabel).toBe('albertcito.com/grown/discussion')
+    expect(pressVisibleCopy()).not.toMatch(/For hosts who finished the book|Bringing back the man she killed|if you gave me a soul/)
+    expect(pressSeo.title).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
+    expect(pressSeo.description).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
+    expect(pressOgAlt).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
     expect(pressVisibleCopy()).not.toMatch(/Questions You Can Steal|self-publish instead of looking for a publisher/i)
     expect(pressCoverage).toEqual([])
     expect(pressEmail).toBe('albert@albertcito.com')
@@ -174,21 +167,14 @@ describe('press page', () => {
       'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?',
       'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
     ])
-    expect(copy.spoilerHeading).toBe('Para entrevistadores que ya terminaron el libro')
-    expect(copy.spoilerSubtitle).toBe('Hay spoilers: esta sección asume que ya leíste Grown.')
-    expect(copy.spoilerTopics).toEqual([
-      {
-        title: 'Traer de vuelta al hombre que ella mató',
-        text: 'Resurrección, copias, y si el que despierta es el mismo que murió.'
-      }
-    ])
-    expect(copy.spoilerQuestions).toEqual([
-      'La oración del final es condicional: «si me diste un alma». ¿Por qué el «si»?',
-      'Owen despierta y dice que no es Owen. ¿Qué querías que el lector sintiera por él?'
-    ])
-    expect(copy.seoTitle).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers/i)
-    expect(copy.seoDescription).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers/i)
-    expect(copy.ogAlt).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers/i)
+    expect(copy.finishedBookHeading).toBe('Preguntas para conversar')
+    expect(copy.finishedBookBefore).toBe('¿Ya terminaste el libro? La página de discusión tiene preguntas para quienes lo leyeron: ')
+    expect(copy.finishedBookHref).toBe('/es/grown/discussion/')
+    expect(copy.finishedBookLabel).toBe('albertcito.com/es/grown/discussion')
+    expect(pressVisibleCopy('es')).not.toMatch(/Para entrevistadores que ya terminaron el libro|Traer de vuelta al hombre que ella mató|si me diste un alma/)
+    expect(copy.seoTitle).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers|Después de terminar el libro/i)
+    expect(copy.seoDescription).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers|Después de terminar el libro/i)
+    expect(copy.ogAlt).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers|Después de terminar el libro/i)
     expect(pressVisibleCopy('es')).not.toMatch(/Preguntas que puedes robar|autopublicarte en vez de buscar una editorial/i)
     expect(pressVisibleCopy('es')).not.toMatch(/\bEstado\b/)
     expect(copy.seoTitle).not.toMatch(/\bEstado\b/)
@@ -227,10 +213,10 @@ describe('press page', () => {
     const discussionVue = readFileSync(resolve(process.cwd(), 'app/pages/grown/discussion.vue'), 'utf8')
     const pressData = readFileSync(resolve(process.cwd(), 'app/data/pressPage.ts'), 'utf8')
     expect(pressVue).toContain('<GrownDifferenceSection />')
-    expect(pressVue).toContain('copy.spoilerHeading')
-    expect(pressVue).toContain('<details')
-    expect(pressVue).not.toContain('<details open')
-    expect(pressVue).toContain('data-nosnippet')
+    expect(pressVue).toContain('copy.finishedBookHeading')
+    expect(pressVue).toContain('copy.finishedBookHref')
+    expect(pressVue).not.toContain('spoilerHeading')
+    expect(pressVue).not.toContain('<details')
     expect(pressVue).toContain('copy.coverSrc')
     expect(pressVue).not.toContain('grown-social-og-en.jpg')
     expect(pressVue).not.toContain('grown-social-og-es.jpg')

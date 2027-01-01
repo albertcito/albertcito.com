@@ -207,36 +207,14 @@ function parts(text: string) {
       <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
           <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
-            {{ copy.spoilerHeading }}
+            {{ copy.finishedBookHeading }}
           </h2>
-          <details class="mt-4">
-            <summary class="cursor-pointer font-serif text-lg leading-relaxed text-highlighted/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:text-xl">
-              {{ copy.spoilerSubtitle }}
-            </summary>
-            <div
-              class="mt-6"
-              data-nosnippet
-            >
-              <ul class="space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base">
-                <li
-                  v-for="topic in copy.spoilerTopics"
-                  :key="topic.title"
-                >
-                  <strong class="font-medium text-highlighted">{{ topic.title }}</strong>
-                  {{ ' — ' }}
-                  {{ topic.text }}
-                </li>
-              </ul>
-              <ol class="mt-6 list-decimal space-y-4 pl-5 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
-                <li
-                  v-for="question in copy.spoilerQuestions"
-                  :key="question"
-                >
-                  {{ question }}
-                </li>
-              </ol>
-            </div>
-          </details>
+          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+            {{ copy.finishedBookBefore }}<a
+              :href="copy.finishedBookHref"
+              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+            >{{ copy.finishedBookLabel }}</a>
+          </p>
         </div>
       </section>
 

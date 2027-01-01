@@ -26,6 +26,8 @@ export type DiscussionPageCopy = {
   downloads: DiscussionDownload[]
   summaryHeading: string
   summaryParagraphs: string[]
+  afterFinishSubtitle: string
+  afterFinishParagraph: string
   leaderHeading: string
   leaderItems: string[]
   askParagraphs: string[]
@@ -83,6 +85,8 @@ export const discussionPages = {
       'So the central collision is not humans against machines, but coercion against voluntary care. Against institutional power, the novel sets Maria\'s example, Basil\'s hospital, and the volunteer bomberos of Chile: people building something better through voluntary service rather than compulsion. The argument is explored through ordinary acts of kindness as much as through the novel\'s philosophical conversations. What a person is, the novel does answer. Whether Macrina is one, it leaves to the reader.',
       'The originality of *Grown* lies in this combination: an artificial mind whose first free act is a useless desire, whose body can fail, and whose education comes through care freely given. Her ultimate test is not what a powerful intelligence can accomplish, but what it voluntarily refuses to do — and whether it can ask rather than take.'
     ],
+    afterFinishSubtitle: 'After you finish the book — spoilers ahead, this part assumes you already read Grown.',
+    afterFinishParagraph: 'The argument ends where it began: with a choice nobody forces. Macrina brings back the man she killed, and the one who wakes up says he isn\'t Owen — whether a copy of a mind is the person is left to the reader, like Macrina herself. Her last prayer is conditional for the same reason: \'if you gave me a soul.\' The novel answers what a person is. Who is one, it refuses to decide for you.',
     leaderHeading: 'For the leader',
     leaderItems: [
       'Open with question 1 or 4 — they get everyone talking in the first five minutes. Save question 11 for last; it is where the night should land.',
@@ -144,6 +148,8 @@ export const discussionPages = {
       'Así que la colisión central no es humanos contra máquinas, sino coacción contra cuidado voluntario. Frente al poder institucional, la novela pone el ejemplo de María, el hospital de Basilio y los bomberos voluntarios de Chile: gente construyendo algo mejor con servicio voluntario en vez de obligación. El argumento se explora tanto en actos ordinarios de bondad como en las conversaciones filosóficas de la novela. Qué es una persona, la novela sí lo responde. Si Macrina lo es, lo deja al lector.',
       'La originalidad de *Grown* está en esta combinación: una mente artificial cuyo primer acto libre es un deseo inútil, cuyo cuerpo puede fallar y cuya educación viene del cuidado dado libremente. Su prueba final no es lo que una inteligencia poderosa puede lograr, sino lo que voluntariamente se niega a hacer, y si puede pedir en vez de tomar.'
     ],
+    afterFinishSubtitle: 'Después de terminar el libro: hay spoilers, esta parte asume que ya leíste Grown.',
+    afterFinishParagraph: 'El argumento termina donde empezó: con una elección que nadie obliga. Macrina trae de vuelta al hombre que mató, y el que despierta dice que no es Owen: si una copia de una mente es la persona queda en manos del lector, igual que la propia Macrina. Su última oración es condicional por la misma razón: «si me diste un alma». La novela responde qué es una persona. Quién lo es, se niega a decidirlo por ti.',
     leaderHeading: 'Para quien guía el grupo',
     leaderItems: [
       'Abre con la pregunta 1 o la 4: todos hablan en los primeros cinco minutos. Guarda la 11 para el final; ahí debe aterrizar la noche.',

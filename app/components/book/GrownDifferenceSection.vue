@@ -15,23 +15,42 @@ function parts(text: string) {
       <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
         {{ copy.summaryHeading }}
       </h2>
-      <div class="mt-6 space-y-6">
-        <p
-          v-for="paragraph in copy.summaryParagraphs"
-          :key="paragraph"
-          class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl"
-        >
-          <template
-            v-for="(part, index) in parts(paragraph)"
-            :key="`${paragraph.slice(0, 24)}-${index}`"
+      <details class="mt-4">
+        <summary class="cursor-pointer font-serif text-lg leading-relaxed text-highlighted/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:text-xl">
+          {{ copy.afterFinishSubtitle }}
+        </summary>
+        <div class="mt-6 space-y-6">
+          <p
+            v-for="paragraph in copy.summaryParagraphs"
+            :key="paragraph"
+            class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl"
           >
-            <em v-if="part.italic">{{ part.text }}</em>
-            <template v-else>
-              {{ part.text }}
+            <template
+              v-for="(part, index) in parts(paragraph)"
+              :key="`${paragraph.slice(0, 24)}-${index}`"
+            >
+              <em v-if="part.italic">{{ part.text }}</em>
+              <template v-else>
+                {{ part.text }}
+              </template>
             </template>
-          </template>
-        </p>
-      </div>
+          </p>
+          <p
+            class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl"
+            data-nosnippet
+          >
+            <template
+              v-for="(part, index) in parts(copy.afterFinishParagraph)"
+              :key="`after-finish-${index}`"
+            >
+              <em v-if="part.italic">{{ part.text }}</em>
+              <template v-else>
+                {{ part.text }}
+              </template>
+            </template>
+          </p>
+        </div>
+      </details>
     </div>
   </section>
 </template>

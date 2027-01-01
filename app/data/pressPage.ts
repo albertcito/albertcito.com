@@ -36,10 +36,10 @@ export type PressPageCopy = {
   topics: readonly PressTopic[]
   questionsHeading: string
   questions: readonly string[]
-  spoilerHeading: string
-  spoilerSubtitle: string
-  spoilerTopics: readonly PressTopic[]
-  spoilerQuestions: readonly string[]
+  finishedBookHeading: string
+  finishedBookBefore: string
+  finishedBookHref: string
+  finishedBookLabel: string
   coverageHeading: string
   contactHeading: string
   contactBefore: string
@@ -123,18 +123,10 @@ export const pressPages = {
       'You call it a literary techno-thriller. Which half is which?',
       'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
     ],
-    spoilerHeading: 'For hosts who finished the book',
-    spoilerSubtitle: 'Spoilers ahead — this section assumes you already read Grown.',
-    spoilerTopics: [
-      {
-        title: 'Bringing back the man she killed',
-        text: 'Resurrection, copies, and whether the one who wakes up is the one who died.'
-      }
-    ],
-    spoilerQuestions: [
-      'The prayer at the end is conditional: "if you gave me a soul." Why the "if"?',
-      'Owen wakes up and says he isn\'t Owen. What did you want the reader to feel about him?'
-    ],
+    finishedBookHeading: 'Discussion Questions',
+    finishedBookBefore: 'Finished the book? The discussion page has questions for readers who have: ',
+    finishedBookHref: '/grown/discussion/',
+    finishedBookLabel: 'albertcito.com/grown/discussion',
     coverageHeading: 'Interviews and Articles',
     contactHeading: 'Contact',
     contactBefore: 'For interviews, review-copy requests, and book-club visits: ',
@@ -210,18 +202,10 @@ export const pressPages = {
       'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?',
       'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
     ],
-    spoilerHeading: 'Para entrevistadores que ya terminaron el libro',
-    spoilerSubtitle: 'Hay spoilers: esta sección asume que ya leíste Grown.',
-    spoilerTopics: [
-      {
-        title: 'Traer de vuelta al hombre que ella mató',
-        text: 'Resurrección, copias, y si el que despierta es el mismo que murió.'
-      }
-    ],
-    spoilerQuestions: [
-      'La oración del final es condicional: «si me diste un alma». ¿Por qué el «si»?',
-      'Owen despierta y dice que no es Owen. ¿Qué querías que el lector sintiera por él?'
-    ],
+    finishedBookHeading: 'Preguntas para conversar',
+    finishedBookBefore: '¿Ya terminaste el libro? La página de discusión tiene preguntas para quienes lo leyeron: ',
+    finishedBookHref: '/es/grown/discussion/',
+    finishedBookLabel: 'albertcito.com/es/grown/discussion',
     coverageHeading: 'Entrevistas y artículos',
     contactHeading: 'Contacto',
     contactBefore: 'Para entrevistas, copias de reseña y visitas a clubes de lectura: ',
@@ -279,10 +263,9 @@ export function pressVisibleCopy(locale: 'en' | 'es' = 'en'): string {
     ...copy.topics.flatMap(topic => [topic.title, topic.text]),
     copy.questionsHeading,
     ...copy.questions,
-    copy.spoilerHeading,
-    copy.spoilerSubtitle,
-    ...copy.spoilerTopics.flatMap(topic => [topic.title, topic.text]),
-    ...copy.spoilerQuestions,
+    copy.finishedBookHeading,
+    copy.finishedBookBefore,
+    copy.finishedBookLabel,
     copy.coverageHeading,
     copy.contactHeading,
     copy.contactBefore,
