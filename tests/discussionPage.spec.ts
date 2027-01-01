@@ -78,6 +78,18 @@ describe('discussion page', () => {
     expect(discussionPages.en.seoDescription).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
     expect(discussionPages.es.seoTitle).not.toMatch(/si me diste un alma|hombre que mató|Hay spoilers|Después de terminar el libro/i)
     expect(discussionPages.es.seoDescription).not.toMatch(/si me diste un alma|hombre que mató|Hay spoilers|Después de terminar el libro/i)
+    expect(discussionPages.en.leaderItems).toEqual([
+      'Open with question 1 or 4 — they get everyone talking in the first five minutes. Save question 7 for last, even if the group goes deeper; it is where the night should land.',
+      'Questions 1–7 are in the book; 8–15 go deeper. You do not need all fifteen. Six or seven, argued well, beat fifteen skimmed. Skip, reorder, add your own.',
+      'If the group splits on Macrina\'s personhood, let it split. The book leaves both verdicts open on purpose; the argument is the point.',
+      'Mixed groups: questions 6–11 carry the politics; 1, 2, 12, and 13 carry the faith. Pick the set your group can argue without breaking.'
+    ])
+    expect(discussionPages.es.leaderItems).toEqual([
+      'Abre con la pregunta 1 o la 4: todos hablan en los primeros cinco minutos. Guarda la 7 para el final, aunque el grupo siga con las preguntas más profundas; ahí debe terminar la noche.',
+      'Las preguntas 1 a 7 están en el libro; de la 8 a la 15 van más profundo. No necesitas las quince. Seis o siete, bien discutidas, valen más que quince por encima. Salta, reordena, agrega las tuyas.',
+      'Si el grupo se divide sobre si Macrina era una persona, déjalo dividirse. El libro deja ambos veredictos abiertos a propósito; la discusión es el punto.',
+      'Grupos mixtos: de la 6 a la 11 llevan la política; la 1, la 2, la 12 y la 13 llevan la fe. Elige el conjunto que tu grupo puede discutir sin romperse.'
+    ])
     expect(discussionPages.en.askParagraphs[0]).toContain(discussionEmail)
     expect(discussionPages.en.kitItems.find(item => item.label === 'Length')?.text).toContain(`Spanish ${book.spanish.pages} pages`)
     expect(discussionPages.es.kitItems.find(item => item.label === 'Extensión')?.text).toContain(`Edición en español ${book.spanish.pages} páginas`)

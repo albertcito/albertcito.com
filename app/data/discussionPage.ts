@@ -89,10 +89,10 @@ export const discussionPages = {
     afterFinishParagraph: 'The argument ends where it began: with a choice nobody forces. Macrina brings back the man she killed, and the one who wakes up says he isn\'t Owen — whether a copy of a mind is the person is left to the reader, like Macrina herself. Her last prayer is conditional for the same reason: \'if you gave me a soul.\' The novel answers what a person is. Who is one, it refuses to decide for you.',
     leaderHeading: 'For the leader',
     leaderItems: [
-      'Open with question 1 or 4 — they get everyone talking in the first five minutes. Save question 11 for last; it is where the night should land.',
-      'You do not need all eleven. Six or seven, argued well, beat eleven skimmed. Skip, reorder, add your own.',
+      'Open with question 1 or 4 — they get everyone talking in the first five minutes. Save question 7 for last, even if the group goes deeper; it is where the night should land.',
+      'Questions 1–7 are in the book; 8–15 go deeper. You do not need all fifteen. Six or seven, argued well, beat fifteen skimmed. Skip, reorder, add your own.',
       'If the group splits on Macrina\'s personhood, let it split. The book leaves both verdicts open on purpose; the argument is the point.',
-      'Mixed groups: questions 3, 7, 8, and 9 carry the politics; 1 and 10 carry the faith. Pick the set your group can argue without breaking.'
+      'Mixed groups: questions 6–11 carry the politics; 1, 2, 12, and 13 carry the faith. Pick the set your group can argue without breaking.'
     ],
     askParagraphs: [
       'If your club reads *Grown*, I would love to hear how it went — and I am glad to join the meeting for questions, in person on the North Shore or by video. Write to albert@albertcito.com.',
@@ -152,10 +152,10 @@ export const discussionPages = {
     afterFinishParagraph: 'El argumento termina donde empezó: con una elección que nadie obliga. Macrina trae de vuelta al hombre que mató, y el que despierta dice que no es Owen: si una copia de una mente es la persona queda en manos del lector, igual que la propia Macrina. Su última oración es condicional por la misma razón: «si me diste un alma». La novela responde qué es una persona. Quién lo es, se niega a decidirlo por ti.',
     leaderHeading: 'Para quien guía el grupo',
     leaderItems: [
-      'Abre con la pregunta 1 o la 4: todos hablan en los primeros cinco minutos. Guarda la 11 para el final; ahí debe aterrizar la noche.',
-      'No necesitas las once. Seis o siete, bien discutidas, valen más que once por encima. Salta, reordena, agrega las tuyas.',
+      'Abre con la pregunta 1 o la 4: todos hablan en los primeros cinco minutos. Guarda la 7 para el final, aunque el grupo siga con las preguntas más profundas; ahí debe terminar la noche.',
+      'Las preguntas 1 a 7 están en el libro; de la 8 a la 15 van más profundo. No necesitas las quince. Seis o siete, bien discutidas, valen más que quince por encima. Salta, reordena, agrega las tuyas.',
       'Si el grupo se divide sobre si Macrina era una persona, déjalo dividirse. El libro deja ambos veredictos abiertos a propósito; la discusión es el punto.',
-      'Grupos mixtos: las preguntas 3, 7, 8 y 9 llevan la política; la 1 y la 10 llevan la fe. Elige el conjunto que tu grupo puede discutir sin romperse.'
+      'Grupos mixtos: de la 6 a la 11 llevan la política; la 1, la 2, la 12 y la 13 llevan la fe. Elige el conjunto que tu grupo puede discutir sin romperse.'
     ],
     askParagraphs: [
       'Si tu grupo lee *Grown*, me encantaría saber cómo les fue — y con gusto me uno a la reunión para responder preguntas, en persona en el North Shore o por video. Escribe a albert@albertcito.com.',
