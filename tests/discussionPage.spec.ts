@@ -41,7 +41,6 @@ function visibleCopy(locale: 'en' | 'es'): string {
     copy.summaryHeading,
     ...copy.summaryParagraphs,
     copy.afterFinishSubtitle,
-    copy.afterFinishParagraph,
     copy.leaderHeading,
     ...copy.leaderItems,
     ...copy.askParagraphs
@@ -71,9 +70,9 @@ describe('discussion page', () => {
     expect(discussionPages.en.summaryParagraphs).not.toContain('Freedom, in *Grown*, is not simply doing whatever one wants.')
     expect(discussionPages.es.summaryParagraphs).not.toContain('La libertad, en *Grown*, no es simplemente hacer lo que uno quiere.')
     expect(discussionPages.en.afterFinishSubtitle).toBe('After you finish the book — spoilers ahead, this part assumes you already read Grown.')
-    expect(discussionPages.en.afterFinishParagraph).toBe('The argument ends where it began: with a choice nobody forces. Macrina brings back the man she killed, and the one who wakes up says he isn\'t Owen — whether a copy of a mind is the person is left to the reader, like Macrina herself. Her last prayer is conditional for the same reason: \'if you gave me a soul.\' The novel answers what a person is. Who is one, it refuses to decide for you.')
     expect(discussionPages.es.afterFinishSubtitle).toBe('Después de terminar el libro: hay spoilers, esta parte asume que ya leíste Grown.')
-    expect(discussionPages.es.afterFinishParagraph).toBe('El argumento termina donde empezó: con una elección que nadie obliga. Macrina trae de vuelta al hombre que mató, y el que despierta dice que no es Owen: si una copia de una mente es la persona queda en manos del lector, igual que la propia Macrina. Su última oración es condicional por la misma razón: «si me diste un alma». La novela responde qué es una persona. Quién lo es, se niega a decidirlo por ti.')
+    expect(visibleCopy('en')).not.toContain('The argument ends where it began')
+    expect(visibleCopy('es')).not.toContain('El argumento termina donde empezó')
     expect(discussionPages.en.seoTitle).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
     expect(discussionPages.en.seoDescription).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
     expect(discussionPages.es.seoTitle).not.toMatch(/si me diste un alma|hombre que mató|Hay spoilers|Después de terminar el libro/i)
@@ -141,7 +140,7 @@ describe('discussion page', () => {
     })
   })
 
-  it('keeps the after-you-finish spoiler in the shared difference section only', () => {
+  it('keeps the shared difference section collapsed behind the spoilers subtitle only', () => {
     const difference = readFileSync(resolve(process.cwd(), 'app/components/book/GrownDifferenceSection.vue'), 'utf8')
     const libraryVue = readFileSync(resolve(process.cwd(), 'app/pages/grown/library.vue'), 'utf8')
     expect(difference).toContain('copy.summaryHeading')
@@ -149,10 +148,10 @@ describe('discussion page', () => {
     expect(difference).toContain('copy.summaryParagraphs')
     expect(difference).toContain('<details')
     expect(difference).not.toContain('<details open')
-    expect(difference.match(/data-nosnippet/g)).toEqual(['data-nosnippet'])
-    expect(difference).toContain('copy.afterFinishParagraph')
+    expect(difference).not.toContain('data-nosnippet')
+    expect(difference).not.toContain('copy.afterFinishParagraph')
     expect(libraryVue).not.toContain('<GrownDifferenceSection />')
     expect(libraryVue).not.toContain('After you finish the book')
-    expect(libraryVue).not.toContain(discussionPages.en.afterFinishParagraph)
+    expect(libraryVue).not.toContain('The argument ends where it began')
   })
 })

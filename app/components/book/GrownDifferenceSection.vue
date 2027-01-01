@@ -35,20 +35,6 @@ function parts(text: string) {
               </template>
             </template>
           </p>
-          <p
-            class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl"
-            data-nosnippet
-          >
-            <template
-              v-for="(part, index) in parts(copy.afterFinishParagraph)"
-              :key="`after-finish-${index}`"
-            >
-              <em v-if="part.italic">{{ part.text }}</em>
-              <template v-else>
-                {{ part.text }}
-              </template>
-            </template>
-          </p>
         </div>
       </details>
     </div>
