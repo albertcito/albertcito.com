@@ -60,12 +60,55 @@ describe('press page', () => {
     expect(pressPage.topicsHeading).toBe('Interview Topics')
     expect(pressPage.questionsHeading).toBe('Questions You Can Use')
     expect(pressVisibleCopy()).not.toMatch(/Topics I Can Talk About|Conversation Starters/)
+    expect(pressPage.topics).toEqual([
+      {
+        title: 'Is she a person?',
+        text: 'What personhood means when a mind is grown, not born, and why the novel leaves the verdict to you.'
+      },
+      {
+        title: 'Care versus coercion',
+        text: 'Can good be forced? What happens to giving when nobody is allowed to say no.'
+      },
+      {
+        title: 'The fourth century in a science-fiction novel',
+        text: 'Macrina the Younger, Basil the Great, and the first free hospital open to everyone, built without taxes or force.'
+      },
+      {
+        title: 'Faith in science fiction',
+        text: 'Faith argued, not assumed: a Christian nurse, a fourth-century hospital, and an artificial mind deciding what to believe.'
+      },
+      {
+        title: 'Publishing in two languages',
+        text: 'Publishing the same novel in English and Spanish at once, and what changes between them.'
+      },
+      {
+        title: 'Self-publishing on purpose',
+        text: 'Keeping your rights, your ISBNs, and your decisions, from copyright registration to the cover.'
+      }
+    ])
     expect(pressPage.questions).toEqual([
       'Many AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
-      'How did a fourth-century hospital end up inside a novel about artificial intelligence?'
+      'How did a fourth-century hospital end up inside a novel about artificial intelligence?',
+      'You call it a literary techno-thriller. Which half is which?',
+      'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
     ])
+    expect(pressPage.spoilerHeading).toBe('For hosts who finished the book')
+    expect(pressPage.spoilerSubtitle).toBe('Spoilers ahead — this section assumes you already read Grown.')
+    expect(pressPage.spoilerTopics).toEqual([
+      {
+        title: 'Bringing back the man she killed',
+        text: 'Resurrection, copies, and whether the one who wakes up is the one who died.'
+      }
+    ])
+    expect(pressPage.spoilerQuestions).toEqual([
+      'The prayer at the end is conditional: "if you gave me a soul." Why the "if"?',
+      'Owen wakes up and says he isn\'t Owen. What did you want the reader to feel about him?'
+    ])
+    expect(pressSeo.title).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead/i)
+    expect(pressSeo.description).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead/i)
+    expect(pressOgAlt).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead/i)
     expect(pressVisibleCopy()).not.toMatch(/Questions You Can Steal|self-publish instead of looking for a publisher/i)
     expect(pressCoverage).toEqual([])
     expect(pressEmail).toBe('albert@albertcito.com')
@@ -97,7 +140,55 @@ describe('press page', () => {
     expect(copy.topicsHeading).toBe('Temas para la entrevista')
     expect(copy.questionsHeading).toBe('Preguntas que puedes usar')
     expect(pressVisibleCopy('es')).not.toMatch(/Temas de los que puedo hablar|Para empezar la conversación/)
-    expect(copy.questions).toHaveLength(4)
+    expect(copy.topics).toEqual([
+      {
+        title: '¿Es una persona?',
+        text: 'Qué significa ser persona cuando una mente se cultiva, no nace, y por qué la novela deja el veredicto al lector.'
+      },
+      {
+        title: 'Cuidado versus coacción',
+        text: '¿Se puede obligar a hacer el bien? Qué pasa con dar cuando nadie puede decir que no.'
+      },
+      {
+        title: 'El siglo IV en una novela de ciencia ficción',
+        text: 'Macrina la Joven, Basilio el Grande y el primer hospital gratuito abierto a todos, construido sin impuestos ni fuerza.'
+      },
+      {
+        title: 'Fe en la ciencia ficción',
+        text: 'La fe se argumenta, no se presupone: una enfermera cristiana, un hospital del siglo IV y una mente artificial decidiendo qué creer.'
+      },
+      {
+        title: 'Publicar en dos idiomas',
+        text: 'Publicar la misma novela en inglés y español a la vez, y qué cambia entre una y otra.'
+      },
+      {
+        title: 'Autopublicarse a propósito',
+        text: 'Conservar tus derechos, tus ISBN y tus decisiones, desde el registro de copyright hasta la portada.'
+      }
+    ])
+    expect(copy.questions).toEqual([
+      'La mayoría de las historias de IA preguntan si la máquina se rebelará o si puede volverse humana. La tuya pregunta otra cosa. ¿Qué?',
+      'Macrina puede superar en inteligencia a cualquier máquina, y lo que quiere es sentir la lluvia. ¿Por qué algo tan pequeño?',
+      'María le enseña que el cuidado no se puede obligar. ¿Se puede construir una sociedad sobre eso, o solo funciona en una cocina?',
+      '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?',
+      'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?',
+      'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
+    ])
+    expect(copy.spoilerHeading).toBe('Para entrevistadores que ya terminaron el libro')
+    expect(copy.spoilerSubtitle).toBe('Hay spoilers: esta sección asume que ya leíste Grown.')
+    expect(copy.spoilerTopics).toEqual([
+      {
+        title: 'Traer de vuelta al hombre que ella mató',
+        text: 'Resurrección, copias, y si el que despierta es el mismo que murió.'
+      }
+    ])
+    expect(copy.spoilerQuestions).toEqual([
+      'La oración del final es condicional: «si me diste un alma». ¿Por qué el «si»?',
+      'Owen despierta y dice que no es Owen. ¿Qué querías que el lector sintiera por él?'
+    ])
+    expect(copy.seoTitle).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers/i)
+    expect(copy.seoDescription).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers/i)
+    expect(copy.ogAlt).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers/i)
     expect(pressVisibleCopy('es')).not.toMatch(/Preguntas que puedes robar|autopublicarte en vez de buscar una editorial/i)
     expect(pressVisibleCopy('es')).not.toMatch(/\bEstado\b/)
     expect(copy.seoTitle).not.toMatch(/\bEstado\b/)
@@ -136,6 +227,10 @@ describe('press page', () => {
     const discussionVue = readFileSync(resolve(process.cwd(), 'app/pages/grown/discussion.vue'), 'utf8')
     const pressData = readFileSync(resolve(process.cwd(), 'app/data/pressPage.ts'), 'utf8')
     expect(pressVue).toContain('<GrownDifferenceSection />')
+    expect(pressVue).toContain('copy.spoilerHeading')
+    expect(pressVue).toContain('<details')
+    expect(pressVue).not.toContain('<details open')
+    expect(pressVue).toContain('data-nosnippet')
     expect(pressVue).toContain('copy.coverSrc')
     expect(pressVue).not.toContain('grown-social-og-en.jpg')
     expect(pressVue).not.toContain('grown-social-og-es.jpg')

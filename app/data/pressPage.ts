@@ -36,6 +36,10 @@ export type PressPageCopy = {
   topics: readonly PressTopic[]
   questionsHeading: string
   questions: readonly string[]
+  spoilerHeading: string
+  spoilerSubtitle: string
+  spoilerTopics: readonly PressTopic[]
+  spoilerQuestions: readonly string[]
   coverageHeading: string
   contactHeading: string
   contactBefore: string
@@ -87,7 +91,7 @@ export const pressPages = {
     topics: [
       {
         title: 'Is she a person?',
-        text: 'What personhood means when a mind is grown, not born, and why the novel refuses to answer for you.'
+        text: 'What personhood means when a mind is grown, not born, and why the novel leaves the verdict to you.'
       },
       {
         title: 'Care versus coercion',
@@ -98,7 +102,11 @@ export const pressPages = {
         text: 'Macrina the Younger, Basil the Great, and the first free hospital open to everyone, built without taxes or force.'
       },
       {
-        title: 'Writing in two languages',
+        title: 'Faith in science fiction',
+        text: 'Faith argued, not assumed: a Christian nurse, a fourth-century hospital, and an artificial mind deciding what to believe.'
+      },
+      {
+        title: 'Publishing in two languages',
         text: 'Publishing the same novel in English and Spanish at once, and what changes between them.'
       },
       {
@@ -111,7 +119,21 @@ export const pressPages = {
       'Many AI stories ask whether the machine will rebel, or whether it can become human. Yours asks something else. What?',
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
-      'How did a fourth-century hospital end up inside a novel about artificial intelligence?'
+      'How did a fourth-century hospital end up inside a novel about artificial intelligence?',
+      'You call it a literary techno-thriller. Which half is which?',
+      'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
+    ],
+    spoilerHeading: 'For hosts who finished the book',
+    spoilerSubtitle: 'Spoilers ahead — this section assumes you already read Grown.',
+    spoilerTopics: [
+      {
+        title: 'Bringing back the man she killed',
+        text: 'Resurrection, copies, and whether the one who wakes up is the one who died.'
+      }
+    ],
+    spoilerQuestions: [
+      'The prayer at the end is conditional: "if you gave me a soul." Why the "if"?',
+      'Owen wakes up and says he isn\'t Owen. What did you want the reader to feel about him?'
     ],
     coverageHeading: 'Interviews and Articles',
     contactHeading: 'Contact',
@@ -156,7 +178,7 @@ export const pressPages = {
     topics: [
       {
         title: '¿Es una persona?',
-        text: 'Qué significa ser persona cuando una mente se cultiva, no nace, y por qué la novela se niega a responder por ti.'
+        text: 'Qué significa ser persona cuando una mente se cultiva, no nace, y por qué la novela deja el veredicto al lector.'
       },
       {
         title: 'Cuidado versus coacción',
@@ -167,7 +189,11 @@ export const pressPages = {
         text: 'Macrina la Joven, Basilio el Grande y el primer hospital gratuito abierto a todos, construido sin impuestos ni fuerza.'
       },
       {
-        title: 'Escribir en dos idiomas',
+        title: 'Fe en la ciencia ficción',
+        text: 'La fe se argumenta, no se presupone: una enfermera cristiana, un hospital del siglo IV y una mente artificial decidiendo qué creer.'
+      },
+      {
+        title: 'Publicar en dos idiomas',
         text: 'Publicar la misma novela en inglés y español a la vez, y qué cambia entre una y otra.'
       },
       {
@@ -180,7 +206,21 @@ export const pressPages = {
       'La mayoría de las historias de IA preguntan si la máquina se rebelará o si puede volverse humana. La tuya pregunta otra cosa. ¿Qué?',
       'Macrina puede superar en inteligencia a cualquier máquina, y lo que quiere es sentir la lluvia. ¿Por qué algo tan pequeño?',
       'María le enseña que el cuidado no se puede obligar. ¿Se puede construir una sociedad sobre eso, o solo funciona en una cocina?',
-      '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?'
+      '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?',
+      'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?',
+      'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
+    ],
+    spoilerHeading: 'Para entrevistadores que ya terminaron el libro',
+    spoilerSubtitle: 'Hay spoilers: esta sección asume que ya leíste Grown.',
+    spoilerTopics: [
+      {
+        title: 'Traer de vuelta al hombre que ella mató',
+        text: 'Resurrección, copias, y si el que despierta es el mismo que murió.'
+      }
+    ],
+    spoilerQuestions: [
+      'La oración del final es condicional: «si me diste un alma». ¿Por qué el «si»?',
+      'Owen despierta y dice que no es Owen. ¿Qué querías que el lector sintiera por él?'
     ],
     coverageHeading: 'Entrevistas y artículos',
     contactHeading: 'Contacto',
@@ -239,6 +279,10 @@ export function pressVisibleCopy(locale: 'en' | 'es' = 'en'): string {
     ...copy.topics.flatMap(topic => [topic.title, topic.text]),
     copy.questionsHeading,
     ...copy.questions,
+    copy.spoilerHeading,
+    copy.spoilerSubtitle,
+    ...copy.spoilerTopics.flatMap(topic => [topic.title, topic.text]),
+    ...copy.spoilerQuestions,
     copy.coverageHeading,
     copy.contactHeading,
     copy.contactBefore,
