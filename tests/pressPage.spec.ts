@@ -65,6 +65,10 @@ describe('press page', () => {
         text: 'What personhood means when a mind is grown, not born, and why the novel leaves the verdict to you.'
       },
       {
+        title: 'Truth, mind, and soul',
+        text: 'If truth is real, what does it depend on? What a mind is, what a soul would be, and why a grown mind forces the question.'
+      },
+      {
         title: 'Care versus coercion',
         text: 'Can good be forced? What happens to giving when nobody is allowed to say no.'
       },
@@ -136,6 +140,10 @@ describe('press page', () => {
       {
         title: '¿Es una persona?',
         text: 'Qué significa ser persona cuando una mente se cultiva, no nace, y por qué la novela deja el veredicto al lector.'
+      },
+      {
+        title: 'Verdad, mente y alma',
+        text: 'Si la verdad es real, ¿de qué depende? Qué es una mente, qué sería un alma, y por qué una mente cultivada obliga a hacerse la pregunta.'
       },
       {
         title: 'Cuidado versus coacción',
