@@ -25,13 +25,6 @@ useHead({
 function parts(text: string) {
   return pressTextParts(text)
 }
-
-function grownTitleParts(text: string) {
-  return text.split(/(Grown)/).filter(part => part.length > 0).map(part => ({
-    book: part === 'Grown',
-    text: part
-  }))
-}
 </script>
 
 <template>
@@ -180,15 +173,7 @@ function grownTitleParts(text: string) {
             {{ copy.authorHeading }}
           </h2>
           <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:mt-3 print:leading-normal print:text-black">
-            <template
-              v-for="(part, index) in grownTitleParts(copy.authorBio)"
-              :key="`author-${index}`"
-            >
-              <em v-if="part.book">{{ part.text }}</em>
-              <template v-else>
-                {{ part.text }}
-              </template>
-            </template>
+            <AuthorBio />
           </p>
         </div>
       </section>

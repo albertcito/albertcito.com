@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { authorBioFor } from '~/data/authorBio'
-
-const { t, locale } = useI18n()
+const { t } = useI18n()
 
 type TextPart = {
   book: boolean
@@ -16,7 +14,6 @@ function bookTitleParts(text: string): TextPart[] {
 }
 
 const idea = computed(() => bookTitleParts(t('about.body')))
-const author = computed(() => bookTitleParts(authorBioFor(locale.value)))
 </script>
 
 <template>
@@ -46,15 +43,7 @@ const author = computed(() => bookTitleParts(authorBioFor(locale.value)))
           {{ t('about.authorTitle') }}
         </h2>
         <p class="mt-4 text-sm leading-relaxed text-muted md:text-base">
-          <template
-            v-for="(part, index) in author"
-            :key="index"
-          >
-            <em v-if="part.book">{{ part.text }}</em>
-            <template v-else>
-              {{ part.text }}
-            </template>
-          </template>
+          <AuthorBio />
         </p>
       </div>
     </div>
