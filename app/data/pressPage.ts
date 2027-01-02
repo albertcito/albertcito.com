@@ -41,6 +41,9 @@ export type PressPageCopy = {
   finishedBookBefore: string
   finishedBookHref: string
   finishedBookLabel: string
+  sampleBefore: string
+  sampleHref: string
+  sampleLabel: string
   coverageHeading: string
   contactHeading: string
   contactBefore: string
@@ -125,13 +128,15 @@ export const pressPages = {
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
       'How did a fourth-century hospital end up inside a novel about artificial intelligence?',
-      'You call it a literary techno-thriller. Which half is which?',
-      'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
+      'You call it a literary techno-thriller. Which half is which?'
     ],
     finishedBookHeading: 'Discussion Questions',
     finishedBookBefore: 'Need more questions for an interview? The discussion page has deeper ones for readers who finished the book: ',
     finishedBookHref: '/grown/discussion/',
     finishedBookLabel: 'albertcito.com/grown/discussion',
+    sampleBefore: 'New to the book? Read the free Chapters 1–3: ',
+    sampleHref: '/grown/#sample',
+    sampleLabel: 'albertcito.com/grown#sample',
     coverageHeading: 'Interviews and Articles',
     contactHeading: 'Contact',
     contactBefore: 'For interviews, review-copy requests, and book-club visits: ',
@@ -208,13 +213,15 @@ export const pressPages = {
       'Macrina puede superar en inteligencia a cualquier máquina, y lo que quiere es sentir la lluvia. ¿Por qué algo tan pequeño?',
       'María le enseña que el cuidado no se puede obligar. ¿Se puede construir una sociedad sobre eso, o solo funciona en una cocina?',
       '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?',
-      'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?',
-      'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
+      'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?'
     ],
     finishedBookHeading: 'Preguntas para conversar',
     finishedBookBefore: '¿Necesitas más preguntas para una entrevista? La página de discusión tiene preguntas más profundas para quienes terminaron el libro: ',
     finishedBookHref: '/es/grown/discussion/',
     finishedBookLabel: 'albertcito.com/es/grown/discussion',
+    sampleBefore: '¿Nuevo con el libro? Lee gratis los capítulos 1 a 3: ',
+    sampleHref: '/es/grown/#sample',
+    sampleLabel: 'albertcito.com/es/grown#sample',
     coverageHeading: 'Entrevistas y artículos',
     contactHeading: 'Contacto',
     contactBefore: 'Para entrevistas, copias de reseña y visitas a clubes de lectura: ',
@@ -275,6 +282,8 @@ export function pressVisibleCopy(locale: 'en' | 'es' = 'en'): string {
     copy.finishedBookHeading,
     copy.finishedBookBefore,
     copy.finishedBookLabel,
+    copy.sampleBefore,
+    copy.sampleLabel,
     copy.coverageHeading,
     copy.contactHeading,
     copy.contactBefore,

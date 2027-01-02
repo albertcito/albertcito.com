@@ -222,6 +222,12 @@ function grownTitleParts(text: string) {
               class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
             >{{ copy.finishedBookLabel }}</a>
           </p>
+          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+            {{ copy.sampleBefore }}<a
+              :href="copy.sampleHref"
+              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+            >{{ copy.sampleLabel }}</a>
+          </p>
         </div>
       </section>
 

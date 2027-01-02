@@ -98,13 +98,15 @@ describe('press page', () => {
       'Macrina can out-think every machine, and what she wants is to feel the rain. Why something so small?',
       'Maria teaches her that care cannot be forced. Can a society be built on that — or does it only work in one kitchen?',
       'How did a fourth-century hospital end up inside a novel about artificial intelligence?',
-      'You call it a literary techno-thriller. Which half is which?',
-      'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
+      'You call it a literary techno-thriller. Which half is which?'
     ])
     expect(pressPage.finishedBookHeading).toBe('Discussion Questions')
     expect(pressPage.finishedBookBefore).toBe('Need more questions for an interview? The discussion page has deeper ones for readers who finished the book: ')
     expect(pressPage.finishedBookHref).toBe('/grown/discussion/')
     expect(pressPage.finishedBookLabel).toBe('albertcito.com/grown/discussion')
+    expect(pressPage.sampleBefore).toBe('New to the book? Read the free Chapters 1–3: ')
+    expect(pressPage.sampleHref).toBe('/grown/#sample')
+    expect(pressPage.sampleLabel).toBe('albertcito.com/grown#sample')
     expect(pressVisibleCopy()).not.toMatch(/For hosts who finished the book|Bringing back the man she killed|if you gave me a soul/)
     expect(pressSeo.title).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
     expect(pressSeo.description).not.toMatch(/if you gave me a soul|isn'?t Owen|man she killed|Spoilers ahead|After you finish the book/i)
@@ -179,13 +181,15 @@ describe('press page', () => {
       'Macrina puede superar en inteligencia a cualquier máquina, y lo que quiere es sentir la lluvia. ¿Por qué algo tan pequeño?',
       'María le enseña que el cuidado no se puede obligar. ¿Se puede construir una sociedad sobre eso, o solo funciona en una cocina?',
       '¿Cómo terminó un hospital del siglo IV dentro de una novela sobre inteligencia artificial?',
-      'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?',
-      'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
+      'Lo llamas un tecno-thriller literario. ¿Qué mitad es cuál?'
     ])
     expect(copy.finishedBookHeading).toBe('Preguntas para conversar')
     expect(copy.finishedBookBefore).toBe('¿Necesitas más preguntas para una entrevista? La página de discusión tiene preguntas más profundas para quienes terminaron el libro: ')
     expect(copy.finishedBookHref).toBe('/es/grown/discussion/')
     expect(copy.finishedBookLabel).toBe('albertcito.com/es/grown/discussion')
+    expect(copy.sampleBefore).toBe('¿Nuevo con el libro? Lee gratis los capítulos 1 a 3: ')
+    expect(copy.sampleHref).toBe('/es/grown/#sample')
+    expect(copy.sampleLabel).toBe('albertcito.com/es/grown#sample')
     expect(pressVisibleCopy('es')).not.toMatch(/Para entrevistadores que ya terminaron el libro|Traer de vuelta al hombre que ella mató|si me diste un alma/)
     expect(copy.seoTitle).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers|Después de terminar el libro/i)
     expect(copy.seoDescription).not.toMatch(/si me diste un alma|hombre que ella mató|Hay spoilers|Después de terminar el libro/i)
@@ -230,6 +234,7 @@ describe('press page', () => {
     expect(pressVue).toContain('<GrownDifferenceSection />')
     expect(pressVue).toContain('copy.finishedBookHeading')
     expect(pressVue).toContain('copy.finishedBookHref')
+    expect(pressVue).toContain('copy.sampleHref')
     expect(pressVue).not.toContain('spoilerHeading')
     expect(pressVue).not.toContain('<details')
     expect(pressVue).toContain('copy.coverSrc')

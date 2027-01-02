@@ -63,7 +63,7 @@ export const discussionPages = {
       }
     ],
     questionsHeading: 'Discussion questions',
-    questionsIntro: 'The book ends with eleven discussion questions. Five more, for groups that want to go deeper, are in the handout. They assume you have finished the novel.',
+    questionsIntro: 'The book ends with seven discussion questions. Nine more, for groups that want to go deeper, are in the handout. They assume you have finished the novel.',
     downloads: [
       {
         label: 'Discussion Questions — PDF, ready to print',
@@ -87,7 +87,7 @@ export const discussionPages = {
     leaderHeading: 'For the leader',
     leaderItems: [
       'Open with question 1 or 4 — they get everyone talking in the first five minutes. Save question 7 for last, even if the group goes deeper; it is where the night should land.',
-      'Questions 1–7 are in the book; 8–15 go deeper. You do not need all fifteen. Six or seven, argued well, beat fifteen skimmed. Skip, reorder, add your own.',
+      'Questions 1–7 are in the book; 8–16 go deeper. You do not need all sixteen. Six or seven, argued well, beat sixteen skimmed. Skip, reorder, add your own.',
       'If the group splits on Macrina\'s personhood, let it split. The book leaves both verdicts open on purpose; the argument is the point.',
       'Mixed groups: questions 6–11 carry the politics; 1, 2, 12, and 13 carry the faith. Pick the set your group can argue without breaking.'
     ],
@@ -124,7 +124,7 @@ export const discussionPages = {
       }
     ],
     questionsHeading: 'Preguntas para conversar',
-    questionsIntro: 'El libro termina con once preguntas para conversar. Cinco más, para grupos que quieren ir más profundo, están en la guía imprimible. Asumen que ya terminaste la novela.',
+    questionsIntro: 'El libro termina con siete preguntas para conversar. Nueve más, para grupos que quieren ir más profundo, están en la guía imprimible. Asumen que ya terminaste la novela.',
     downloads: [
       {
         label: 'Preguntas para conversar — PDF, listo para imprimir',
@@ -148,7 +148,7 @@ export const discussionPages = {
     leaderHeading: 'Para quien guía el grupo',
     leaderItems: [
       'Abre con la pregunta 1 o la 4: todos hablan en los primeros cinco minutos. Guarda la 7 para el final, aunque el grupo siga con las preguntas más profundas; ahí debe terminar la noche.',
-      'Las preguntas 1 a 7 están en el libro; de la 8 a la 15 van más profundo. No necesitas las quince. Seis o siete, bien discutidas, valen más que quince por encima. Salta, reordena, agrega las tuyas.',
+      'Las preguntas 1 a 7 están en el libro; de la 8 a la 16 van más profundo. No necesitas las dieciséis. Seis o siete, bien discutidas, valen más que dieciséis por encima. Salta, reordena, agrega las tuyas.',
       'Si el grupo se divide sobre si Macrina era una persona, déjalo dividirse. El libro deja ambos veredictos abiertos a propósito; la discusión es el punto.',
       'Grupos mixtos: de la 6 a la 11 llevan la política; la 1, la 2, la 12 y la 13 llevan la fe. Elige el conjunto que tu grupo puede discutir sin romperse.'
     ],
