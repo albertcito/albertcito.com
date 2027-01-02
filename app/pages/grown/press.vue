@@ -13,6 +13,15 @@ const copy = computed(() => pressCopyFor(locale.value))
 
 usePressSeo()
 
+useHead({
+  htmlAttrs: {
+    class: 'print:bg-white print:text-black'
+  },
+  bodyAttrs: {
+    class: 'print:bg-white print:text-black'
+  }
+})
+
 function parts(text: string) {
   return pressTextParts(text)
 }
@@ -26,12 +35,13 @@ function grownTitleParts(text: string) {
 </script>
 
 <template>
-  <div class="bg-default text-default">
-    <header class="border-b border-cream/10 px-5 py-4 md:px-16">
+  <div class="bg-default text-default print:bg-white print:text-black print:shadow-none">
+    <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+    <header class="border-b border-cream/10 px-5 py-4 md:px-16 print:hidden print:border-gray-300">
       <div class="mx-auto flex max-w-3xl items-center justify-between gap-4">
         <a
           :href="copy.home"
-          class="text-[11px] tracking-[0.18em] text-highlighted uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
+          class="text-[11px] tracking-[0.18em] text-highlighted uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream print:text-black"
         >
           albertcito.com
         </a>
@@ -42,10 +52,10 @@ function grownTitleParts(text: string) {
     <main>
       <section class="px-5 py-16 md:px-16 md:py-20">
         <div class="mx-auto max-w-3xl">
-          <h1 class="font-serif text-5xl leading-none text-highlighted md:text-7xl">
+          <h1 class="font-serif text-5xl leading-none text-highlighted md:text-7xl print:text-black">
             {{ copy.title }}
           </h1>
-          <p class="mt-4 max-w-2xl font-serif text-xl text-highlighted/90 italic md:text-2xl">
+          <p class="mt-4 max-w-2xl font-serif text-xl text-highlighted/90 italic md:text-2xl print:text-black">
             <template
               v-for="(part, index) in parts(copy.intro)"
               :key="`intro-${index}`"
@@ -56,33 +66,36 @@ function grownTitleParts(text: string) {
               </template>
             </template>
           </p>
-          <div class="mt-8">
+          <div class="mt-8 print:hidden">
             <SiteRedButton
               :href="pressKitHref"
               :download="pressKitFileName"
               :label="copy.downloadLabel"
             />
-            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-highlighted/80 md:text-base">
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-highlighted/80 md:text-base print:text-black">
               {{ copy.downloadNote }}
             </p>
           </div>
         </div>
       </section>
 
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
-        <div class="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12">
+      <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
+        <div class="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-12 print:grid-cols-1">
+          <!-- eslint-disable better-tailwindcss/no-restricted-classes -->
           <img
             :src="copy.coverSrc"
             :alt="copy.coverAlt"
             :width="copy.coverWidth"
             :height="copy.coverHeight"
-            class="h-auto w-full max-w-[14rem] border border-cream/15 md:sticky md:top-8 md:max-w-none"
+            class="h-auto w-full max-w-[14rem] border border-cream/15 md:sticky md:top-8 md:max-w-none print:hidden print:border-gray-300 print:shadow-none"
           >
+          <!-- eslint-enable better-tailwindcss/no-restricted-classes -->
           <div>
-            <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+            <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
               {{ copy.bookHeading }}
             </h2>
-            <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 italic md:text-xl">
+            <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 italic md:text-xl print:text-black">
               <template
                 v-for="(part, index) in parts(copy.bookTagline)"
                 :key="`tagline-${index}`"
@@ -93,10 +106,10 @@ function grownTitleParts(text: string) {
                 </template>
               </template>
             </p>
-            <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+            <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black">
               {{ copy.bookDescription }}
             </p>
-            <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 italic md:text-xl">
+            <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 italic md:text-xl print:text-black">
               <template
                 v-for="(part, index) in parts(copy.bookOrigin)"
                 :key="`origin-${index}`"
@@ -109,26 +122,27 @@ function grownTitleParts(text: string) {
             </p>
             <table class="mt-8 w-full text-left text-sm leading-relaxed md:text-base">
               <tbody>
+                <!-- eslint-disable better-tailwindcss/no-restricted-classes -->
                 <tr
                   v-for="fact in copy.facts"
                   :key="fact.label"
-                  class="border-t border-cream/15 align-top"
+                  class="border-t border-cream/15 align-top print:border-gray-300"
                 >
                   <th
                     v-if="fact.value"
                     scope="row"
-                    class="w-[38%] py-3 pr-4 font-medium text-highlighted/70"
+                    class="w-[38%] py-3 pr-4 font-medium text-highlighted/70 print:text-black"
                   >
                     {{ fact.label }}
                   </th>
                   <td
                     v-if="fact.value"
-                    class="py-3 text-highlighted"
+                    class="py-3 text-highlighted print:text-black"
                   >
                     <a
                       v-if="fact.href"
                       :href="fact.href"
-                      class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+                      class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream print:text-black print:decoration-black"
                     >{{ fact.value }}</a>
                     <template v-else>
                       <template
@@ -145,11 +159,12 @@ function grownTitleParts(text: string) {
                   <td
                     v-else
                     colspan="2"
-                    class="py-3 text-highlighted"
+                    class="py-3 text-highlighted print:text-black"
                   >
                     {{ fact.label }}
                   </td>
                 </tr>
+                <!-- eslint-enable better-tailwindcss/no-restricted-classes -->
               </tbody>
             </table>
           </div>
@@ -158,12 +173,13 @@ function grownTitleParts(text: string) {
 
       <GrownDifferenceSection />
 
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
+      <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
         <div class="mx-auto max-w-3xl">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+          <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
             {{ copy.authorHeading }}
           </h2>
-          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black">
             <template
               v-for="(part, index) in grownTitleParts(copy.authorBio)"
               :key="`author-${index}`"
@@ -177,17 +193,18 @@ function grownTitleParts(text: string) {
         </div>
       </section>
 
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
+      <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
         <div class="mx-auto max-w-3xl">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+          <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
             {{ copy.topicsHeading }}
           </h2>
-          <ul class="mt-6 space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base">
+          <ul class="mt-6 space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base print:text-black">
             <li
               v-for="topic in copy.topics"
               :key="topic.title"
             >
-              <strong class="font-medium text-highlighted">{{ topic.title }}</strong>
+              <strong class="font-medium text-highlighted print:text-black">{{ topic.title }}</strong>
               {{ ' — ' }}
               {{ topic.text }}
             </li>
@@ -195,12 +212,13 @@ function grownTitleParts(text: string) {
         </div>
       </section>
 
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
+      <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
         <div class="mx-auto max-w-3xl">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+          <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
             {{ copy.questionsHeading }}
           </h2>
-          <ol class="mt-6 list-decimal space-y-4 pl-5 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+          <ol class="mt-6 list-decimal space-y-4 pl-5 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black">
             <li
               v-for="question in copy.questions"
               :key="question"
@@ -211,42 +229,44 @@ function grownTitleParts(text: string) {
         </div>
       </section>
 
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
+      <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
         <div class="mx-auto max-w-3xl">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+          <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
             {{ copy.finishedBookHeading }}
           </h2>
-          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black">
             {{ copy.finishedBookBefore }}<a
               :href="copy.finishedBookHref"
-              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream print:text-black print:decoration-black"
             >{{ copy.finishedBookLabel }}</a>
           </p>
-          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black">
             {{ copy.sampleBefore }}<a
               :href="copy.sampleHref"
-              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream print:text-black print:decoration-black"
             >{{ copy.sampleLabel }}</a>
           </p>
         </div>
       </section>
 
+      <!-- eslint-disable better-tailwindcss/no-restricted-classes -->
       <section
         v-if="pressCoverage.length > 0"
-        class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20"
+        class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300"
       >
         <div class="mx-auto max-w-3xl">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+          <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
             {{ copy.coverageHeading }}
           </h2>
-          <ul class="mt-6 space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base">
+          <ul class="mt-6 space-y-4 text-sm leading-relaxed text-highlighted/90 md:text-base print:text-black">
             <li
               v-for="item in pressCoverage"
               :key="item.link"
             >
               <a
                 :href="item.link"
-                class="text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+                class="text-highlighted underline decoration-cream/40 underline-offset-4 hover:decoration-cream print:text-black print:decoration-black"
               >
                 {{ item.title }}
               </a>
@@ -258,21 +278,23 @@ function grownTitleParts(text: string) {
           </ul>
         </div>
       </section>
+      <!-- eslint-enable better-tailwindcss/no-restricted-classes -->
 
-      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20">
+      <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+      <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
         <div class="mx-auto max-w-3xl">
-          <h2 class="font-serif text-3xl text-highlighted md:text-4xl">
+          <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
             {{ copy.contactHeading }}
           </h2>
-          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl">
+          <p class="mt-6 font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black">
             {{ copy.contactBefore }}<a
               :href="`mailto:${pressEmail}`"
-              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream"
+              class="underline decoration-cream/40 underline-offset-4 hover:decoration-cream print:text-black print:decoration-black"
             >{{ pressEmail }}</a>
           </p>
         </div>
       </section>
     </main>
-    <SiteFooter />
+    <SiteFooter class="print:hidden" />
   </div>
 </template>

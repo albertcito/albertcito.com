@@ -154,6 +154,8 @@ describe('discussion page', () => {
     expect(difference).toContain('copy.summaryParagraphs')
     expect(difference).toContain('<details')
     expect(difference).not.toContain('<details open')
+    expect(difference).toContain('@media print')
+    expect(difference).toContain('beforeprint')
     expect(difference).not.toContain('data-nosnippet')
     expect(difference).not.toContain('copy.afterFinishParagraph')
     expect(libraryVue).not.toContain('<GrownDifferenceSection />')

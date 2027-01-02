@@ -35,15 +35,15 @@ const items = computed(() => {
         :hreflang="item.language"
         :lang="item.language"
         :aria-current="locale === item.code ? 'page' : undefined"
-        class="uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream"
-        :class="locale === item.code ? 'text-highlighted' : 'text-highlighted/45 hover:text-highlighted'"
+        class="uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream print:text-black"
+        :class="locale === item.code ? 'text-highlighted print:text-black' : 'text-highlighted/45 hover:text-highlighted print:text-black'"
       >
         {{ item.label }}
       </a>
       <span
         v-if="index < items.length - 1"
         aria-hidden="true"
-        class="text-highlighted/40"
+        class="text-highlighted/40 print:text-black"
       >/</span>
     </template>
   </div>

@@ -15,7 +15,8 @@ function isCurrent(href: string): boolean {
 </script>
 
 <template>
-  <footer class="border-t border-cream/15 px-5 py-8 text-center text-[12px] tracking-wide text-highlighted/65">
+  <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
+  <footer class="border-t border-cream/15 px-5 py-8 text-center text-[12px] tracking-wide text-highlighted/65 print:border-gray-300 print:bg-white print:text-black">
     <nav
       :aria-label="menu.label"
       class="mb-4"
@@ -27,8 +28,8 @@ function isCurrent(href: string): boolean {
         >
           <a
             :href="link.href"
-            class="inline-flex min-h-11 items-center px-1 underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream"
-            :class="isCurrent(link.href) ? 'text-highlighted decoration-cream' : undefined"
+            class="inline-flex min-h-11 items-center px-1 underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream print:text-black print:decoration-black"
+            :class="isCurrent(link.href) ? 'text-highlighted decoration-cream print:text-black print:decoration-black' : undefined"
             :aria-current="isCurrent(link.href) ? 'page' : undefined"
           >{{ link.label }}</a>
         </li>
@@ -38,12 +39,12 @@ function isCurrent(href: string): boolean {
       © {{ year }} {{ t('footer.rights') }} ·
       <a
         :href="bookHref"
-        class="underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream"
+        class="underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream print:text-black print:decoration-black"
       >{{ t('footer.site') }}</a>
       · {{ t('footer.edition') }} ·
       <a
         :href="privacyHref"
-        class="underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream"
+        class="underline decoration-cream/30 underline-offset-4 hover:text-highlighted hover:decoration-cream print:text-black print:decoration-black"
       >{{ t('footer.privacy') }}</a>
     </p>
   </footer>
