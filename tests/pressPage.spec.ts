@@ -83,10 +83,6 @@ describe('press page', () => {
       {
         title: 'Publishing in two languages',
         text: 'Publishing the same novel in English and Spanish at once, and what changes between them.'
-      },
-      {
-        title: 'Self-publishing on purpose',
-        text: 'Keeping your rights, your ISBNs, and your decisions, from copyright registration to the cover.'
       }
     ])
     expect(pressPage.questions).toEqual([
@@ -98,7 +94,7 @@ describe('press page', () => {
       'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
     ])
     expect(pressPage.finishedBookHeading).toBe('Discussion Questions')
-    expect(pressPage.finishedBookBefore).toBe('Finished the book? The discussion page has questions for readers who have: ')
+    expect(pressPage.finishedBookBefore).toBe('Need more questions for an interview? The discussion page has deeper ones for readers who finished the book: ')
     expect(pressPage.finishedBookHref).toBe('/grown/discussion/')
     expect(pressPage.finishedBookLabel).toBe('albertcito.com/grown/discussion')
     expect(pressVisibleCopy()).not.toMatch(/For hosts who finished the book|Bringing back the man she killed|if you gave me a soul/)
@@ -160,10 +156,6 @@ describe('press page', () => {
       {
         title: 'Publicar en dos idiomas',
         text: 'Publicar la misma novela en inglés y español a la vez, y qué cambia entre una y otra.'
-      },
-      {
-        title: 'Autopublicarse a propósito',
-        text: 'Conservar tus derechos, tus ISBN y tus decisiones, desde el registro de copyright hasta la portada.'
       }
     ])
     expect(copy.questions).toEqual([
@@ -175,7 +167,7 @@ describe('press page', () => {
       'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
     ])
     expect(copy.finishedBookHeading).toBe('Preguntas para conversar')
-    expect(copy.finishedBookBefore).toBe('¿Ya terminaste el libro? La página de discusión tiene preguntas para quienes lo leyeron: ')
+    expect(copy.finishedBookBefore).toBe('¿Necesitas más preguntas para una entrevista? La página de discusión tiene preguntas más profundas para quienes terminaron el libro: ')
     expect(copy.finishedBookHref).toBe('/es/grown/discussion/')
     expect(copy.finishedBookLabel).toBe('albertcito.com/es/grown/discussion')
     expect(pressVisibleCopy('es')).not.toMatch(/Para entrevistadores que ya terminaron el libro|Traer de vuelta al hombre que ella mató|si me diste un alma/)

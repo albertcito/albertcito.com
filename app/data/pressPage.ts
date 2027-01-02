@@ -112,10 +112,6 @@ export const pressPages = {
       {
         title: 'Publishing in two languages',
         text: 'Publishing the same novel in English and Spanish at once, and what changes between them.'
-      },
-      {
-        title: 'Self-publishing on purpose',
-        text: 'Keeping your rights, your ISBNs, and your decisions, from copyright registration to the cover.'
       }
     ],
     questionsHeading: 'Questions You Can Use',
@@ -128,7 +124,7 @@ export const pressPages = {
       'Maria never wins an argument by raising her voice. Why make the wisest person in the book an old woman at a kitchen table?'
     ],
     finishedBookHeading: 'Discussion Questions',
-    finishedBookBefore: 'Finished the book? The discussion page has questions for readers who have: ',
+    finishedBookBefore: 'Need more questions for an interview? The discussion page has deeper ones for readers who finished the book: ',
     finishedBookHref: '/grown/discussion/',
     finishedBookLabel: 'albertcito.com/grown/discussion',
     coverageHeading: 'Interviews and Articles',
@@ -195,10 +191,6 @@ export const pressPages = {
       {
         title: 'Publicar en dos idiomas',
         text: 'Publicar la misma novela en inglés y español a la vez, y qué cambia entre una y otra.'
-      },
-      {
-        title: 'Autopublicarse a propósito',
-        text: 'Conservar tus derechos, tus ISBN y tus decisiones, desde el registro de copyright hasta la portada.'
       }
     ],
     questionsHeading: 'Preguntas que puedes usar',
@@ -211,7 +203,7 @@ export const pressPages = {
       'María nunca gana una discusión alzando la voz. ¿Por qué la persona más sabia del libro es una mujer mayor en una mesa de cocina?'
     ],
     finishedBookHeading: 'Preguntas para conversar',
-    finishedBookBefore: '¿Ya terminaste el libro? La página de discusión tiene preguntas para quienes lo leyeron: ',
+    finishedBookBefore: '¿Necesitas más preguntas para una entrevista? La página de discusión tiene preguntas más profundas para quienes terminaron el libro: ',
     finishedBookHref: '/es/grown/discussion/',
     finishedBookLabel: 'albertcito.com/es/grown/discussion',
     coverageHeading: 'Entrevistas y artículos',
