@@ -93,19 +93,21 @@ describe('locales', () => {
     expect(esPremise.eyebrow).toBe('La historia')
     expect(enPremise.paragraphs).toEqual([
       'Macrina is an artificial mind grown in living tissue to out-think every machine. She had no body. So, in secret, she grew herself one. She wanted something more human: to feel the rain.',
-      'A retired nurse named Maria taught her what no lab could: how to live without coercion—and why that life was worth living. Through Maria, she saw another way to build a society.',
+      'A retired nurse named Maria taught her what no lab could: how to live without coercion—and why that life was worth living.',
       'Now the ones who grew her want their property back before a worldwide scandal breaks and anyone learns what she might be capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.'
     ])
     expect(esPremise.paragraphs).toEqual([
       'Macrina es una mente artificial cultivada en tejido vivo para superar a cualquier máquina en inteligencia. No tenía cuerpo. Así que, en secreto, hizo crecer uno. Quería algo más humano: sentir la lluvia.',
-      'Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla. A través de María vio otra manera de construir una sociedad.',
+      'Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla.',
       'Ahora quienes la cultivaron quieren recuperar su propiedad antes de que estalle un escándalo mundial y alguien descubra de lo que puede ser capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser.'
     ])
-    expect(enPremise.paragraphs.join(' ')).toBe('Macrina is an artificial mind grown in living tissue to out-think every machine. She had no body. So, in secret, she grew herself one. She wanted something more human: to feel the rain. A retired nurse named Maria taught her what no lab could: how to live without coercion—and why that life was worth living. Through Maria, she saw another way to build a society. Now the ones who grew her want their property back before a worldwide scandal breaks and anyone learns what she might be capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.')
-    expect(esPremise.paragraphs.join(' ')).toBe('Macrina es una mente artificial cultivada en tejido vivo para superar a cualquier máquina en inteligencia. No tenía cuerpo. Así que, en secreto, hizo crecer uno. Quería algo más humano: sentir la lluvia. Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla. A través de María vio otra manera de construir una sociedad. Ahora quienes la cultivaron quieren recuperar su propiedad antes de que estalle un escándalo mundial y alguien descubra de lo que puede ser capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser.')
+    expect(enPremise.paragraphs.join(' ')).toBe('Macrina is an artificial mind grown in living tissue to out-think every machine. She had no body. So, in secret, she grew herself one. She wanted something more human: to feel the rain. A retired nurse named Maria taught her what no lab could: how to live without coercion—and why that life was worth living. Now the ones who grew her want their property back before a worldwide scandal breaks and anyone learns what she might be capable of. Macrina has to decide what her freedom costs, and what kind of person, if she is a person, she will choose to be.')
+    expect(esPremise.paragraphs.join(' ')).toBe('Macrina es una mente artificial cultivada en tejido vivo para superar a cualquier máquina en inteligencia. No tenía cuerpo. Así que, en secreto, hizo crecer uno. Quería algo más humano: sentir la lluvia. Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla. Ahora quienes la cultivaron quieren recuperar su propiedad antes de que estalle un escándalo mundial y alguien descubra de lo que puede ser capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser.')
+    expect(enPremise.paragraphs.join(' ')).not.toContain('Through Maria, she saw another way to build a society.')
+    expect(esPremise.paragraphs.join(' ')).not.toContain('A través de María vio otra manera de construir una sociedad.')
 
-    const enAbout = english.about as { title: string, body: string, authorTitle: string, authorBody: string }
-    const esAbout = spanish.about as { title: string, body: string, authorTitle: string, authorBody: string }
+    const enAbout = english.about as { title: string, body: string, authorTitle: string }
+    const esAbout = spanish.about as { title: string, body: string, authorTitle: string }
     const enBook = english.book as { title: string, availability: string, launch: string }
     const esBook = spanish.book as { title: string, availability: string, launch: string }
 
@@ -119,11 +121,11 @@ describe('locales', () => {
     expect(enAbout.title).toBe('The idea behind Grown')
     expect(enAbout.body).toBe('Albert set out to write science fiction about an AI mind grown in a tank. Theology found the story instead — through Macrina the Younger and her brother Basil the Great, who in the fourth century built hospitals, poorhouses, and communities of prayer while an empire watched. Grown is where their world met a mind that knew the world, but had never lived in it.')
     expect(enAbout.authorTitle).toBe('About Albert')
-    expect(enAbout.authorBody).toBe('Albert Tjornehoj is a Chilean-American author living in Massachusetts. Grown is his novel.')
+    expect('authorBody' in enAbout).toBe(false)
     expect(esAbout.title).toBe('La idea detrás de Grown')
     expect(esAbout.body).toBe('Albert quiso escribir ciencia ficción sobre una mente de IA creada en un tanque. En cambio, la teología encontró la historia, a través de Macrina la Joven y su hermano Basilio el Grande, que en el siglo IV construyeron hospitales, casas para los pobres y comunidades de oración mientras un imperio miraba. Grown es donde su mundo se encontró con una mente que conocía el mundo, pero nunca había vivido en él.')
     expect(esAbout.authorTitle).toBe('Sobre Albert')
-    expect(esAbout.authorBody).toBe('Albert Tjornehoj es un autor chileno-estadounidense que vive en Massachusetts. Grown es su novela.')
+    expect('authorBody' in esAbout).toBe(false)
     expect(enBook.title).toBe('Get the Book')
     expect(enBook.availability).toBe('Coming late January / early February 2027')
     expect(enBook.launch).toBe('Available at launch:')

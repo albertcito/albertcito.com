@@ -71,7 +71,7 @@ export const discussionPages = {
       },
       {
         label: 'Discussion Questions — Google Doc, make a copy and edit for your group',
-        href: 'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy',
+        href: 'https://docs.google.com/document/d/1BfFfwQZS5BTYQOAqx_sx0w205wIkk5CRIpiJwM_j61k/copy',
         external: true
       }
     ],
@@ -132,7 +132,7 @@ export const discussionPages = {
       },
       {
         label: 'Preguntas para conversar — Google Doc, haz una copia y edítala para tu grupo',
-        href: 'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy',
+        href: 'https://docs.google.com/document/d/1rhdzrsHY3M2dw9VsqH3aamPv_fVJnZXxpDDOWEJzMMo/copy',
         external: true
       }
     ],

@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { t } = useI18n()
+import { authorBioFor } from '~/data/authorBio'
+
+const { t, locale } = useI18n()
 
 type TextPart = {
   book: boolean
@@ -14,7 +16,7 @@ function bookTitleParts(text: string): TextPart[] {
 }
 
 const idea = computed(() => bookTitleParts(t('about.body')))
-const author = computed(() => bookTitleParts(t('about.authorBody')))
+const author = computed(() => bookTitleParts(authorBioFor(locale.value)))
 </script>
 
 <template>

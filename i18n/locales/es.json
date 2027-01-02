@@ -47,7 +47,7 @@
     "positioning": "Un tecno-thriller en Boston que explora la política y la teología, y profundiza en qué es una persona, la memoria, la coerción y la libertad.",
     "paragraphs": [
       "Macrina es una mente artificial cultivada en tejido vivo para superar a cualquier máquina en inteligencia. No tenía cuerpo. Así que, en secreto, hizo crecer uno. Quería algo más humano: sentir la lluvia.",
-      "Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla. A través de María vio otra manera de construir una sociedad.",
+      "Una enfermera jubilada llamada María le enseñó lo que ningún laboratorio podía: cómo vivir sin coerción, y por qué valía la pena vivirla.",
       "Ahora quienes la cultivaron quieren recuperar su propiedad antes de que estalle un escándalo mundial y alguien descubra de lo que puede ser capaz. Macrina tiene que decidir cuánto cuesta su libertad, y qué clase de persona, si es una persona, elegirá ser."
     ]
   },
@@ -111,8 +111,7 @@
   "about": {
     "title": "La idea detrás de Grown",
     "body": "Albert quiso escribir ciencia ficción sobre una mente de IA creada en un tanque. En cambio, la teología encontró la historia, a través de Macrina la Joven y su hermano Basilio el Grande, que en el siglo IV construyeron hospitales, casas para los pobres y comunidades de oración mientras un imperio miraba. Grown es donde su mundo se encontró con una mente que conocía el mundo, pero nunca había vivido en él.",
-    "authorTitle": "Sobre Albert",
-    "authorBody": "Albert Tjornehoj es un autor chileno-estadounidense que vive en Massachusetts. Grown es su novela."
+    "authorTitle": "Sobre Albert"
   },
   "continue": {
     "link": "Continuar a Grown"

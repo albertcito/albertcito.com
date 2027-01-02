@@ -55,11 +55,11 @@ describe('discussion page', () => {
     expect(discussionPages.es.seoTitle).toBe('Conversar sobre Grown — Preguntas para clubes de lectura | Albert Tjornehoj')
     expect(discussionPages.en.downloads.map(item => item.href)).toEqual([
       '/downloads/grown-discussion-questions.pdf',
-      'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
+      'https://docs.google.com/document/d/1BfFfwQZS5BTYQOAqx_sx0w205wIkk5CRIpiJwM_j61k/copy'
     ])
     expect(discussionPages.es.downloads.map(item => item.href)).toEqual([
       '/downloads/grown-discussion-questions-es.pdf',
-      'https://docs.google.com/document/d/1oDXrdjtS9Y9d8wcwbvU7mtH6NvtMCXvU/copy'
+      'https://docs.google.com/document/d/1rhdzrsHY3M2dw9VsqH3aamPv_fVJnZXxpDDOWEJzMMo/copy'
     ])
     expect(discussionPages.es.downloads[1]).toMatchObject({ external: true })
     expect(discussionPages.en.summaryHeading).toBe('What makes Grown different')

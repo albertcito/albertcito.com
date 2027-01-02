@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { authorBios } from '../app/data/authorBio'
 import { book } from '../app/data/book'
 import {
   pressCopyFor,
@@ -57,11 +58,16 @@ describe('press page', () => {
     expect(pressPage.facts.find(fact => fact.label === 'English paperback')?.value).toBe(`${book.english.pages} pages, ${book.english.trim}, ${book.english.price} — ISBN ${book.english.isbn} · LCCN ${book.english.lccn}`)
     expect(pressPage.facts.find(fact => fact.label === 'Spanish paperback')?.value).toBe(`${book.spanish.pages} pages, ${book.spanish.trim}, ${book.spanish.price} — ISBN ${book.spanish.isbn} · LCCN ${book.spanish.lccn}`)
     expect(pressPage.facts.find(fact => fact.label === 'Also available as an ebook')?.value).toBe('English and Spanish')
-    expect(pressPage.authorBio).toContain('He is available for interviews in either language.')
+    expect(pressPage.authorBio).toBe(authorBios.en)
+    expect(pressPage.authorBio).toBe('Albert Tjornehoj is a Chilean immigrant and Christian living in Hamilton, Massachusetts. He works in IT and volunteers with Open Door Immigration Services in Beverly, serving immigrant neighbors. Grown, his first novel, is published simultaneously in English and Spanish. He spends his free time with his wife and young son, and playing soccer. He is available for interviews in either language.')
     expect(pressPage.topicsHeading).toBe('Interview Topics')
     expect(pressPage.questionsHeading).toBe('Questions You Can Use')
     expect(pressVisibleCopy()).not.toMatch(/Topics I Can Talk About|Conversation Starters/)
     expect(pressPage.topics).toEqual([
+      {
+        title: 'A brain in a tank',
+        text: 'Biological bodies you could slip your mind into, traveling on a flash drive, renting out your brain while you sleep: how I got to Macrina, and to the question of who owns a grown mind.'
+      },
       {
         title: 'Is she a person?',
         text: 'What personhood means when a mind is grown, not born, and why the novel leaves the verdict to you.'
@@ -133,10 +139,16 @@ describe('press page', () => {
     expect(copy.facts.find(fact => fact.label === 'También disponible como ebook')?.value).toBe('Inglés y español')
     expect(copy.coverSrc).toBe('/images/grown-cover-es.jpg')
     expect(copy.ogSrc).toBe('/images/grown-cover-es.jpg')
+    expect(copy.authorBio).toBe(authorBios.es)
+    expect(copy.authorBio).toBe('Albert Tjornehoj es un inmigrante chileno y cristiano que vive en Hamilton, Massachusetts. Trabaja en informática y es voluntario en Open Door Immigration Services en Beverly, donde sirve a vecinos inmigrantes. Grown, su primera novela, se publica simultáneamente en inglés y español. Pasa su tiempo libre con su esposa y su hijo pequeño, y jugando fútbol. Está disponible para entrevistas en ambos idiomas.')
     expect(copy.topicsHeading).toBe('Temas para la entrevista')
     expect(copy.questionsHeading).toBe('Preguntas que puedes usar')
     expect(pressVisibleCopy('es')).not.toMatch(/Temas de los que puedo hablar|Para empezar la conversación/)
     expect(copy.topics).toEqual([
+      {
+        title: 'Un cerebro en un tanque',
+        text: 'Cuerpos biológicos donde meter tu mente, viajar en un pendrive, arrendar tu cerebro mientras duermes: así llegué a Macrina, y a la pregunta de quién es dueño de una mente cultivada.'
+      },
       {
         title: '¿Es una persona?',
         text: 'Qué significa ser persona cuando una mente se cultiva, no nace, y por qué la novela deja el veredicto al lector.'
@@ -234,5 +246,22 @@ describe('press page', () => {
     expect(discussionPages.en.summaryHeading).toBe('What makes Grown different')
     expect(discussionPages.en.summaryParagraphs).toHaveLength(5)
     expect(discussionPages.es.summaryParagraphs).toHaveLength(5)
+  })
+
+  it('reads the author bio from the shared source used by the homepage', () => {
+    const aboutVue = readFileSync(resolve(process.cwd(), 'app/components/about/AboutSection.vue'), 'utf8')
+    const pressData = readFileSync(resolve(process.cwd(), 'app/data/pressPage.ts'), 'utf8')
+    const english = readFileSync(resolve(process.cwd(), 'i18n/locales/en.json'), 'utf8')
+    const spanish = readFileSync(resolve(process.cwd(), 'i18n/locales/es.json'), 'utf8')
+    expect(aboutVue).toContain('authorBioFor')
+    expect(aboutVue).not.toContain('about.authorBody')
+    expect(pressData).toContain('authorBios.en')
+    expect(pressData).toContain('authorBios.es')
+    expect(pressData).not.toContain(authorBios.en)
+    expect(pressData).not.toContain(authorBios.es)
+    expect(english).not.toContain(authorBios.en)
+    expect(spanish).not.toContain(authorBios.es)
+    expect(pressPage.authorBio).toBe(authorBios.en)
+    expect(pressCopyFor('es').authorBio).toBe(authorBios.es)
   })
 })

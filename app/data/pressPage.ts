@@ -1,3 +1,4 @@
+import { authorBios } from './authorBio'
 import { book, bookPublisherLine } from './book'
 
 export type PressFact = {
@@ -86,9 +87,13 @@ export const pressPages = {
       { label: 'Website', value: book.website, href: '/grown/' }
     ],
     authorHeading: 'The Author',
-    authorBio: 'Albert Tjornehoj is a Chilean-American author living in Hamilton, Massachusetts, where he works in IT. *Grown* is his first novel, published in English and Spanish. He is available for interviews in either language.',
+    authorBio: authorBios.en,
     topicsHeading: 'Interview Topics',
     topics: [
+      {
+        title: 'A brain in a tank',
+        text: 'Biological bodies you could slip your mind into, traveling on a flash drive, renting out your brain while you sleep: how I got to Macrina, and to the question of who owns a grown mind.'
+      },
       {
         title: 'Is she a person?',
         text: 'What personhood means when a mind is grown, not born, and why the novel leaves the verdict to you.'
@@ -165,9 +170,13 @@ export const pressPages = {
       { label: 'Sitio web', value: book.websiteEs, href: '/es/grown/' }
     ],
     authorHeading: 'El autor',
-    authorBio: 'Albert Tjornehoj es un autor chileno-estadounidense que vive en Hamilton, Massachusetts, donde trabaja en tecnología. *Grown* es su primera novela, publicada en inglés y español. Está disponible para entrevistas en ambos idiomas.',
+    authorBio: authorBios.es,
     topicsHeading: 'Temas para la entrevista',
     topics: [
+      {
+        title: 'Un cerebro en un tanque',
+        text: 'Cuerpos biológicos donde meter tu mente, viajar en un pendrive, arrendar tu cerebro mientras duermes: así llegué a Macrina, y a la pregunta de quién es dueño de una mente cultivada.'
+      },
       {
         title: '¿Es una persona?',
         text: 'Qué significa ser persona cuando una mente se cultiva, no nace, y por qué la novela deja el veredicto al lector.'
