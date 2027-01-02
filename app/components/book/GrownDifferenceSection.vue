@@ -41,23 +41,23 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- eslint-disable-next-line better-tailwindcss/no-restricted-classes -->
-  <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300">
+  <section class="border-t border-cream/15 px-5 py-16 md:px-16 md:py-20 print:border-gray-300 print:py-6 md:print:py-6">
     <div class="mx-auto max-w-3xl">
-      <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-black">
+      <h2 class="font-serif text-3xl text-highlighted md:text-4xl print:text-2xl print:text-black md:print:text-2xl">
         {{ copy.summaryHeading }}
       </h2>
       <details
         ref="detailsEl"
-        class="mt-4"
+        class="mt-4 print:mt-2"
       >
-        <summary class="cursor-pointer font-serif text-lg leading-relaxed text-highlighted/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:text-xl print:text-black">
+        <summary class="cursor-pointer font-serif text-lg leading-relaxed text-highlighted/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream md:text-xl print:leading-normal print:text-black">
           {{ copy.afterFinishSubtitle }}
         </summary>
-        <div class="mt-6 space-y-6">
+        <div class="mt-6 space-y-6 print:mt-3 print:space-y-3">
           <p
             v-for="paragraph in copy.summaryParagraphs"
             :key="paragraph"
-            class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:text-black"
+            class="font-serif text-lg leading-relaxed text-highlighted/90 md:text-xl print:leading-normal print:text-black"
           >
             <template
               v-for="(part, index) in parts(paragraph)"
